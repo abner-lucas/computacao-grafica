@@ -1,6 +1,6 @@
 import React from 'react';
 import { activityConfig } from '../data/config';
-import { Sparkles, ArrowUp, Heart } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 
 export const FinalMessageSection: React.FC = () => {
   const scrollToTop = () => {
@@ -11,9 +11,6 @@ export const FinalMessageSection: React.FC = () => {
     <div className="mt-14 mb-16 space-y-8">
       {/* Bloco de Mensagem Final de Incentivo */}
       <div className="p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-blue-50 via-indigo-50 to-sky-50 border border-blue-200/80 text-center shadow-xs">
-        <div className="w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center mx-auto mb-3 shadow-sm">
-          <Sparkles className="w-6 h-6" />
-        </div>
 
         <p className="text-lg sm:text-xl font-bold text-slate-900 max-w-xl mx-auto leading-snug">
           “{activityConfig.finalMessage}”

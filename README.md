@@ -1,6 +1,6 @@
 # Computação Gráfica · IFPA Campus Breves
 
-Portal da disciplina de Computação Gráfica (TIINF0938), curso Técnico em Informática, com o Prof. Me. Ábner Lucas.
+Portal da disciplina de Computação Gráfica, com o Prof. Me. Ábner Lucas (IFPA Campus Breves).
 
 **Portal:** https://abner-lucas.github.io/computacao-grafica/
 
@@ -8,10 +8,11 @@ Portal da disciplina de Computação Gráfica (TIINF0938), curso Técnico em Inf
 
 | Pasta / arquivo | O que é |
 |---|---|
-| `index.html` | Página inicial: avisos, projetos, laboratório, ferramentas e trilha |
-| `disciplina/` | Plano da disciplina: ementa, unidades, avaliação e bibliografia (PPC) |
+| `index.html` | Página inicial: avisos, projetos, laboratório, ferramentas e mapa da disciplina |
+| `disciplina/` | Plano da disciplina: ementa, conteúdos e bibliografia |
 | `01-pagina-com-3d/` | Projeto 01: primeira página com um modelo 3D (aula prática) |
-| `02-atividade-site-com-modelos-3d/` | 3ª avaliação (Mundo 3D): central, roteiro e projeto base |
+| `02-atividade-site-com-modelos-3d/` | Atividade Mundo 3D: central, roteiro e projeto base |
+| `blender/` | Tutorial interativo de Blender |
 | `style.css`, `script.js` | Visual e comportamento do portal e das subpáginas |
 | `logica.js`, `lab.js`, `abertura3d.js` | Matemática do laboratório, as bancadas e a cena 3D da abertura |
 | `testes/` | Testes da matemática (`node --test testes/logica.test.js`) |

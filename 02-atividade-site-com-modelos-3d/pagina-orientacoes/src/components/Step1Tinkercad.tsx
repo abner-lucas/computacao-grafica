@@ -1,12 +1,10 @@
 import React from 'react';
 import { activityConfig } from '../data/config';
-import { ExternalLink, AlertTriangle, CheckCircle, FileCode } from 'lucide-react';
 
 export const Step1Tinkercad: React.FC = () => {
   return (
     <section id="passo-1" className="scroll-mt-6 mb-12">
       <div className="flex items-center gap-2 mb-3">
-        <span className="text-xl">🚀</span>
         <h3 className="text-xl sm:text-2xl font-bold text-blue-700 tracking-tight">
           Passo 1 — Criando os modelos 3D no Tinkercad
         </h3>
@@ -26,7 +24,7 @@ export const Step1Tinkercad: React.FC = () => {
             </span>
             <div>
               <strong>Acessar o Tinkercad:</strong> Entre na plataforma com sua conta ou utilize o link da sala de aula 
-              da 3ª Avaliação fornecido pelo professor.
+              da atividade fornecido pelo professor.
             </div>
           </li>
 
@@ -79,7 +77,6 @@ export const Step1Tinkercad: React.FC = () => {
 
         {/* Caixa de aviso importante sobre formato .glb */}
         <div className="p-4 rounded-lg bg-amber-50 border border-amber-200/90 text-amber-900 text-xs sm:text-sm flex items-start gap-3">
-          <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
           <div className="space-y-1">
             <span className="font-semibold text-amber-950">Atenção ao formato de exportação:</span>
             <p>

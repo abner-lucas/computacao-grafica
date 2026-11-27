@@ -1,10 +1,5 @@
 import React, { useState } from 'react';
-import {
-  CheckSquare,
-  Square,
-  CheckCircle2,
-  Sparkles,
-} from 'lucide-react';
+import { CheckSquare, Square } from 'lucide-react';
 
 interface ChecklistItem {
   id: string;
@@ -49,7 +44,6 @@ export const Step4Testing: React.FC = () => {
   return (
     <section id="passo-4" className="scroll-mt-6 mb-12">
       <div className="flex items-center gap-2 mb-3">
-        <span className="text-xl">🔍</span>
         <h3 className="text-xl sm:text-2xl font-bold text-blue-700 tracking-tight">
           Passo 4 — Testando o site
         </h3>
@@ -67,7 +61,6 @@ export const Step4Testing: React.FC = () => {
         <div className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-4">
           <div className="flex items-center justify-between flex-wrap gap-2 pb-3 border-b border-slate-100">
             <h4 className="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600" />
               <span>Checklist de Verificação da Dupla</span>
             </h4>
             <div className="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">
@@ -106,7 +99,6 @@ export const Step4Testing: React.FC = () => {
 
           {isAllChecked && (
             <div className="p-3 bg-emerald-100 text-emerald-900 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-2 animate-fadeIn">
-              <Sparkles className="w-4 h-4 text-emerald-600 shrink-0" />
               <span>Parabéns! Todos os itens foram validados. O site está pronto para a publicação no Tiiny.host!</span>
             </div>
           )}

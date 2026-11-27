@@ -97,3 +97,57 @@ test('direção da luz é unitária e formata com vírgula', () => {
     perto(CG.v.norma(CG.direcaoLuz(37, 21)), 1);
     assert.equal(CG.fmt(0.5), '0,50');
 });
+
+
+/* ---------- imagem, 2D, framebuffer e Phong ---------- */
+const img = { w: 2, h: 1, px: [[0, 0, 0], [200, 100, 50]] };
+
+test('ampliar ×1 não muda nada; vizinho só copia valores existentes', () => {
+    for (const m of ['vizinho', 'bilinear', 'bicubica']) assert.deepEqual(CG.ampliar(img, 1, m).px.map((p) => p.map(Math.round)), img.px);
+    const v = CG.ampliar(img, 4, 'vizinho');
+    assert.equal(v.w, 8);
+    assert.ok(v.px.every((p) => p[0] === 0 || p[0] === 200));
+});
+
+test('bilinear no meio de dois pixels dá a média', () => {
+    assert.deepEqual(CG.amostrar(img, 1, 0.5, 'bilinear'), [100, 50, 25]);
+    assert.ok([0, 200].includes(CG.amostrar(img, 1, 0.5, 'vizinho')[0]));
+});
+
+test('anti-aliasing: 1 amostra só dá 0 ou 1; 4×4 amostras dá frações na borda', () => {
+    const sem = CG.coberturaLinha([0, 0], [10, 3], 1.2, 10, 4, 1);
+    const com = CG.coberturaLinha([0, 0], [10, 3], 1.2, 10, 4, 4);
+    assert.ok(sem.every((c) => c === 0 || c === 1));
+    assert.ok(com.some((c) => c > 0 && c < 1));
+});
+
+test('2D: girar 90° leva (1, 0) a (0, 1); polar de (0, 2) é r = 2, θ = 90°', () => {
+    const p = CG.m3.aplicar(CG.m3.rotacao(90), [1, 0]);
+    perto(p[0], 0); perto(p[1], 1);
+    const q = CG.polar(0, 2);
+    perto(q.r, 2); perto(q.theta, 90);
+    perto(CG.polar(-1, 0).theta, 180);
+});
+
+test('framebuffer: com V-Sync a tela mostra um quadro só; sem V-Sync a 144 fps mistura quadros', () => {
+    const linhas = (vs, fps) => new Set([...Array(100).keys()].map((y) => CG.quadroNaLinha(y, 100, 1, fps, vs)));
+    assert.equal(linhas(true, 144).size, 1);
+    assert.ok(linhas(false, 144).size >= 2);
+    assert.ok(linhas(false, 30).size <= 2);
+});
+
+test('Phong: brilho especular aparece quando o reflexo aponta para o olho', () => {
+    const cena = CG.cenaPadrao();
+    const op = { luz: [0, 0, 1], ambiente: 0, sombra: false, especular: 0.6, brilho: 16 };
+    const r = CG.lancarRaio([0, 0, 4], [0, 0, -1], cena, op);
+    perto(r.especular, 0.6);
+    assert.equal(r.intensidade, 1);
+    const lado = CG.lancarRaio([0, 0, 4], [0, 0, -1], cena, { ...op, luz: CG.direcaoLuz(80, 0) });
+    assert.ok(lado.especular < 0.01);
+});
+
+test('cilindro de 12 lados: V − A + F = 2', () => {
+    const c = CG.cilindro(12);
+    assert.equal(c.vertices.length, 24);
+    assert.equal(CG.euler(c), 2);
+});

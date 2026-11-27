@@ -1,41 +1,41 @@
 @import "tailwindcss";
 
 /*
- * Identidade do portal de Computação Gráfica (editor 3D): o "azul" do roteiro vira o laranja
- * do objeto selecionado e o "slate" vira o cinza quente do portal. Assim os componentes
+ * Identidade do portal de Computação Gráfica (anaglifo): o "azul" do roteiro vira o vermelho
+ * dos óculos 3D e o "slate" vira o cinza quente do portal. Assim os componentes
  * continuam com as mesmas classes (text-blue-700, bg-slate-50…) e herdam a paleta nova.
  */
 @theme {
   --font-sans: 'Instrument Sans', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
-  --color-blue-50: #fff4ea;
-  --color-blue-100: #ffe4cc;
-  --color-blue-200: #ffc999;
-  --color-blue-300: #ffa25a;
-  --color-blue-400: #ff8a2a;
-  --color-blue-500: #ff7a1a;
-  --color-blue-600: #c25208;
-  --color-blue-700: #b04a00;
-  --color-blue-800: #8f3c00;
-  --color-blue-900: #6e2f04;
-  --color-blue-950: #3d1902;
-  --color-slate-50: #f8f7f3;
-  --color-slate-100: #efede7;
-  --color-slate-200: #e3e0d8;
-  --color-slate-300: #cfccc2;
-  --color-slate-400: #9a9ea7;
-  --color-slate-500: #6c717c;
-  --color-slate-600: #4b505b;
-  --color-slate-700: #363a43;
-  --color-slate-800: #23262d;
-  --color-slate-900: #16181d;
-  --color-slate-950: #0d0f13;
-  --color-indigo-50: #eef3ff;
-  --color-indigo-600: #2b62d9;
-  --color-indigo-950: #0d1a3a;
-  --color-sky-50: #eef3ff;
-  --color-sky-500: #2b62d9;
-  --color-sky-600: #2b62d9;
+  --color-blue-50: #fff0f3;
+  --color-blue-100: #ffdce3;
+  --color-blue-200: #ffb8c6;
+  --color-blue-300: #ff8aa0;
+  --color-blue-400: #ff5f7c;
+  --color-blue-500: #ff3d5e;
+  --color-blue-600: #d81b45;
+  --color-blue-700: #b3123a;
+  --color-blue-800: #8e0f2f;
+  --color-blue-900: #6b0c24;
+  --color-blue-950: #3a0613;
+  --color-slate-50: #f6f7fa;
+  --color-slate-100: #eceef3;
+  --color-slate-200: #e1e4ec;
+  --color-slate-300: #cfd3df;
+  --color-slate-400: #9aa0b8;
+  --color-slate-500: #676d86;
+  --color-slate-600: #454b63;
+  --color-slate-700: #30354d;
+  --color-slate-800: #1d2138;
+  --color-slate-900: #10142a;
+  --color-slate-950: #0b0f24;
+  --color-indigo-50: #e6fbfc;
+  --color-indigo-600: #007a85;
+  --color-indigo-950: #03282c;
+  --color-sky-50: #e6fbfc;
+  --color-sky-500: #00a9b6;
+  --color-sky-600: #007a85;
 }
 
 @layer base {
@@ -52,12 +52,13 @@
   }
 
   body {
-    background-color: #f8f7f3;
-    background-image: linear-gradient(rgba(22, 24, 29, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(22, 24, 29, .045) 1px, transparent 1px);
-    background-size: 32px 32px;
+    background-color: #eef0f4;
+    /* luz suave das duas cores do portal, sem textura */
+    background-image: radial-gradient(900px 600px at 0% 0%, rgba(255, 61, 94, .07), transparent 70%), radial-gradient(900px 600px at 100% 0%, rgba(0, 194, 209, .08), transparent 70%);
+    background-attachment: fixed;
   }
 
-  ::selection { background: #ff7a1a; color: #111; }
+  ::selection { background: #ff3d5e; color: #16040a; }
 
   code, pre, kbd {
     font-family: var(--font-mono);

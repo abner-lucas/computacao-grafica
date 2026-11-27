@@ -1,6 +1,6 @@
 import React from 'react';
 import { activityConfig } from '../data/config';
-import { ExternalLink, BookOpen, Layers, Sparkles, ArrowLeft } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 
 export const HeaderCover: React.FC = () => {
   return (
@@ -32,9 +32,9 @@ export const HeaderCover: React.FC = () => {
         <div className="mb-4 flex items-center justify-between">
           <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-slate-950 flex items-center justify-center select-none transition-transform hover:scale-105" aria-hidden="true">
             <svg viewBox="0 0 64 64" className="w-10 h-10 sm:w-12 sm:h-12">
-              <path d="M32 6 56 19v26L32 58 8 45V19z" fill="none" stroke="#ff7a1a" strokeWidth="3" strokeLinejoin="round" />
-              <path d="M8 19l24 13 24-13M32 32v26" fill="none" stroke="#9aa0ab" strokeWidth="2.4" />
-              <circle cx="32" cy="32" r="4" fill="#ff7a1a" />
+              <path d="M32 6 56 19v26L32 58 8 45V19z" fill="none" stroke="#ff3d5e" strokeWidth="3" strokeLinejoin="round" />
+              <path d="M8 19l24 13 24-13M32 32v26" fill="none" stroke="#3ee6f0" strokeWidth="2.4" />
+              <circle cx="32" cy="32" r="4" fill="#ff3d5e" />
             </svg>
           </div>
           
@@ -70,7 +70,6 @@ export const HeaderCover: React.FC = () => {
         {/* Caixa de Índice / Links Internos Rápidos */}
         <nav aria-label="Índice da Atividade" className="mt-6 p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-sm">
           <div className="flex items-center gap-2 font-semibold text-slate-800 mb-2.5">
-            <BookOpen className="w-4 h-4 text-blue-600" />
             <span>Índice Rápido do Roteiro</span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-1.5 text-slate-600">
@@ -99,7 +98,7 @@ export const HeaderCover: React.FC = () => {
               <span className="font-mono text-xs text-blue-700 w-5">06</span> <span>Passo 6: Entrega no Classroom</span>
             </a>
             <a href="#criterios" className="hover:text-blue-600 hover:underline flex items-center gap-1.5 py-0.5">
-              <span className="font-mono text-xs text-blue-700 w-5">✓</span> <span>Critérios de Avaliação</span>
+              <span className="font-mono text-xs text-blue-700 w-5">··</span> <span>Critérios de Avaliação</span>
             </a>
           </div>
         </nav>

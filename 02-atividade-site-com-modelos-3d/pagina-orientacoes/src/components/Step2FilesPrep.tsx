@@ -1,11 +1,10 @@
 import React from 'react';
-import { Folder, FileText, FileCode, Box, AlertCircle, Laptop, Server } from 'lucide-react';
+import { Server } from 'lucide-react';
 
 export const Step2FilesPrep: React.FC = () => {
   return (
     <section id="passo-2" className="scroll-mt-6 mb-12">
       <div className="flex items-center gap-2 mb-3">
-        <span className="text-xl">📁</span>
         <h3 className="text-xl sm:text-2xl font-bold text-blue-700 tracking-tight">
           Passo 2 — Preparando os arquivos do site
         </h3>
@@ -30,7 +29,6 @@ export const Step2FilesPrep: React.FC = () => {
             <tbody className="divide-y divide-slate-200 text-xs sm:text-sm">
               <tr className="hover:bg-slate-50/50">
                 <td className="px-4 py-3 font-mono font-bold text-blue-700 flex items-center gap-2">
-                  <FileText className="w-4 h-4 text-orange-500" />
                   <span>index.html</span>
                 </td>
                 <td className="px-4 py-3">Estrutura da página, textos, cabeçalho e contêineres dos modelos 3D.</td>
@@ -39,7 +37,6 @@ export const Step2FilesPrep: React.FC = () => {
 
               <tr className="hover:bg-slate-50/50">
                 <td className="px-4 py-3 font-mono font-bold text-blue-700 flex items-center gap-2">
-                  <FileCode className="w-4 h-4 text-sky-500" />
                   <span>estilo.css</span>
                 </td>
                 <td className="px-4 py-3">Estilos visuais, esquema de cores, tipografia e responsividade para celular.</td>
@@ -48,7 +45,6 @@ export const Step2FilesPrep: React.FC = () => {
 
               <tr className="hover:bg-slate-50/50">
                 <td className="px-4 py-3 font-mono font-bold text-blue-700 flex items-center gap-2">
-                  <FileCode className="w-4 h-4 text-yellow-500" />
                   <span>codigo.js</span>
                 </td>
                 <td className="px-4 py-3">Interatividade, inicialização do Three.js, iluminação e rotação automática.</td>
@@ -57,7 +53,6 @@ export const Step2FilesPrep: React.FC = () => {
 
               <tr className="hover:bg-slate-50/50">
                 <td className="px-4 py-3 font-mono font-bold text-emerald-700 flex items-center gap-2">
-                  <Box className="w-4 h-4 text-emerald-600" />
                   <span>modelo1.glb</span>
                 </td>
                 <td className="px-4 py-3">Primeiro modelo 3D exportado do Tinkercad pela dupla.</td>
@@ -66,7 +61,6 @@ export const Step2FilesPrep: React.FC = () => {
 
               <tr className="hover:bg-slate-50/50">
                 <td className="px-4 py-3 font-mono font-bold text-emerald-700 flex items-center gap-2">
-                  <Box className="w-4 h-4 text-emerald-600" />
                   <span>modelo2.glb</span>
                 </td>
                 <td className="px-4 py-3">Segundo modelo 3D exportado do Tinkercad pela dupla.</td>
@@ -80,7 +74,6 @@ export const Step2FilesPrep: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
           <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
             <div className="flex items-center gap-2 font-semibold text-slate-900">
-              <Laptop className="w-4 h-4 text-blue-600" />
               <span>Edição local no VS Code</span>
             </div>
             <p className="text-slate-600 leading-relaxed">
@@ -91,7 +84,6 @@ export const Step2FilesPrep: React.FC = () => {
 
           <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
             <div className="flex items-center gap-2 font-semibold text-slate-900">
-              <Server className="w-4 h-4 text-indigo-600" />
               <span>Alternativa Online: Replit</span>
             </div>
             <p className="text-slate-600 leading-relaxed">
@@ -104,7 +96,6 @@ export const Step2FilesPrep: React.FC = () => {
         {/* Caixa de Cuidado: Extensões Ocultas no Windows e Live Server */}
         <div className="space-y-3">
           <div className="p-4 rounded-lg bg-rose-50 border border-rose-200 text-rose-950 text-xs sm:text-sm flex items-start gap-3">
-            <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
             <div className="space-y-1">
               <span className="font-semibold text-rose-900">Cuidado com extensões duplicadas no Windows:</span>
               <p>
@@ -115,7 +106,6 @@ export const Step2FilesPrep: React.FC = () => {
           </div>
 
           <div className="p-4 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-950 text-xs sm:text-sm flex items-start gap-3">
-            <Server className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
             <div className="space-y-1">
               <span className="font-semibold text-emerald-900">Como testar no computador usando Live Server:</span>
               <p>

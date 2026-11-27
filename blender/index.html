@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial de Blender · Computação Gráfica</title>
+    <meta name="description" content="Tutorial de Blender para iniciantes, em português: interface, navegação, transformações, Modo de edição, modificadores, materiais, luz, câmera, render e exportação .glb. Com um mini Blender interativo e malhas reais geradas no Blender.">
+    <meta name="theme-color" content="#eef0f4" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#080b1a" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0f24'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='none' stroke='%23ff3d5e' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%233ee6f0'/%3E%3C/svg%3E">
+    <script>
+        (function () {
+            var d = document.documentElement;
+            try {
+                var salvo = localStorage.getItem('cg:tema');
+                var escuro = salvo ? salvo === 'escuro' : matchMedia('(prefers-color-scheme: dark)').matches;
+                d.dataset.tema = escuro ? 'escuro' : 'claro';
+            } catch (e) { d.dataset.tema = 'claro'; }
+            d.dataset.visitado = '';
+            d.classList.add('js');
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Instrument+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css?v=2026.11.27q">
+    <link rel="stylesheet" href="tutorial.css?v=2026.11.27r">
+    <script type="importmap">
+        { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+    </script>
+</head>
+<body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <div class="progresso" aria-hidden="true"><span id="progresso-barra"></span></div>
+
+    <header class="topo" id="topo">
+        <div class="topo-inner">
+            <a href="../" class="marca" aria-label="Computação Gráfica, voltar ao portal">
+                <svg class="gizmo" viewBox="0 0 30 30" aria-hidden="true"><path class="gizmo-x" d="M13 17h13" /><path class="gizmo-y" d="M13 17V3" /><path class="gizmo-z" d="M13 17l-9 9" /><circle cx="13" cy="17" r="3" /></svg>
+                <span>Computação <em>Gráfica</em></span>
+            </a>
+            <nav class="menu" id="menu" aria-label="Atalhos da página">
+                <a href="#mini">Mini Blender</a>
+                <a href="#m5">Modo de edição</a>
+                <a href="#m6">Modificadores</a>
+                <a href="#atalhos">Atalhos</a>
+                <a href="../">Portal</a>
+            </nav>
+            <div class="topo-acoes">
+                <button class="botao-tema" id="botao-tema" type="button" aria-label="Alternar modo escuro" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="esfera-contorno" cx="12" cy="12" r="8.5" /><path class="esfera-luz" d="M12 3.5a8.5 8.5 0 0 1 0 17z" /></svg>
+                </button>
+                <button class="botao-menu" id="botao-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <div class="tut">
+        <!-- ============ TRILHA LATERAL (progresso salvo no navegador) ============ -->
+        <aside class="trilha-lateral" aria-label="Módulos do tutorial">
+            <p class="trilha-cab"><b id="trilha-pct">0%</b> concluído</p>
+            <div class="trilha-barra" aria-hidden="true"><span id="trilha-barra"></span></div>
+            <ol class="trilha-mods" id="trilha-mods">
+                <li><a href="#m0" data-mod="m0"><i>0</i>Configuração inicial</a></li>
+                <li><a href="#m1" data-mod="m1"><i>1</i>Anatomia da interface</a></li>
+                <li><a href="#m2" data-mod="m2"><i>2</i>Navegação e vistas</a></li>
+                <li><a href="#m3" data-mod="m3"><i>3</i>Transformações</a></li>
+                <li><a href="#m4b" data-mod="m4b"><i>4</i>Adicionar e referências</a></li>
+                <li><a href="#m5" data-mod="m5"><i>5</i>Modo de edição</a></li>
+                <li><a href="#m6" data-mod="m6"><i>6</i>Modificadores</a></li>
+                <li><a href="#m7" data-mod="m7"><i>7</i>Material, luz e render</a></li>
+                <li><a href="#m8" data-mod="m8"><i>8</i>Erros comuns</a></li>
+            </ol>
+            <a class="trilha-atalhos" href="#atalhos">Mapa de atalhos</a>
+        </aside>
+
+        <main id="conteudo" class="tut-conteudo">
+
+            <!-- ============ ABERTURA ============ -->
+            <section class="tut-abertura">
+                <a class="voltar" href="../">← portal da disciplina</a>
+                <p class="kicker"><span>Tutorial</span><span>Blender <span id="versao-blender">5.2.1 LTS</span></span><span>em português</span></p>
+                <h1>Blender, do primeiro <em>cubo</em> ao arquivo .glb</h1>
+                <p class="lede">Um caminho para quem nunca abriu o Blender: configurar, entender a tela, navegar, transformar, modelar, usar modificadores, dar material, iluminar, renderizar e exportar para a web.</p>
+                <p class="nota-fiel">Os nomes de menus, ferramentas e propriedades foram conferidos no próprio Blender 5.2.1 LTS com a interface em português do Brasil. Onde o Blender ainda mostra um termo em inglês, ele aparece em inglês aqui também, porque é isso que você verá na tela. Os modelos de "antes e depois" e as imagens renderizadas foram gerados no Blender.</p>
+            </section>
+
+            <!-- ============ MINI BLENDER ============ -->
+            <section id="mini" class="secao" data-cena>
+                <div class="moldura">
+                    <header class="cabecalho" data-n="▶">
+                        <div>
+                            <p class="objeto"><span>Laboratório</span></p>
+                            <h2 class="titulo" data-palavras>O Blender dentro da página</h2>
+                        </div>
+                        <p class="cabecalho-desc">Clique na vista 3D e use os atalhos de verdade. Os módulos abaixo dizem o que testar aqui.</p>
+                    </header>
+
+                    <div class="bl" id="mini-blender" data-modo="objeto">
+                        <div class="bl-topo">
+                            <button type="button" class="bl-modo" data-acao="modo" title="Tab">Modo de objeto</button>
+                            <span class="bl-menus" aria-hidden="true"><span>Visualizar</span><span>Selecionar</span><span>Adicionar</span><span>Objeto</span></span>
+                            <span class="bl-selmodo" role="group" aria-label="Modo de seleção">
+                                <button type="button" data-selmodo="vertices" aria-pressed="true" title="1">Vértices</button>
+                                <button type="button" data-selmodo="arestas" aria-pressed="false" title="2">Arestas</button>
+                                <button type="button" data-selmodo="faces" aria-pressed="false" title="3">Faces</button>
+                            </span>
+                            <span class="bl-direita-topo">
+                                <button type="button" data-acao="raiox" aria-pressed="false" title="Alt+Z">Raio-X</button>
+                                <span class="bl-somb" role="group" aria-label="Sombreamento na janela de exibição">
+                                    <button type="button" data-somb="aramado" aria-pressed="false">Aramado</button>
+                                    <button type="button" data-somb="solido" aria-pressed="true">Sólidos</button>
+                                    <button type="button" data-somb="material" aria-pressed="false">Material Preview</button>
+                                    <button type="button" data-somb="renderizar" aria-pressed="false">Renderizar</button>
+                                </span>
+                            </span>
+                        </div>
+                        <div class="bl-corpo">
+                            <div class="bl-ferr" role="toolbar" aria-label="Barra de Ferramentas">
+                                <button type="button" data-ferr="G" title="Mover (G)">Mover</button>
+                                <button type="button" data-ferr="R" title="Rotacionar (R)">Rotacionar</button>
+                                <button type="button" data-ferr="S" title="Redimensionar (S)">Redimensionar</button>
+                            </div>
+                            <div class="bl-vista" tabindex="0" role="application" aria-label="Janela de exibição 3D. Clique e use os atalhos do Blender: G, R, S, X, Y, Z, Tab, Shift+A, Ctrl+A, teclado numérico.">
+                                <canvas class="bl-canvas"></canvas>
+                                <pre class="bl-info" aria-hidden="true"></pre>
+                                <div class="bl-nav" aria-label="Navegação">
+                                    <button type="button" data-nav="orbita" title="Arraste para orbitar">órbita</button>
+                                    <button type="button" data-nav="zoom" title="Arraste para ampliar">ampliar</button>
+                                    <button type="button" data-nav="pan" title="Arraste para deslocar">panorama</button>
+                                    <button type="button" data-acao="orto" title="Num 5">persp/orto</button>
+                                </div>
+                                <div class="bl-vistas" aria-label="Pontos de vista">
+                                    <button type="button" data-vista="frente" title="Num 1">Frente</button>
+                                    <button type="button" data-vista="direita" title="Num 3">Direita</button>
+                                    <button type="button" data-vista="topo" title="Num 7">Topo</button>
+                                </div>
+                                <div class="bl-menu" hidden></div>
+                                <div class="bl-f9" hidden></div>
+                            </div>
+                            <div class="bl-lado">
+                                <div class="bl-n" aria-live="off"></div>
+                                <div class="bl-outliner"><p>Esquematizador · Coleção</p><ul></ul></div>
+                            </div>
+                        </div>
+                        <p class="bl-status" aria-live="polite">Clique na vista 3D para começar. Arraste com o botão do meio (ou use os botões órbita, ampliar e panorama).</p>
+                        <div class="bl-opcoes">
+                            <button type="button" data-acao="numpad" aria-pressed="false">Emular teclado numérico</button>
+                            <button type="button" data-acao="emular3" aria-pressed="false">Emular mouse de 3 botões</button>
+                            <span>N mostra/oculta a Barra Lateral · T a Barra de Ferramentas · Ctrl+Z desfaz</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="divisor" data-para="#m0" data-n="0" data-nome="Configuração" aria-hidden="true"></div>
+
+            <!-- ============ 0 · CONFIGURAÇÃO INICIAL ============ -->
+            <section id="m0" class="secao modulo" data-cena>
+                <div class="moldura">
+                    <header class="cabecalho" data-n="0">
+                        <div>
+                            <p class="objeto"><span>Passo 0</span></p>
+                            <h2 class="titulo" data-palavras>Blender em português</h2>
+                        </div>
+                        <p class="cabecalho-desc">Antes de qualquer ferramenta. Na primeira vez, a tela ainda está em inglês: siga os nomes em inglês até trocar o idioma.</p>
+                    </header>
+
+                    <div class="dupla">
+                        <ol class="passos">
+                            <li>No menu do topo, clique em <b>Edit</b> e depois em <b>Preferences…</b> (depois de traduzido, o mesmo caminho fica <b>Editar → Preferências</b>).</li>
+                            <li>Na coluna da esquerda, fique em <b>Interface</b> e role até o painel <b>Language</b> (ele continua com esse nome mesmo em português).</li>
+                            <li>Em <b>Language</b>, escolha <b>Portuguese (Brazil) - Português brasileiro</b>.</li>
+                            <li>Em <b>Translate</b>, deixe marcados <b>Interface</b> e <b>Tooltips</b> (dicas). <b>New Data</b> traduz o nome de objetos novos (um cubo novo vira "Cubo"): é opcional.</li>
+                            <li>Feche a janela. As preferências são salvas sozinhas; se não forem, use o menu de três linhas no canto de baixo da janela de Preferências → <b>Save Preferences</b>.</li>
+                        </ol>
+                        <!-- Réplica interativa do painel de Preferências -->
+                        <div class="prefs" id="prefs" aria-label="Simulação do painel de Preferências">
+                            <p class="prefs-titulo" id="prefs-titulo">Blender Preferences</p>
+                            <div class="prefs-corpo">
+                                <ul class="prefs-abas" id="prefs-abas" aria-hidden="true"></ul>
+                                <div class="prefs-painel">
+                                    <p class="prefs-sub">▾ <span id="prefs-painel-nome">Language</span></p>
+                                    <label class="prefs-linha"><span id="prefs-lang-rot">Language</span>
+                                        <select id="prefs-lang">
+                                            <option value="en">English (English)</option>
+                                            <option value="pt_PT">Portuguese (Portugal) - Português europeu</option>
+                                            <option value="pt_BR">Portuguese (Brazil) - Português brasileiro</option>
+                                        </select>
+                                    </label>
+                                    <fieldset class="prefs-linha prefs-traduzir"><legend id="prefs-trad">Translate</legend>
+                                        <label><input type="checkbox" id="prefs-dicas" checked> <span data-en="Tooltips" data-pt="Dicas">Tooltips</span></label>
+                                        <label><input type="checkbox" id="prefs-int" checked> <span data-en="Interface" data-pt="Interface">Interface</span></label>
+                                        <label><input type="checkbox"> <span data-en="Reports" data-pt="Reports">Reports</span></label>
+                                        <label><input type="checkbox" id="prefs-dados"> <span data-en="New Data" data-pt="Novos dados">New Data</span></label>
+                                    </fieldset>
+                                    <p class="prefs-efeito" id="prefs-efeito" aria-live="polite"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="sub">Notebook sem teclado numérico ou sem botão do meio?</h3>
+                    <div class="tabela-limpa">
+                        <div><b>Emular teclado numérico</b><span>Preferências → Entrada → Teclado. As teclas 1 a 0 de cima passam a agir como as do teclado numérico (vistas Frente, Direita, Topo…). Atenção: com isso ligado, 1, 2 e 3 deixam de trocar Vértices/Arestas/Faces no Modo de edição; use os botões do cabeçalho.</span></div>
+                        <div><b>Emular mouse de 3 botões</b><span>Preferências → Entrada → Mouse. Alt + botão esquerdo passa a fazer o papel do botão do meio (órbita); com Shift junto, desloca a vista.</span></div>
+                        <div><b>Teste agora</b><span>Os dois botões aparecem embaixo do <a href="#mini">mini Blender</a>. Ligue e use os números de cima para mudar a vista.</span></div>
+                    </div>
+                    <button type="button" class="concluir" data-concluir="m0">Marcar como concluído</button>
+                </div>
+            </section>
+
+            <div class="divisor" data-para="#m1" data-n="1" data-nome="Interface" aria-hidden="true"></div>
+
+            <!-- ============ 1 · ANATOMIA DA INTERFACE ============ -->
+            <section id="m1" class="secao modulo" data-cena>
+                <div class="moldura">
+                    <header class="cabecalho" data-n="1">
+                        <div>
+                            <p class="objeto"><span>Módulo 1</span></p>
+                            <h2 class="titulo" data-palavras>Anatomia da interface</h2>
+                        </div>
+                        <p class="cabecalho-desc">Passe o ponteiro (ou toque) em cada parte do mapa para ver o nome que o Blender usa e para que serve.</p>
+                    </header>
+                    <div class="dupla">
+                        <div class="mapa-ui" id="mapa-ui" role="group" aria-label="Mapa da interface do Blender">
+                            <button type="button" class="r-topo" data-area="topo">Barra superior · menus e espaços de trabalho</button>
+                            <button type="button" class="r-ferr" data-area="ferr">Barra de Ferramentas</button>
+                            <button type="button" class="r-vista" data-area="vista">Janela de Exibição 3D</button>
+                            <button type="button" class="r-lateral" data-area="lateral">Barra Lateral</button>
+                            <button type="button" class="r-outliner" data-area="outliner">Esquematizador</button>
+                            <button type="button" class="r-props" data-area="props">Propriedades</button>
+                            <button type="button" class="r-tempo" data-area="tempo">Linha do tempo</button>
+                            <button type="button" class="r-status" data-area="status">Barra de Status</button>
+                        </div>
+                        <div class="mapa-texto" id="mapa-texto" aria-live="polite"></div>
+                    </div>
+                    <h3 class="sub">Áreas e espaços de trabalho</h3>
+                    <div class="tabela-limpa">
+                        <div><b>Trocar o que uma área mostra</b><span>Todo pedaço da tela é uma área com um <b>Tipo de editor</b> (o primeiro botão do cabeçalho dela). Troque para transformar a Linha do tempo em outro editor, por exemplo.</span></div>
+                        <div><b>Dividir e juntar áreas</b><span>Arraste a partir de um canto da área para dentro dela para dividir (Split Area); arraste para a área vizinha para juntar (Join Areas). Esses dois nomes ainda aparecem em inglês.</span></div>
+                        <div><b>Espaços de trabalho</b><span>As abas no topo (Layout, Modeling, Sculpting, Shading, Rendering…) são arranjos prontos de áreas para cada tarefa. Os nomes das abas podem continuar em inglês, porque vêm do arquivo inicial.</span></div>
+                        <div><b>Os atalhos valem onde está o ponteiro</b><span>Com o mouse sobre o Esquematizador, G não move o objeto. Esse é o motivo número um de "a tecla não funciona".</span></div>
+                    </div>
+                    <button type="button" class="concluir" data-concluir="m1">Marcar como concluído</button>
+                </div>
+            </section>
+
+            <div class="divisor" data-para="#m2" data-n="2" data-nome="Navegação" aria-hidden="true"></div>
+
+            <!-- ============ 2 · NAVEGAÇÃO ============ -->
+            <section id="m2" class="secao modulo" data-cena>
+                <div class="moldura">
+                    <header class="cabecalho" data-n="2">
+                        <div>
+                            <p class="objeto"><span>Módulo 2</span></p>
+                            <h2 class="titulo" data-palavras>Navegar e mudar a vista</h2>
+                        </div>
+                        <p class="cabecalho-desc">Navegar não muda a cena, só o seu ponto de vista. Pratique no <a href="#mini">mini Blender</a>.</p>
+                    </header>
+                    <div class="tabela-limpa">
+                        <div><b>Órbita <kbd>botão do meio</kbd></b><span>Arraste com a roda pressionada para girar em volta da cena. Sem botão do meio: o botão "órbita" do gizmo, ou Emular mouse de 3 botões (Alt + esquerdo).</span></div>
+                        <div><b>Panorama <kbd>Shift</kbd>+<kbd>botão do meio</kbd></b><span>Desloca a vista para os lados, sem girar.</span></div>
+                        <div><b>Ampliar <kbd>roda</kbd></b><span>Aproxima e afasta. Se o zoom "travar", enquadre a seleção com <kbd>Num .</kbd>.</span></div>
+                        <div><b>Quadro Selecionado <kbd>Num .</kbd></b><span>Centraliza a vista no que está selecionado. <kbd>Home</kbd> (Frame All) enquadra a cena toda.</span></div>
+                        <div><b>Frente <kbd>Num 1</kbd> · Direita <kbd>Num 3</kbd> · Topo <kbd>Num 7</kbd></b><span>Vistas ortográficas, sem perspectiva: as medidas não se deformam. Com <kbd>Ctrl</kbd>, o lado oposto (Trás, Esquerda, Base). São as vistas usadas para modelar sobre uma planta (blueprint).</span></div>
+                        <div><b>Perspectiva/Ortográfica <kbd>Num 5</kbd></b><span>Alterna entre a vista com profundidade (como o olho vê) e a vista "plana" de desenho técnico.</span></div>
+                        <div><b>Sombreamento <kbd>Z</kbd></b><span><b>Aramado</b> mostra só as arestas; <b>Sólidos</b> é o modo de trabalho; <b>Material Preview</b> mostra os materiais com uma luz pronta; <b>Renderizar</b> mostra o resultado com as luzes da cena.</span></div>
+                        <div><b>Raio-X <kbd>Alt</kbd>+<kbd>Z</kbd></b><span>Deixa tudo transparente. No Modo de edição, é o que permite selecionar vértices de trás com uma caixa de seleção.</span></div>
+                    </div>
+                    <p class="experimente"><b>Experimente:</b> no mini Blender, aperte <kbd>Num 1</kbd>, <kbd>Num 3</kbd> e <kbd>Num 7</kbd> (ou ligue "Emular teclado numérico" e use 1, 3 e 7), depois <kbd>Num 5</kbd>. Troque o sombreamento para Aramado e ligue o Raio-X.</p>
+                    <button type="button" class="concluir" data-concluir="m2">Marcar como concluído</button>
+                </div>
+            </section>
+
+            <div class="divisor" data-para="#m3" data-n="3" data-nome="Transformações" aria-hidden="true"></div>
+
+            <!-- ============ 3 · TRANSFORMAÇÕES ============ -->
+            <section id="m3" class="secao modulo" data-cena>
+                <div class="moldura">
+                    <header class="cabecalho" data-n="3">
+                        <div>
+                            <p class="objeto"><span>Módulo 3 · Modo de objeto</span></p>
+                            <h2 class="titulo" data-palavras>Mover, rotacionar e redimensionar</h2>
+                        </div>
+                        <p class="cabecalho-desc">Três teclas, uma lógica: aperte a tecla, (se quiser) o eixo, (se quiser) o valor, e confirme.</p>
+                    </header>
+                    <span id="m4"></span>
+
+                    <article class="ferramenta" id="t-mover">
+                        <header><h3>Mover</h3><p class="teclas"><kbd>G</kbd></p></header>
+                        <dl class="anatomia">
+                            <div><dt>Como se apresenta</dt><dd>Ferramenta "Mover" na Barra de Ferramentas (setas em cruz) e atalho <kbd>G</kbd>. Enquanto move, o cabeçalho da vista mostra a distância em metros; com um eixo travado aparece uma linha colorida: vermelha para X, verde para Y, azul para Z.</dd></div>
+                            <div><dt>Como usar</dt><dd><kbd>G</kbd> e mova o mouse. Para travar: <kbd>G</kbd> <kbd>X</kbd> (só no eixo X). Para excluir um eixo: <kbd>G</kbd> <kbd>Shift</kbd>+<kbd>Z</kbd> (move no chão, sem subir). Para precisão: <kbd>G</kbd> <kbd>X</kbd> <kbd>2</kbd> anda 2 m. Clique ou <kbd>Enter</kbd> confirma; <kbd>Esc</kbd> ou botão direito cancela. Depois, <kbd>F9</kbd> reabre o painel <b>Ajustar Última Operação</b> para corrigir o valor.</dd></div>
+                            <div><dt>O que acontece</dt><dd>Muda a <b>Localização</b> do objeto (Barra Lateral, <kbd>N</kbd>). A malha não muda: o objeto inteiro é deslocado.</dd></div>
+                            <div><dt>Resultado</dt><dd>No mini Blender, aperte <kbd>G</kbd> <kbd>Z</kbd> <kbd>1</kbd> <kbd>Enter</kbd>: o cubo sobe 1 m e a Localização Z vira 1,00 m.</dd></div>
+                            <div><dt>Onde se usa</dt><dd>Encaixar a tampa num pote, empilhar caixas, posicionar móveis num cômodo, alinhar peças. <b>Erro comum:</b> mover em perspectiva livre e achar que está alinhado; confira numa vista ortográfica (<kbd>Num 1</kbd>).</dd></div>
+                        </dl>
+                    </article>
+
+                    <article class="ferramenta" id="t-rotacionar">
+                        <header><h3>Rotacionar</h3><p class="teclas"><kbd>R</kbd></p></header>
+                        <dl class="anatomia">
+                            <div><dt>Como se apresenta</dt><dd>Ferramenta "Rotacionar" (setas em arco) e <kbd>R</kbd>. O cursor vira uma seta circular que gira em volta do <b>Ponto de pivô</b>.</dd></div>
+                            <div><dt>Como usar</dt><dd><kbd>R</kbd> <kbd>Z</kbd> <kbd>90</kbd> <kbd>Enter</kbd> gira 90° em torno do eixo vertical. Valores negativos giram para o outro lado. <kbd>R</kbd> <kbd>R</kbd> ativa a rotação livre (trackball) no Blender.</dd></div>
+                            <div><dt>O que acontece</dt><dd>Muda a <b>Rotação</b> (em graus, na Barra Lateral). Com vários objetos, cada um gira em volta do Ponto de pivô escolhido: <b>Ponto mediano</b> (padrão), <b>Origens individuais</b>, <b>Cursor 3D</b>, <b>Elemento ativo</b> ou <b>Centro da caixa circundante</b> (menu com a tecla <kbd>.</kbd> do teclado comum).</dd></div>
+                            <div><dt>Resultado</dt><dd>No mini Blender: <kbd>R</kbd> <kbd>Z</kbd> <kbd>45</kbd> <kbd>Enter</kbd> e veja Rotação Z = 45,0°.</dd></div>
+                            <div><dt>Onde se usa</dt><dd>Abrir uma porta (girando em volta da dobradiça com o Cursor 3D como pivô), inclinar um telhado, virar rodas. <b>Erro comum:</b> girar com a origem fora do lugar; a peça "orbita" em vez de girar. Veja <a href="#m8">Erros comuns</a>.</dd></div>
+                        </dl>
+                    </article>
+
+                    <article class="ferramenta" id="t-escalar">
+                        <header><h3>Redimensionar</h3><p class="teclas"><kbd>S</kbd></p></header>
+                        <dl class="anatomia">
+                            <div><dt>Como se apresenta</dt><dd>Ferramenta de escala (quadrado com setas) e <kbd>S</kbd>; no Blender 5.2 o comando aparece como <b>Redimensionar</b>, e a propriedade, como <b>Escala</b>. Afaste o mouse do centro para aumentar e aproxime para diminuir.</dd></div>
+                            <div><dt>Como usar</dt><dd><kbd>S</kbd> <kbd>2</kbd> dobra; <kbd>S</kbd> <kbd>0.5</kbd> reduz pela metade; <kbd>S</kbd> <kbd>Z</kbd> <kbd>3</kbd> estica só na altura; <kbd>S</kbd> <kbd>Shift</kbd>+<kbd>Z</kbd> aumenta largura e profundidade, mantendo a altura.</dd></div>
+                            <div><dt>O que acontece</dt><dd>No Modo de objeto, muda a <b>Escala</b> do objeto, não a malha. As <b>Dimensões</b> (tamanho real em metros) mudam junto.</dd></div>
+                            <div><dt>Resultado</dt><dd>No mini Blender: <kbd>S</kbd> <kbd>Z</kbd> <kbd>2</kbd> <kbd>Enter</kbd> → Escala Z 2,000 e Dimensão Z 4,00 m.</dd></div>
+                            <div><dt>Onde se usa</dt><dd>Transformar um cubo em tábua, parede ou pé de mesa. <b>Erro comum:</b> deixar a escala sem aplicar; o Chanfro e outros modificadores ficam desiguais. Solução logo abaixo.</dd></div>
+                        </dl>
+                    </article>
+
+                    <article class="ferramenta" id="t-aplicar">
+                        <header><h3>Aplicar transformações</h3><p class="teclas"><kbd>Ctrl</kbd>+<kbd>A</kbd></p></header>
+                        <dl class="anatomia">
+                            <div><dt>Como se apresenta</dt><dd>Menu <b>Aplicar</b> (no Modo de objeto: Objeto → Aplicar, ou <kbd>Ctrl</kbd>+<kbd>A</kbd>) com <b>Localização</b>, <b>Rotação</b>, <b>Escala</b>, <b>Rotação e escala</b> e <b>Todas as transformações</b>.</dd></div>
+                            <div><dt>Como usar</dt><dd>Depois de redimensionar, <kbd>Ctrl</kbd>+<kbd>A</kbd> → <b>Escala</b>. Faça isso antes de chanfrar, usar modificadores ou exportar.</dd></div>
+                            <div><dt>O que acontece</dt><dd>A escala é "gravada" nos vértices da malha e o objeto volta a ter Escala 1. A aparência e as Dimensões não mudam.</dd></div>
+                            <div><dt>Resultado</dt><dd>No mini Blender: estique com <kbd>S</kbd> <kbd>Z</kbd> <kbd>2</kbd>, depois <kbd>Ctrl</kbd>+<kbd>A</kbd> → Escala. Na Barra Lateral, Escala volta a 1,000 e Dimensão Z continua 4,00 m.</dd></div>
+                            <div><dt>Onde se usa</dt><dd>Antes de exportar .glb para o site, antes do Chanfro, antes de física e simulação. <b>Erro comum:</b> aplicar Localização sem querer e a origem ir para o centro do mundo.</dd></div>
+                        </dl>
+                    </article>
+
+                    <h3 class="sub">Origem, Ponto de pivô e Cursor 3D</h3>
+                    <div class="tabela-limpa">
+                        <div><b>Origem</b><span>O pontinho laranja do objeto: é dele que saem Localização, Rotação e Escala. Para corrigir: Objeto → <b>Definir origem</b> → <b>Origem para a geometria</b>.</span></div>
+                        <div><b>Cursor 3D</b><span>O alvo vermelho e branco. Objetos novos nascem nele. Coloque com <kbd>Shift</kbd>+<kbd>botão direito</kbd>; mande para a seleção com <kbd>Shift</kbd>+<kbd>S</kbd> → <b>Cursor para a seleção</b>.</span></div>
+                        <div><b>Pontos de pivô</b><span>Define em volta de quê a rotação e a escala acontecem. Para a dobradiça de uma porta: Cursor 3D na dobradiça e Ponto de pivô = Cursor 3D.</span></div>
+                    </div>
+                    <button type="button" class="concluir" data-concluir="m3">Marcar como concluído</button>
+                </div>
+            </section>
+
+            <div class="divisor" data-para="#m4b" data-n="4" data-nome="Adicionar" aria-hidden="true"></div>
+
+            <!-- ============ 4 · ADICIONAR E REFERÊNCIAS ============ -->
+            <section id="m4b" class="secao modulo" data-cena>
+                <div class="moldura">
+                    <header class="cabecalho" data-n="4">
+                        <div>
+                            <p class="objeto"><span>Módulo 4</span></p>
+                            <h2 class="titulo" data-palavras>Adicionar objetos e imagens de referência</h2>
+                        </div>
+                        <p class="cabecalho-desc">Toda modelagem começa de uma primitiva e, muitas vezes, de uma foto ou planta ao fundo.</p>
+                    </header>
+
+                    <article class="ferramenta">
+                        <header><h3>Adicionar</h3><p class="teclas"><kbd>Shift</kbd>+<kbd>A</kbd></p></header>
+                        <dl class="anatomia">
+                            <div><dt>Como se apresenta</dt><dd>Menu <b>Adicionar</b> no cabeçalho da vista ou <kbd>Shift</kbd>+<kbd>A</kbd> onde está o mouse. Em <b>Malha</b>: Plano, Cubo, Círculo, Esfera UV, Ico Sphere, Cilindro, Cone, Toróide, Grade e Monkey (alguns nomes seguem em inglês no 5.2).</dd></div>
+                            <div><dt>Como usar</dt><dd>Posicione o Cursor 3D, aperte <kbd>Shift</kbd>+<kbd>A</kbd> → Malha → Cilindro. Logo depois, abra o painel da última operação (canto inferior esquerdo ou <kbd>F9</kbd>) para escolher número de vértices, raio e profundidade <b>antes</b> de editar qualquer coisa.</dd></div>
+                            <div><dt>O que acontece</dt><dd>Um objeto novo nasce no Cursor 3D, entra na <b>Coleção</b> ativa e aparece no <b>Esquematizador</b>, já selecionado.</dd></div>
+                            <div><dt>Resultado</dt><dd>No mini Blender: <kbd>Shift</kbd>+<kbd>botão direito</kbd> no chão, depois <kbd>Shift</kbd>+<kbd>A</kbd> → Toróide. Veja "Toróide" no Esquematizador.</dd></div>
+                            <div><dt>Onde se usa</dt><dd>Cilindro para canecas, latas e rodas; Esfera UV para bolas e cabeças; Plano para chão, folhas e tecidos; Toróide para pneus e anéis. <b>Erro comum:</b> esquecer onde estava o Cursor 3D e o objeto nascer longe ou dentro de outro.</dd></div>
+                        </dl>
+                    </article>
+
+                    <h3 class="sub">Coleções: as pastas da cena</h3>
+                    <div class="tabela-limpa">
+                        <div><b>Para que servem</b><span>Agrupam objetos no Esquematizador (cenário, personagem, luzes). Dá para esconder ou travar a seleção de uma coleção inteira.</span></div>
+                        <div><b>Mover para outra coleção</b><span>Selecione e aperte <kbd>M</kbd> no Modo de objeto (Move to Collection) e escolha ou crie a coleção.</span></div>
+                        <div><b>Nomes</b><span><kbd>F2</kbd> (Renomear Item Ativo) logo depois de criar. "Cubo.017" não diz nada; "Perna_mesa_frente" diz tudo.</span></div>
+                    </div>
+
+                    <h3 class="sub">Imagens de referência (blueprints)</h3>
+                    <ol class="passos">
+                        <li>Vá para a vista em que a imagem foi desenhada: <kbd>Num 1</kbd> para a frente, <kbd>Num 3</kbd> para o lado, <kbd>Num 7</kbd> para o topo.</li>
+                        <li><kbd>Shift</kbd>+<kbd>A</kbd> → <b>Imagem</b> → <b>Referência</b> e escolha o arquivo. A imagem fica de frente para a vista atual.</li>
+                        <li>Nas Propriedades do objeto imagem (aba de dados do Vazio), ajuste <b>Opacidade</b> para ver através dela e <b>Profundidade</b>: <b>Trás</b> deixa a imagem sempre atrás da malha.</li>
+                        <li>Desligue <b>Display in Perspective Mode</b> (ainda em inglês) para a imagem só aparecer nas vistas ortográficas e não atrapalhar quando você orbitar.</li>
+                        <li>Para não selecionar a imagem sem querer, no menu de filtro do Esquematizador, mostre a coluna de seleção (ícone de seta) e desligue a seta na linha da imagem (<b>Disable Selection</b>).</li>
+                        <li>Modele em cima: frente com <kbd>Num 1</kbd>, lado com <kbd>Num 3</kbd>, conferindo as proporções nas duas.</li>
+                    </ol>
+                    <button type="button" class="concluir" data-concluir="m4b">Marcar como concluído</button>
+                </div>
+            </section>
+
+            <div class="divisor" data-para="#m5" data-n="5" data-nome="Edição" aria-hidden="true"></div>
+
+            <!-- ============ 5 · MODO DE EDIÇÃO ============ -->
+            <!--
+                COMO ADICIONAR UMA FERRAMENTA: copie um <article class="ferramenta">, troque o id, o nome, as teclas
+                e os textos. O visor usa data-malha="ferramentas/<chave>" de dados/malhas.json, que é gerado pelo
+                Blender com ferramentas/blender-gerar-dados.py.
+            -->
+            <section id="m5" class="secao modulo" data-cena>
+                <div class="moldura">
+                    <header class="cabecalho" data-n="5">
+                        <div>
+                            <p class="objeto"><span>Módulo 5 · <kbd>Tab</kbd></span></p>
+                            <h2 class="titulo" data-palavras>Modelar no Modo de edição</h2>
+                        </div>
+                        <p class="cabecalho-desc">No Modo de objeto você move a peça inteira; no Modo de edição, os vértices, arestas e faces que formam a peça. Os modelos abaixo saíram do Blender 5.2: arraste para girar e compare antes e depois.</p>
+                    </header>
+                    <div class="tabela-limpa">
+                        <div><b>Vértices <kbd>1</kbd> · Arestas <kbd>2</kbd> · Faces <kbd>3</kbd></b><span>Escolhem o que o clique seleciona. Os mesmos três botões ficam no cabeçalho da vista.</span></div>
+                        <div><b>Selecionar</b><span>Clique; <kbd>Shift</kbd>+clique soma; <kbd>A</kbd> seleciona tudo; <kbd>Alt</kbd>+<kbd>A</kbd> desmarca; <kbd>Alt</kbd>+clique numa aresta seleciona o anel inteiro (loop).</span></div>
+                        <div><b>G, R e S também valem aqui</b><span>No mini Blender: <kbd>Tab</kbd>, clique num vértice do cubo, <kbd>G</kbd> <kbd>Z</kbd> <kbd>1</kbd> <kbd>Enter</kbd>. Só aquele canto sobe.</span></div>
+                    </div>
+
+                    <article class="ferramenta" id="t-extrusao">
+                        <header><h3>Extrusão</h3><p class="teclas"><kbd>E</kbd></p></header>
+                        <div class="ficha-corpo">
+                            <dl class="anatomia">
+                                <div><dt>Como se apresenta</dt><dd>Ferramenta <b>Executar extrusão de região</b> na Barra de Ferramentas, menu Malha → <b>Extrusão</b> (<kbd>Alt</kbd>+<kbd>E</kbd> mostra as variações) e atalho <kbd>E</kbd>.</dd></div>
+                                <div><dt>Como usar</dt><dd>Selecione faces (<kbd>3</kbd>), aperte <kbd>E</kbd> e mova o mouse; com faces, a extrusão já segue a direção da normal. Digite o valor (<kbd>E</kbd> <kbd>1.2</kbd>) e confirme. <kbd>F9</kbd> ajusta depois.</dd></div>
+                                <div><dt>O que acontece</dt><dd>O Blender duplica a borda da seleção, liga a cópia à malha com faces novas nas laterais e já entra no "mover". A face de cima continua uma só, só que mais alta.</dd></div>
+                                <div><dt>Resultado</dt><dd>Cubo: 8 → 12 vértices e 6 → 10 faces, como mostra o visor.</dd></div>
+                                <div><dt>Onde se usa</dt><dd>Andares de um prédio, braços de uma poltrona, chaminé, letras em 3D, pernas de uma mesa a partir de um tampo. <b>Erro comum:</b> apertar <kbd>E</kbd> e cancelar com <kbd>Esc</kbd>: o movimento é cancelado, mas a geometria duplicada fica lá, escondida. Use <kbd>Ctrl</kbd>+<kbd>Z</kbd> ou <kbd>M</kbd> → By Distance.</dd></div>
+                            </dl>
+                            <figure class="visor" data-malha="ferramentas/extrusao"><canvas></canvas><figcaption><span class="visor-rotulo"></span><span class="visor-estados" role="group" aria-label="Antes e depois"></span><dl class="visor-cont"></dl></figcaption></figure>
+                        </div>
+                    </article>
+
+                    <article class="ferramenta" id="t-inserir">
+                        <header><h3>Insertar faces</h3><p class="teclas"><kbd>I</kbd></p></header>
+                        <div class="ficha-corpo">
+                            <dl class="anatomia">
+                                <div><dt>Como se apresenta</dt><dd>Ferramenta <b>Insertar faces</b> (o Blender 5.2 traduz "Inset" assim), menu Face e atalho <kbd>I</kbd>.</dd></div>
+                                <div><dt>Como usar</dt><dd>Selecione uma face, <kbd>I</kbd> e puxe o mouse em direção ao centro. Com várias faces, aperte <kbd>I</kbd> de novo para insertar cada uma separadamente (opção Individual no painel). Ajuste <b>Espessura</b> e <b>Profundidade</b> com <kbd>F9</kbd>.</dd></div>
+                                <div><dt>O que acontece</dt><dd>Nasce uma face menor dentro da original, cercada por um anel de faces que a liga às bordas.</dd></div>
+                                <div><dt>Resultado</dt><dd>8 → 12 vértices e 6 → 10 faces. A face nova (laranja) está pronta para uma extrusão.</dd></div>
+                                <div><dt>Onde se usa</dt><dd>Tela de celular, moldura de janela, borda de prato, gaveta (Insertar + Extrusão para dentro). <b>Erro comum:</b> insertar várias faces juntas quando queria uma moldura em cada.</dd></div>
+                            </dl>
+                            <figure class="visor" data-malha="ferramentas/inserir"><canvas></canvas><figcaption><span class="visor-rotulo"></span><span class="visor-estados" role="group" aria-label="Antes e depois"></span><dl class="visor-cont"></dl></figcaption></figure>
+                        </div>
+                    </article>
+
+                    <article class="ferramenta" id="t-chanfro">
+                        <header><h3>Chanfro</h3><p class="teclas"><kbd>Ctrl</kbd>+<kbd>B</kbd></p></header>
+                        <div class="ficha-corpo">
+                            <dl class="anatomia">
+                                <div><dt>Como se apresenta</dt><dd>Em português o "Bevel" se chama <b>Chanfro</b>: ferramenta na Barra de Ferramentas, menu Aresta e atalho <kbd>Ctrl</kbd>+<kbd>B</kbd> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> chanfra só vértices).</dd></div>
+                                <div><dt>Como usar</dt><dd>Selecione arestas, <kbd>Ctrl</kbd>+<kbd>B</kbd>, afaste o mouse para aumentar a <b>Largura</b> e gire a roda para mudar os <b>Segmentos</b>. Clique confirma.</dd></div>
+                                <div><dt>O que acontece</dt><dd>Cada aresta vira uma faixa de faces; com mais segmentos, a faixa fica arredondada.</dd></div>
+                                <div><dt>Resultado</dt><dd>4 arestas de cima com 3 segmentos: 8 → 20 vértices, 6 → 18 faces.</dd></div>
+                                <div><dt>Onde se usa</dt><dd>Quinas de móveis e celulares, peças mecânicas, qualquer borda que deva pegar luz. Nada no mundo real tem aresta perfeitamente viva. <b>Erro comum:</b> chanfro desigual por escala não aplicada (<kbd>Ctrl</kbd>+<kbd>A</kbd> → Escala antes).</dd></div>
+                            </dl>
+                            <figure class="visor" data-malha="ferramentas/chanfro"><canvas></canvas><figcaption><span class="visor-rotulo"></span><span class="visor-estados" role="group" aria-label="Antes e depois"></span><dl class="visor-cont"></dl></figcaption></figure>
+                        </div>
+                    </article>
+
+                    <article class="ferramenta" id="t-aneis">
+                        <header><h3>Cortar anéis e deslizar</h3><p class="teclas"><kbd>Ctrl</kbd>+<kbd>R</kbd></p></header>
+                        <div class="ficha-corpo">
+                            <dl class="anatomia">
+                                <div><dt>Como se apresenta</dt><dd>Ferramenta de corte de anel (Loop Cut) e <kbd>Ctrl</kbd>+<kbd>R</kbd>. Ao passar o mouse sobre uma aresta, uma linha colorida mostra onde o anel vai passar.</dd></div>
+                                <div><dt>Como usar</dt><dd><kbd>Ctrl</kbd>+<kbd>R</kbd>, passe o mouse na aresta, gire a roda para mais cortes, clique uma vez para criar e mova para deslizar; clique de novo para fixar (botão direito deixa no meio). Painel: <b>Número de cortes</b> e <b>Suavidade</b>.</dd></div>
+                                <div><dt>O que acontece</dt><dd>Um anel de arestas atravessa todas as faces em volta, como um elástico em volta da peça.</dd></div>
+                                <div><dt>Resultado</dt><dd>2 cortes no cubo: 8 → 16 vértices, 6 → 14 faces.</dd></div>
+                                <div><dt>Onde se usa</dt><dd>Segurar a forma antes da Subdivisão de superfície, dividir uma parede para abrir janela, dobras de braços e pernas. <b>Erro comum:</b> o anel "para" em triângulos e faces com muitos lados (n-gonos); mantenha a malha em quadriláteros.</dd></div>
+                            </dl>
+                            <figure class="visor" data-malha="ferramentas/aneis"><canvas></canvas><figcaption><span class="visor-rotulo"></span><span class="visor-estados" role="group" aria-label="Antes e depois"></span><dl class="visor-cont"></dl></figcaption></figure>
+                        </div>
+                    </article>
+
+                    <article class="ferramenta" id="t-faca">
+                        <header><h3>Faca</h3><p class="teclas"><kbd>K</kbd></p></header>
+                        <div class="ficha-corpo">
+                            <dl class="anatomia">
+                                <div><dt>Como se apresenta</dt><dd>Ferramenta <b>Faca</b> e <kbd>K</kbd>. O cursor vira uma faca e marca cada ponto onde o corte vai passar.</dd></div>
+                                <div><dt>Como usar</dt><dd><kbd>K</kbd>, clique ponto a ponto sobre as arestas, <kbd>Enter</kbd> confirma, <kbd>Esc</kbd> cancela. <kbd>C</kbd> trava ângulos, <kbd>Z</kbd> corta através da malha toda (inclusive o lado de trás).</dd></div>
+                                <div><dt>O que acontece</dt><dd>Cria vértices onde a linha cruza as arestas e divide as faces nesse caminho.</dd></div>
+                                <div><dt>Resultado</dt><dd>Corte inclinado na face da frente: 8 → 10 vértices, 6 → 7 faces.</dd></div>
+                                <div><dt>Onde se usa</dt><dd>Recortes de painel de carro, divisões irregulares, contornos de bolsos e costuras. <b>Erro comum:</b> cortar só a frente quando queria atravessar (esqueceu o <kbd>Z</kbd>).</dd></div>
+                            </dl>
+                            <figure class="visor" data-malha="ferramentas/faca"><canvas></canvas><figcaption><span class="visor-rotulo"></span><span class="visor-estados" role="group" aria-label="Antes e depois"></span><dl class="visor-cont"></dl></figcaption></figure>
+                        </div>
+                    </article>
+
+                    <article class="ferramenta" id="t-preencher">
+                        <header><h3>Preencher</h3><p class="teclas"><kbd>F</kbd></p></header>
+                        <div class="ficha-corpo">
+                            <dl class="anatomia">
+                                <div><dt>Como se apresenta</dt><dd>Comando <b>Criar arestas ou faces</b>, no menu Vértice e com <kbd>F</kbd>.</dd></div>
+                                <div><dt>Como usar</dt><dd>Dois vértices + <kbd>F</kbd> criam uma aresta; três ou mais, ou uma borda aberta inteira, + <kbd>F</kbd> criam uma face.</dd></div>
+                                <div><dt>O que acontece</dt><dd>A borda selecionada vira o contorno de uma face nova, fechando o buraco.</dd></div>
+                                <div><dt>Resultado</dt><dd>Cubo sem tampa (5 faces) volta a ter 6.</dd></div>
+                                <div><dt>Onde se usa</dt><dd>Tampar buracos, fechar o fundo de um copo, ligar dois vértices soltos. <b>Erro comum:</b> preencher uma borda com muitos vértices e criar um n-gono, que sombreia mal e atrapalha os cortes de anel.</dd></div>
+                            </dl>
+                            <figure class="visor" data-malha="ferramentas/preencher"><canvas></canvas><figcaption><span class="visor-rotulo"></span><span class="visor-estados" role="group" aria-label="Antes e depois"></span><dl class="visor-cont"></dl></figcaption></figure>
+                        </div>
+                    </article>
+
+                    <article class="ferramenta" id="t-fundir">
+                        <header><h3>Fundir</h3><p class="teclas"><kbd>M</kbd></p></header>
+                        <div class="ficha-corpo">
+                            <dl class="anatomia">
+                                <div><dt>Como se apresenta</dt><dd>"Merge" virou <b>Fundir</b>. O menu do <kbd>M</kbd> ainda mostra as opções em inglês: At Center, At Cursor, Collapse, At First, At Last e By Distance.</dd></div>
+                                <div><dt>Como usar</dt><dd>Selecione os vértices, <kbd>M</kbd> → <b>At Center</b> (no centro) ou <b>By Distance</b> para limpar vértices repetidos que ocupam o mesmo lugar.</dd></div>
+                                <div><dt>O que acontece</dt><dd>Os vértices viram um só; arestas e faces que dependiam deles se ajustam ou somem.</dd></div>
+                                <div><dt>Resultado</dt><dd>Os 4 vértices de cima fundidos no centro: o cubo vira pirâmide (8 → 5 vértices).</dd></div>
+                                <div><dt>Onde se usa</dt><dd>Ponta de lápis, telhado de casinha, fechar a ponta de um cone, limpar duplicados depois de espelhar ou de um <kbd>E</kbd> cancelado.</dd></div>
+                            </dl>
+                            <figure class="visor" data-malha="ferramentas/fundir"><canvas></canvas><figcaption><span class="visor-rotulo"></span><span class="visor-estados" role="group" aria-label="Antes e depois"></span><dl class="visor-cont"></dl></figcaption></figure>
+                        </div>
+                    </article>
+
+                    <article class="ferramenta" id="t-separar">
+                        <header><h3>Separar</h3><p class="teclas"><kbd>P</kbd></p></header>
+                        <div class="ficha-corpo">
+                            <dl class="anatomia">
+                                <div><dt>Como se apresenta</dt><dd>Menu <b>Separar</b> com <kbd>P</kbd>: <b>Seleção</b>, <b>Através do material</b> e <b>Através das Partes Soltas</b>.</dd></div>
+                                <div><dt>Como usar</dt><dd>No Modo de edição, selecione a parte (<kbd>L</kbd> sobre ela seleciona a peça conectada), <kbd>P</kbd> → Seleção. Volte com <kbd>Tab</kbd>: agora são dois objetos.</dd></div>
+                                <div><dt>O que acontece</dt><dd>A parte sai da malha e vira um objeto novo, com nome próprio no Esquematizador. O caminho inverso é <b>Juntar</b> (<kbd>Ctrl</kbd>+<kbd>J</kbd>).</dd></div>
+                                <div><dt>Resultado</dt><dd>No visor, a tampa (ciano) virou outro objeto e pode ser movida sozinha.</dd></div>
+                                <div><dt>Onde se usa</dt><dd>Tampa de pote, rodas de um carrinho, peças que precisam de materiais ou movimentos diferentes.</dd></div>
+                            </dl>
+                            <figure class="visor" data-malha="ferramentas/separar"><canvas></canvas><figcaption><span class="visor-rotulo"></span><span class="visor-estados" role="group" aria-label="Antes e depois"></span><dl class="visor-cont"></dl></figcaption></figure>
+                        </div>
+                    </article>
+
+                    <article class="ferramenta" id="t-proporcional">
+                        <header><h3>Edição proporcional</h3><p class="teclas"><kbd>O</kbd></p></header>
+                        <div class="ficha-corpo">
+                            <dl class="anatomia">
+                                <div><dt>Como se apresenta</dt><dd>Botão de círculo concêntrico no cabeçalho da vista e <kbd>O</kbd> para ligar/desligar. Durante o <kbd>G</kbd>, um círculo mostra o alcance da influência.</dd></div>
+                                <div><dt>Como usar</dt><dd>Ligue com <kbd>O</kbd>, selecione um vértice, <kbd>G</kbd> <kbd>Z</kbd> e gire a roda do mouse para mudar o tamanho do círculo. O formato da queda se escolhe no menu ao lado (<b>Suavizar</b>, <b>Ressaltar</b>, <b>Linear</b>, <b>Constante</b>…).</dd></div>
+                                <div><dt>O que acontece</dt><dd>O vértice selecionado move 100%; os vizinhos dentro do círculo movem menos, quanto mais longe estiverem.</dd></div>
+                                <div><dt>Resultado</dt><dd>Compare os três estados: sem a edição proporcional sai um espeto; com ela, um morro suave.</dd></div>
+                                <div><dt>Onde se usa</dt><dd>Terrenos e morros, almofadas, tecidos, ajustes de rosto. <b>Erro comum:</b> esquecer ligado e deformar partes longe sem perceber: olhe o círculo antes de confirmar.</dd></div>
+                            </dl>
+                            <figure class="visor" data-malha="ferramentas/proporcional"><canvas></canvas><figcaption><span class="visor-rotulo"></span><span class="visor-estados" role="group" aria-label="Estados"></span><dl class="visor-cont"></dl></figcaption></figure>
+                        </div>
+                    </article>
+                    <button type="button" class="concluir" data-concluir="m5">Marcar como concluído</button>
+                </div>
+            </section>
+
+            <div class="divisor" data-para="#m6" data-n="6" data-nome="Modificadores" aria-hidden="true"></div>
+
+            <!-- ============ 6 · MODIFICADORES ============ -->
+            <section id="m6" class="secao modulo" data-cena>
+                <div class="moldura">
+                    <header class="cabecalho" data-n="6">
+                        <div>
+                            <p class="objeto"><span>Módulo 6</span></p>
+                            <h2 class="titulo" data-palavras>Modificadores: modelar sem destruir</h2>
+                        </div>
+                        <p class="cabecalho-desc">Um modificador muda o resultado sem mexer na malha original: dá para desligar, mudar valores ou apagar a qualquer momento. Onde: Propriedades → aba <b>Modificadores</b> (chave inglesa) → <b>Adicionar modificador</b> → <b>Gerar</b>.</p>
+                    </header>
+
+                    <article class="ferramenta" id="mod-espelhar">
+                        <header><h3>Espelhar</h3><p class="teclas">Gerar</p></header>
+                        <div class="ficha-corpo">
+                            <dl class="anatomia">
+                                <div><dt>Como se apresenta</dt><dd>Painel com <b>Eixo do Espelho</b> (X, Y, Z), <b>Dividir Eixo</b> e a opção <b>Cortar</b> (Clipping), que impede os vértices do meio de atravessarem o plano do espelho.</dd></div>
+                                <div><dt>Como usar</dt><dd>Modele só metade, com a origem no centro do objeto. Adicione Espelhar, eixo X, ligue <b>Cortar</b>.</dd></div>
+                                <div><dt>O que acontece</dt><dd>O Blender desenha a outra metade invertida, em tempo real: o que você edita de um lado aparece do outro.</dd></div>
+                                <div><dt>Resultado</dt><dd>Meia caixa (9 faces) vira a peça inteira (18 faces).</dd></div>
+                                <div><dt>Onde se usa</dt><dd>Rostos, carros, cadeiras, qualquer coisa simétrica. <b>Erro comum:</b> origem fora do centro e o espelho aparecer longe.</dd></div>
+                            </dl>
+                            <figure class="visor" data-malha="modificadores/espelhar"><canvas></canvas><figcaption><span class="visor-rotulo"></span><span class="visor-estados" role="group" aria-label="Antes e depois"></span><dl class="visor-cont"></dl></figcaption></figure>
+                        </div>
+                    </article>
+
+                    <article class="ferramenta" id="mod-subdivisao">
+                        <header><h3>Subdivisão de superfície</h3><p class="teclas"><kbd>Ctrl</kbd>+<kbd>1</kbd> a <kbd>3</kbd></p></header>
+                        <div class="ficha-corpo">
+                            <dl class="anatomia">
+                                <div><dt>Como se apresenta</dt><dd>Painel com <b>Níveis</b> (na vista) e <b>Níveis de renderização</b>. No Modo de objeto, <kbd>Ctrl</kbd>+<kbd>1</kbd>, <kbd>2</kbd> ou <kbd>3</kbd> adiciona o modificador já com esse nível.</dd></div>
+                                <div><dt>Como usar</dt><dd>Use 1 ou 2 na vista para não pesar; mais nos Níveis de renderização, se precisar. Controle o arredondamento com cortes de anel (<kbd>Ctrl</kbd>+<kbd>R</kbd>) perto das bordas.</dd></div>
+                                <div><dt>O que acontece</dt><dd>Cada nível divide cada face em quatro e alisa a forma: o número de faces multiplica por 4.</dd></div>
+                                <div><dt>Resultado</dt><dd>Cubo: 6 → 24 → 96 → 384 faces. Escolha o nível no visor.</dd></div>
+                                <div><dt>Onde se usa</dt><dd>Objetos orgânicos e suaves: almofadas, personagens, carros, canecas. <b>Erro comum:</b> nível alto demais e o computador travar; ou um cubo virando "bolha" por falta de arestas de apoio.</dd></div>
+                            </dl>
+                            <figure class="visor" data-malha="modificadores/subdivisao"><canvas></canvas><figcaption><span class="visor-rotulo"></span><span class="visor-estados" role="group" aria-label="Níveis"></span><dl class="visor-cont"></dl></figcaption></figure>
+                        </div>
+                    </article>
+
+                    <article class="ferramenta" id="mod-solidificar">
+                        <header><h3>Solidificar</h3><p class="teclas">Gerar</p></header>
+                        <div class="ficha-corpo">
+                            <dl class="anatomia">
+                                <div><dt>Como se apresenta</dt><dd>Painel com <b>Espessura</b> e <b>Deslocamento</b>.</dd></div>
+                                <div><dt>Como usar</dt><dd>Em uma superfície sem espessura (um plano, uma folha), adicione Solidificar e defina a Espessura. Valor negativo engrossa para o outro lado.</dd></div>
+                                <div><dt>O que acontece</dt><dd>O Blender cria uma segunda "casca" paralela e liga as bordas, formando uma peça com volume.</dd></div>
+                                <div><dt>Resultado</dt><dd>Folha ondulada (100 faces) com 0,3 m de espessura (240 faces).</dd></div>
+                                <div><dt>Onde se usa</dt><dd>Paredes, telhas, papel, tecidos, cascas de objetos que precisam de espessura para impressão 3D.</dd></div>
+                            </dl>
+                            <figure class="visor" data-malha="modificadores/solidificar"><canvas></canvas><figcaption><span class="visor-rotulo"></span><span class="visor-estados" role="group" aria-label="Antes e depois"></span><dl class="visor-cont"></dl></figcaption></figure>
+                        </div>
+                    </article>
+
+                    <article class="ferramenta" id="mod-chanfro">
+                        <header><h3>Chanfro (modificador)</h3><p class="teclas">Gerar</p></header>
+                        <div class="ficha-corpo">
+                            <dl class="anatomia">
+                                <div><dt>Como se apresenta</dt><dd>Mesmo resultado da ferramenta <kbd>Ctrl</kbd>+<kbd>B</kbd>, mas ajustável a qualquer hora: <b>Largura</b>, <b>Segmentos</b> e <b>Limite</b> (por padrão, <b>Ângulo</b> de 30°).</dd></div>
+                                <div><dt>Como usar</dt><dd>Aplique a escala antes (<kbd>Ctrl</kbd>+<kbd>A</kbd>), adicione o Chanfro, ajuste a Largura e use 2 a 4 Segmentos para bordas arredondadas.</dd></div>
+                                <div><dt>O que acontece</dt><dd>Só as arestas mais "vivas" que o ângulo-limite recebem chanfro; as suaves ficam como estão.</dd></div>
+                                <div><dt>Resultado</dt><dd>1 segmento corta as quinas; 4 segmentos arredondam.</dd></div>
+                                <div><dt>Onde se usa</dt><dd>Móveis, eletrônicos, peças mecânicas: bordas que brilham na luz.</dd></div>
+                            </dl>
+                            <figure class="visor" data-malha="modificadores/chanfro"><canvas></canvas><figcaption><span class="visor-rotulo"></span><span class="visor-estados" role="group" aria-label="Estados"></span><dl class="visor-cont"></dl></figcaption></figure>
+                        </div>
+                    </article>
+
+                    <article class="ferramenta" id="mod-matriz">
+                        <header><h3>Matriz</h3><p class="teclas">Gerar</p></header>
+                        <div class="ficha-corpo">
+                            <dl class="anatomia">
+                                <div><dt>Como se apresenta</dt><dd>"Array" se chama <b>Matriz</b>. Painel com <b>Contagem</b> e <b>Deslocamento relativo</b> (distância em relação ao tamanho do próprio objeto).</dd></div>
+                                <div><dt>Como usar</dt><dd>Defina a Contagem e o Deslocamento relativo em X (1 = encostado; 1,3 = com espaço).</dd></div>
+                                <div><dt>O que acontece</dt><dd>Cópias em fila, todas ligadas ao original: mude o original e todas mudam.</dd></div>
+                                <div><dt>Resultado</dt><dd>Contagem 1, 3 e 5 no visor.</dd></div>
+                                <div><dt>Onde se usa</dt><dd>Degraus de escada, cerca, teclas de teclado, tijolos, elos de corrente.</dd></div>
+                            </dl>
+                            <figure class="visor" data-malha="modificadores/matriz"><canvas></canvas><figcaption><span class="visor-rotulo"></span><span class="visor-estados" role="group" aria-label="Contagem"></span><dl class="visor-cont"></dl></figcaption></figure>
+                        </div>
+                    </article>
+
+                    <article class="ferramenta" id="mod-ordem">
+                        <header><h3>A ordem da pilha muda tudo</h3><p class="teclas">de cima para baixo</p></header>
+                        <div class="ficha-corpo">
+                            <dl class="anatomia">
+                                <div><dt>Como se apresenta</dt><dd>Os modificadores formam uma pilha na aba Modificadores; o de cima é calculado primeiro. Para reordenar, arraste pela alça do painel ou use o menu do modificador.</dd></div>
+                                <div><dt>Como usar</dt><dd>Mesmo cubo, mesmos dois modificadores: Chanfro (Largura 0,3, 2 segmentos) e Subdivisão (nível 2). Só a ordem muda.</dd></div>
+                                <div><dt>O que acontece</dt><dd><b>Chanfro → Subdivisão:</b> o chanfro cria arestas de apoio e a subdivisão alisa sem perder a forma. <b>Subdivisão → Chanfro:</b> a subdivisão deixa tudo arredondado, nenhuma aresta passa de 30° e o Chanfro, com Limite em Ângulo, não tem onde agir.</dd></div>
+                                <div><dt>Resultado</dt><dd>Gerado no Blender 5.2: 864 faces com cantos firmes contra 96 faces que são só a subdivisão.</dd></div>
+                                <div><dt>Onde se usa</dt><dd>Sempre que somar modificadores. Regra prática: modificadores que "cortam" ou "geram bordas" antes; Subdivisão perto do fim.</dd></div>
+                            </dl>
+                            <figure class="visor" data-malha="modificadores/ordem"><canvas></canvas><figcaption><span class="visor-rotulo"></span><span class="visor-estados" role="group" aria-label="Ordem"></span><dl class="visor-cont"></dl></figcaption></figure>
+                        </div>
+                    </article>
+                    <p class="experimente"><b>Para fixar no modelo:</b> passe o mouse sobre o painel do modificador e use <kbd>Ctrl</kbd>+<kbd>A</kbd> (<b>Aplicar modificador</b>). Antes disso, o exportador .glb também pode aplicar por você (veja o módulo 7).</p>
+                    <button type="button" class="concluir" data-concluir="m6">Marcar como concluído</button>
+                </div>
+            </section>
+
+            <div class="divisor" data-para="#m7" data-n="7" data-nome="Render" aria-hidden="true"></div>
+
+            <!-- ============ 7 · MATERIAL, LUZ, CÂMERA, RENDER E EXPORTAÇÃO ============ -->
+            <section id="m7" class="secao modulo" data-cena>
+                <div class="moldura">
+                    <header class="cabecalho" data-n="7">
+                        <div>
+                            <p class="objeto"><span>Módulo 7</span></p>
+                            <h2 class="titulo" data-palavras>Material, luz, câmera e render</h2>
+                        </div>
+                        <p class="cabecalho-desc">Todas as imagens desta seção foram renderizadas no Blender 5.2 com as mesmas cenas, mudando só o que está sendo comparado.</p>
+                    </header>
+
+                    <h3 class="sub">Sombreamento suavizado × achatado</h3>
+                    <div class="dupla">
+                        <figure class="comparar" style="--pos: 50%">
+                            <img src="renders/sombreamento_achatado.webp?v=1" alt="Macaco com Sombreamento achatado: cada face aparece como uma placa reta" width="720" height="450" loading="lazy">
+                            <img class="comparar-depois" src="renders/sombreamento_suavizado.webp?v=1" alt="O mesmo macaco com Sombreamento suavizado: superfície lisa" width="720" height="450" loading="lazy">
+                            <input type="range" min="0" max="100" value="50" aria-label="Comparar achatado e suavizado">
+                            <figcaption><span>Sombreamento achatado</span><span>Sombreamento suavizado</span></figcaption>
+                        </figure>
+                        <div class="tabela-limpa">
+                            <div><b>Onde fica</b><span>Modo de objeto → menu Objeto → <b>Sombreamento suavizado</b> ou <b>Sombreamento achatado</b> (também no botão direito).</span></div>
+                            <div><b>O que muda</b><span>Só a forma de calcular a luz entre as faces; a malha continua a mesma. Para manter quinas vivas em peças suavizadas, use <b>Shade Auto Smooth</b> (ainda em inglês).</span></div>
+                        </div>
+                    </div>
+
+                    <h3 class="sub">Material: Cor de base, Metálico e Rugosidade</h3>
+                    <div class="dupla">
+                        <figure class="render-grade">
+                            <img src="renders/materiais_rugosidade_metalico.webp?v=1" alt="Dez esferas: em cima não metálicas, embaixo metálicas; da esquerda para a direita a Rugosidade vai de 0 a 1" width="720" height="450" loading="lazy">
+                            <figcaption><span>Rugosidade 0 → 1</span><span>em cima: Metálico 0 · embaixo: Metálico 1</span></figcaption>
+                        </figure>
+                        <ol class="passos">
+                            <li>Selecione o objeto, Propriedades → aba <b>Materiais</b> → <b>Novo</b>.</li>
+                            <li>O material nasce com o nó <b>Principled BSDF</b> (o nome do nó ainda aparece em inglês).</li>
+                            <li><b>Cor de base</b>: a cor do material. <b>Metálico</b>: 0 para plástico, madeira e tecido; 1 para metal. <b>Rugosidade</b>: 0 é espelho; 1 é fosco.</li>
+                            <li>Veja o resultado com o sombreamento <b>Material Preview</b> ou <b>Renderizar</b>.</li>
+                        </ol>
+                    </div>
+
+                    <h3 class="sub">Tipos de luz</h3>
+                    <div class="luzes" id="luzes">
+                        <div role="tablist" aria-label="Tipo de luz" class="alternar-luz">
+                            <button type="button" role="tab" aria-selected="true" data-luz="ponto">Ponto</button>
+                            <button type="button" role="tab" aria-selected="false" data-luz="sol" tabindex="-1">Sol</button>
+                            <button type="button" role="tab" aria-selected="false" data-luz="spot" tabindex="-1">Spot</button>
+                            <button type="button" role="tab" aria-selected="false" data-luz="area" tabindex="-1">Área</button>
+                        </div>
+                        <div class="dupla">
+                            <img id="luz-img" src="renders/luz_ponto.webp?v=1" alt="Cena iluminada por uma luz Ponto" width="720" height="450" loading="lazy">
+                            <p class="luz-texto" id="luz-texto" aria-live="polite"></p>
+                        </div>
+                    </div>
+
+                    <h3 class="sub">Câmera e render</h3>
+                    <div class="tabela-limpa">
+                        <div><b>Olhar pela câmera <kbd>Num 0</kbd></b><span>Mostra o que vai sair na imagem final.</span></div>
+                        <div><b>Levar a câmera para a vista <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Num 0</kbd></b><span>Align Active Camera to View: enquadre do jeito que gosta e aperte. Para ajustar fino, Barra Lateral (<kbd>N</kbd>) → Visualizar → <b>Bloquear a câmera para a visualização</b> e navegue normalmente.</span></div>
+                        <div><b>Motor de Render</b><span>Propriedades → aba Render. <b>EEVEE</b> é rápido (tempo real). <b>Cycles</b> traça raios de luz: reflexos e sombras mais fiéis, mais lento.</span></div>
+                        <div><b>Renderizar imagem <kbd>F12</kbd></b><span>Abre a janela do render. Para guardar: Imagem → Salvar como (<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd>), formato PNG.</span></div>
+                    </div>
+                    <figure class="comparar" style="--pos: 50%">
+                        <img src="renders/motor_eevee.webp?v=1" alt="Cena renderizada com EEVEE" width="720" height="450" loading="lazy">
+                        <img class="comparar-depois" src="renders/motor_cycles.webp?v=1" alt="A mesma cena renderizada com Cycles" width="720" height="450" loading="lazy">
+                        <input type="range" min="0" max="100" value="50" aria-label="Comparar EEVEE e Cycles">
+                        <figcaption><span>EEVEE · 32 amostras</span><span>Cycles · 48 amostras</span></figcaption>
+                    </figure>
+
+                    <h3 class="sub">Exportar .glb para a web</h3>
+                    <ol class="passos">
+                        <li>Aplique a escala (<kbd>Ctrl</kbd>+<kbd>A</kbd> → Escala) e confira as normais (módulo 8).</li>
+                        <li>Selecione o que vai exportar e vá em <b>Arquivo</b> → <b>Exportar</b> → <b>glTF 2.0 (.glb/.gltf)</b>.</li>
+                        <li>Em <b>Formato</b>, deixe <b>glTF Binary (.glb)</b>: um arquivo só, com malha, materiais e texturas.</li>
+                        <li>Em Include, marque <b>Objetos selecionados</b>; em Dados → Malha, deixe <b>Aplicar modificadores</b> ligado; em Transformações, <b>+Y Para cima</b> (o padrão da web).</li>
+                        <li>Abra o .glb no <a href="https://gltf-viewer.donmccurdy.com/" target="_blank" rel="noopener noreferrer">glTF Viewer<span class="sr-only"> (nova aba)</span></a> antes de pôr no site, como na atividade <a href="../02-atividade-site-com-modelos-3d/">Mundo 3D</a>.</li>
+                    </ol>
+                    <button type="button" class="concluir" data-concluir="m7">Marcar como concluído</button>
+                </div>
+            </section>
+
+            <div class="divisor" data-para="#m8" data-n="8" data-nome="Erros" aria-hidden="true"></div>
+
+            <!-- ============ 8 · ERROS COMUNS ============ -->
+            <section id="m8" class="secao modulo" data-cena>
+                <div class="moldura">
+                    <header class="cabecalho" data-n="8">
+                        <div>
+                            <p class="objeto"><span>Módulo 8</span></p>
+                            <h2 class="titulo" data-palavras>Erros de iniciante e como sair deles</h2>
+                        </div>
+                        <p class="cabecalho-desc">Reunidos do manual oficial, de guias para iniciantes e do que mais aparece em aula.</p>
+                    </header>
+                    <!-- COMO ADICIONAR: copie um <details class="erro">; resuma o sintoma no <summary>. -->
+                    <div class="erros" data-cascata>
+                        <details class="erro"><summary>"Aperto G e nada acontece"</summary><p>Os atalhos valem para a área onde está o ponteiro. Ponha o mouse sobre a Janela de Exibição 3D. Se estiver lá, veja se há algo selecionado (clique no objeto).</p></details>
+                        <details class="erro"><summary>"Queria mexer numa face e o objeto inteiro mexeu"</summary><p>Você está no Modo de objeto. Aperte <kbd>Tab</kbd> para o Modo de edição e escolha Vértices, Arestas ou Faces (<kbd>1</kbd>, <kbd>2</kbd>, <kbd>3</kbd>).</p></details>
+                        <details class="erro"><summary>"O chanfro (ou outro modificador) ficou torto, desigual"</summary><p>Escala não aplicada: o objeto foi esticado no Modo de objeto. <kbd>Ctrl</kbd>+<kbd>A</kbd> → <b>Escala</b>, depois refaça o chanfro. Confira na Barra Lateral: Escala deve estar em 1.</p></details>
+                        <details class="erro"><summary>"Faces escuras ou estranhas; no site o modelo aparece com buracos"</summary><p>Normais invertidas (faces "do avesso"). Ligue <b>Face Orientation</b> no menu Overlays: azul é o lado de fora, vermelho é o de dentro. Para corrigir: Modo de edição, <kbd>A</kbd>, <kbd>Shift</kbd>+<kbd>N</kbd> (<b>Recalculate Outside</b>).</p></details>
+                        <details class="erro"><summary>"Apertei E, cancelei, e agora a malha está estranha"</summary><p>O <kbd>Esc</kbd> cancelou só o movimento: as faces duplicadas ficaram no mesmo lugar. <kbd>Ctrl</kbd>+<kbd>Z</kbd>, ou selecione tudo e <kbd>M</kbd> → <b>By Distance</b> (Merge by Distance) para fundir os repetidos.</p></details>
+                        <details class="erro"><summary>"O objeto gira em volta de um ponto esquisito"</summary><p>A origem está fora da peça. Objeto → <b>Definir origem</b> → <b>Origem para a geometria</b>. Ou confira o <b>Ponto de pivô</b>.</p></details>
+                        <details class="erro"><summary>"Sumiu tudo / não acho meu objeto"</summary><p><kbd>Home</kbd> enquadra a cena toda e <kbd>Num .</kbd> a seleção. Se ainda não aparecer, ele pode estar oculto: <kbd>Alt</kbd>+<kbd>H</kbd> mostra os ocultos. Clique no nome dele no Esquematizador.</p></details>
+                        <details class="erro"><summary>"A Subdivisão transformou meu cubo numa bolha"</summary><p>Faltam arestas de apoio. Adicione cortes de anel (<kbd>Ctrl</kbd>+<kbd>R</kbd>) perto das bordas ou um Chanfro <b>antes</b> da Subdivisão na pilha.</p></details>
+                        <details class="erro"><summary>"Exportei e o modelo veio gigante, deitado ou sem os modificadores"</summary><p>Aplique a escala, exporte com <b>+Y Para cima</b> e <b>Aplicar modificadores</b> ligados. Confira as medidas na Barra Lateral (Dimensões) antes.</p></details>
+                        <details class="erro"><summary>"O Blender fechou e perdi o trabalho"</summary><p>Salve sempre com <kbd>Ctrl</kbd>+<kbd>S</kbd>. Se fechar sozinho, tente <b>Arquivo</b> → <b>Recuperar</b> → <b>Auto Save</b> ou <b>Last Session</b>.</p></details>
+                    </div>
+
+                    <h3 class="sub">Hábitos que poupam horas</h3>
+                    <div class="tabela-limpa">
+                        <div><b><kbd>F3</kbd> · Menu de pesquisa</b><span>Esqueceu onde fica? Digite o nome do comando.</span></div>
+                        <div><b><kbd>F9</kbd> · Ajustar Última Operação</b><span>Corrige o valor da última ação sem desfazer.</span></div>
+                        <div><b>Salve versões</b><span>Arquivo → Salvar como e acrescente um número: caneca_01.blend, caneca_02.blend…</span></div>
+                        <div><b>Nomes e Coleções</b><span><kbd>F2</kbd> para renomear; Coleções para organizar. O Esquematizador vira um índice do projeto.</span></div>
+                        <div><b>Quadriláteros</b><span>Malhas feitas de faces de 4 lados cortam, subdividem e deformam melhor.</span></div>
+                        <div><b>Contagem de polígonos</b><span>Ligue <b>Statistics</b> no menu Overlays para ver vértices e faces: para a web, quanto mais leve, melhor.</span></div>
+                    </div>
+                    <button type="button" class="concluir" data-concluir="m8">Marcar como concluído</button>
+                </div>
+            </section>
+
+            <div class="divisor" data-para="#atalhos" data-n="⌨" data-nome="Atalhos" aria-hidden="true"></div>
+
+            <!-- ============ MAPA DE ATALHOS ============ -->
+            <section id="atalhos" class="secao" data-cena>
+                <div class="moldura">
+                    <header class="cabecalho" data-n="⌨">
+                        <div>
+                            <p class="objeto"><span>Consulta rápida</span></p>
+                            <h2 class="titulo" data-palavras>Mapa de atalhos</h2>
+                        </div>
+                        <p class="cabecalho-desc">Procure pelo nome em português, pelo que a ferramenta faz ou pela tecla. As teclas encontradas acendem no teclado.</p>
+                    </header>
+                    <div class="busca">
+                        <label class="sr-only" for="busca-atalho">Procurar atalho</label>
+                        <input type="search" id="busca-atalho" placeholder="ex.: chanfro, girar, G, Ctrl+R" autocomplete="off">
+                        <div class="alternar" role="group" aria-label="Filtrar por modo">
+                            <button type="button" data-filtro="todos" aria-pressed="true">todos</button>
+                            <button type="button" data-filtro="objeto" aria-pressed="false">Modo de objeto</button>
+                            <button type="button" data-filtro="edição" aria-pressed="false">Modo de edição</button>
+                        </div>
+                        <p class="busca-cont" id="busca-cont" aria-live="polite"></p>
+                    </div>
+                    <div class="teclado" id="teclado" aria-hidden="true"></div>
+                    <ul class="lista-atalhos" id="lista-atalhos"></ul>
+                </div>
+            </section>
+
+            <!-- ============ FONTES ============ -->
+            <section class="secao fontes">
+                <div class="moldura">
+                    <h2 class="sub">Fontes consultadas</h2>
+                    <ul>
+                        <li>Blender 5.2.1 LTS instalado, com a interface em português do Brasil: nomes conferidos na tradução oficial do programa; malhas e imagens geradas por <a href="https://github.com/abner-lucas/computacao-grafica/blob/master/ferramentas/blender-gerar-dados.py" target="_blank" rel="noopener noreferrer">este script<span class="sr-only"> (nova aba)</span></a>.</li>
+                        <li>Manual oficial do Blender: <a href="https://docs.blender.org/manual/en/latest/modeling/meshes/tools/toolbar.html" target="_blank" rel="noopener noreferrer">Barra de Ferramentas<span class="sr-only"> (nova aba)</span></a>, <a href="https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/extrude.html" target="_blank" rel="noopener noreferrer">Extrusão<span class="sr-only"> (nova aba)</span></a>, <a href="https://docs.blender.org/manual/en/latest/modeling/meshes/tools/loop.html" target="_blank" rel="noopener noreferrer">Loop Cut<span class="sr-only"> (nova aba)</span></a>, <a href="https://docs.blender.org/manual/en/latest/modeling/meshes/editing/edge/bevel.html" target="_blank" rel="noopener noreferrer">Bevel<span class="sr-only"> (nova aba)</span></a>.</li>
+                        <li>Guias para iniciantes: <a href="https://www.bevelfish.com/blog/common-mistakes-blender-modeling" target="_blank" rel="noopener noreferrer">Common Mistakes in Blender Modeling<span class="sr-only"> (nova aba)</span></a> e <a href="https://www.bevelfish.com/blog/blender-tips-for-beginners" target="_blank" rel="noopener noreferrer">Blender Tips for Beginners<span class="sr-only"> (nova aba)</span></a>.</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer class="rodape">
+        <div class="moldura">
+            <div class="rodape-base" style="margin-top: 0; border-top: 0; padding-top: 0;">
+                <span>Computação Gráfica · Prof. Me. Ábner Lucas · IFPA Campus Breves</span>
+                <a href="../">← voltar ao portal</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../script.js?v=2026.11.27q"></script>
+    <script src="dados.js?v=2026.11.27r"></script>
+    <script src="tutorial.js?v=2026.11.27s"></script>
+    <script type="module" src="viewport.js?v=2026.11.27r"></script>
+</body>
+</html>

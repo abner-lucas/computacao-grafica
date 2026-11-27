@@ -1,0 +1,63 @@
+/*
+ * dados.js: conteúdo editável do tutorial de Blender.
+ * Nomes conferidos no Blender 5.2.1 LTS com a interface em português do Brasil.
+ * Quando o Blender ainda mostra um termo em inglês, ele aparece aqui em inglês,
+ * porque é o que o aluno vai ver na tela.
+ *
+ * COMO ADICIONAR UM ATALHO: copie uma linha de ATALHOS e troque teclas, nome, o que faz,
+ * o modo (objeto, edição ou ambos) e o módulo (#id da seção onde ele é explicado).
+ */
+window.TUTORIAL = {
+    ATALHOS: [
+        // teclas, nome no Blender, o que faz, modo, seção
+        [['Tab'], 'Modo de edição', 'Alterna entre Modo de objeto e Modo de edição.', 'ambos', '#m5'],
+        [['G'], 'Mover', 'Move a seleção. Depois de G, digite X, Y ou Z para travar o eixo.', 'ambos', '#m4'],
+        [['R'], 'Rotacionar', 'Gira a seleção. R Z 90 gira 90° em torno do eixo Z.', 'ambos', '#m4'],
+        [['S'], 'Redimensionar', 'Muda o tamanho. S 2 dobra; S 0.5 reduz pela metade.', 'ambos', '#m4'],
+        [['Shift', 'Z'], 'Excluir um eixo', 'Depois de G, R ou S: move em todos os eixos menos o Z (vale para X e Y).', 'ambos', '#m4'],
+        [['Ctrl', 'A'], 'Aplicar', 'Grava localização, rotação ou escala na malha e zera os valores do objeto.', 'objeto', '#m4'],
+        [['Shift', 'A'], 'Adicionar', 'Abre o menu para adicionar malhas, luzes, câmeras e imagens.', 'ambos', '#m4b'],
+        [['Shift', 'D'], 'Duplicar objetos', 'Cria uma cópia e já começa a movê-la.', 'ambos', '#m4b'],
+        [['Alt', 'D'], 'Duplicar vinculando', 'Cópia que compartilha a mesma malha: editar uma muda a outra.', 'objeto', '#m4b'],
+        [['X'], 'Apagar', 'Abre o menu para apagar a seleção (no objeto também vale Delete).', 'ambos', '#m4b'],
+        [['A'], 'Selecionar tudo', 'Seleciona tudo. Alt+A tira a seleção.', 'ambos', '#m4'],
+        [['Alt', 'A'], '(De)selecionar tudo', 'Desmarca tudo.', 'ambos', '#m4'],
+        [['H'], 'Ocultar', 'Esconde a seleção. Alt+H mostra de novo.', 'ambos', '#m8'],
+        [['F2'], 'Renomear Item Ativo', 'Troca o nome do objeto ativo.', 'objeto', '#m8'],
+        [['F3'], 'Menu de pesquisa', 'Procura qualquer comando pelo nome.', 'ambos', '#m8'],
+        [['F9'], 'Ajustar Última Operação', 'Reabre o painel da última ação para corrigir valores.', 'ambos', '#m4'],
+        [['Ctrl', 'Z'], 'Desfazer', 'Volta um passo. Ctrl+Shift+Z refaz.', 'ambos', '#m8'],
+        [['Ctrl', 'S'], 'Salvar arquivo Blender', 'Salva o .blend. Salve sempre.', 'ambos', '#m8'],
+        [['N'], 'Barra Lateral', 'Mostra/oculta a Barra Lateral com Localização, Rotação, Escala e Dimensões.', 'ambos', '#m1'],
+        [['T'], 'Barra de Ferramentas', 'Mostra/oculta a Barra de Ferramentas à esquerda.', 'ambos', '#m1'],
+        [['Num 1'], 'Frente', 'Vista frontal ortográfica. Ctrl+1 mostra a de trás.', 'ambos', '#m2'],
+        [['Num 3'], 'Direita', 'Vista lateral direita. Ctrl+3 mostra a esquerda.', 'ambos', '#m2'],
+        [['Num 7'], 'Topo', 'Vista de cima. Ctrl+7 mostra a de baixo.', 'ambos', '#m2'],
+        [['Num 5'], 'View Perspective/Orthographic', 'Alterna entre perspectiva e ortográfica.', 'ambos', '#m2'],
+        [['Num 0'], 'View Camera', 'Olha pela câmera ativa.', 'ambos', '#m7'],
+        [['Ctrl', 'Alt', 'Num 0'], 'Align Active Camera to View', 'Leva a câmera para a vista atual.', 'objeto', '#m7'],
+        [['Num .'], 'Quadro Selecionado', 'Centraliza e aproxima a vista no que está selecionado.', 'ambos', '#m2'],
+        [['Home'], 'Frame All', 'Enquadra todos os objetos da cena.', 'ambos', '#m2'],
+        [['Alt', 'Z'], 'Raio-X', 'Deixa os objetos transparentes para ver e selecionar o que está atrás.', 'ambos', '#m2'],
+        [['Z'], 'Sombreamento', 'Menu circular com Aramado, Sólidos, Material Preview e Renderizar.', 'ambos', '#m2'],
+        [['1'], 'Vértices', 'No Modo de edição: seleciona por vértices.', 'edição', '#m5'],
+        [['2'], 'Arestas', 'No Modo de edição: seleciona por arestas.', 'edição', '#m5'],
+        [['3'], 'Faces', 'No Modo de edição: seleciona por faces.', 'edição', '#m5'],
+        [['E'], 'Extrusão', 'Puxa a seleção criando geometria nova.', 'edição', '#t-extrusao'],
+        [['I'], 'Insertar faces', 'Cria uma face menor dentro da face selecionada.', 'edição', '#t-inserir'],
+        [['Ctrl', 'B'], 'Chanfro', 'Arredonda ou corta em ângulo as arestas selecionadas.', 'edição', '#t-chanfro'],
+        [['Ctrl', 'R'], 'Cortar anéis e deslizar', 'Adiciona um anel de arestas em volta da malha.', 'edição', '#t-aneis'],
+        [['K'], 'Faca', 'Desenha cortes livres nas faces.', 'edição', '#t-faca'],
+        [['F'], 'Criar arestas ou faces', 'Preenche: liga vértices ou fecha um buraco com uma face.', 'edição', '#t-preencher'],
+        [['M'], 'Fundir', 'Junta vértices em um só (At Center, At Cursor, By Distance…).', 'edição', '#t-fundir'],
+        [['P'], 'Separar', 'Transforma a parte selecionada em outro objeto.', 'edição', '#t-separar'],
+        [['O'], 'Edição proporcional', 'Liga/desliga: ao mover um vértice, os vizinhos acompanham suavemente.', 'edição', '#t-proporcional'],
+        [['Shift', 'N'], 'Recalculate Outside', 'Corrige normais invertidas (faces "do avesso").', 'edição', '#m8'],
+        [['Ctrl', 'J'], 'Juntar', 'Junta os objetos selecionados em um só.', 'objeto', '#t-separar'],
+        [['F12'], 'Renderizar imagem', 'Renderiza a imagem final pela câmera.', 'ambos', '#m7'],
+        [['Shift', 'Botão direito'], 'Cursor 3D', 'Coloca o Cursor 3D onde você clicar.', 'ambos', '#m4'],
+        [['Botão do meio'], 'Órbita', 'Arraste para girar a vista em volta da cena.', 'ambos', '#m2'],
+        [['Shift', 'Botão do meio'], 'Panorama', 'Arraste para deslocar a vista.', 'ambos', '#m2'],
+        [['Roda do mouse'], 'Ampliar', 'Aproxima e afasta a vista.', 'ambos', '#m2'],
+    ],
+};

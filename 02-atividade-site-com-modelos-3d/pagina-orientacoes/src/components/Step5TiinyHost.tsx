@@ -1,21 +1,11 @@
 import React from 'react';
 import { activityConfig } from '../data/config';
-import {
-  ExternalLink,
-  Globe,
-  AlertTriangle,
-  FolderArchive,
-  RefreshCw,
-  CheckCircle,
-  HelpCircle,
-  ShieldAlert,
-} from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 
 export const Step5TiinyHost: React.FC = () => {
   return (
     <section id="passo-5" className="scroll-mt-6 mb-12">
       <div className="flex items-center gap-2 mb-3">
-        <span className="text-xl">🌐</span>
         <h3 className="text-xl sm:text-2xl font-bold text-blue-700 tracking-tight">
           Passo 5 — Publicando o site no Tiiny.host
         </h3>
@@ -30,7 +20,6 @@ export const Step5TiinyHost: React.FC = () => {
 
         {/* Caixa de Destaque Crucial: O ZIP sem pasta intermediária */}
         <div className="p-4 sm:p-5 rounded-xl bg-blue-50/80 border border-blue-200 text-blue-950 flex items-start gap-3.5">
-          <FolderArchive className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
           <div className="space-y-1">
             <h4 className="font-bold text-sm sm:text-base text-blue-900">
               Regra de Ouro: Os 5 arquivos devem estar na raiz do ZIP!
@@ -143,7 +132,6 @@ export const Step5TiinyHost: React.FC = () => {
         {/* Caixa de Limites Verificados do Plano Gratuito (Verificado em 02/10/2026) */}
         <div className="p-4 sm:p-5 rounded-xl bg-amber-50/80 border border-amber-200 text-amber-950 space-y-3">
           <div className="flex items-center gap-2 font-bold text-amber-900 text-sm sm:text-base">
-            <ShieldAlert className="w-5 h-5 text-amber-600 shrink-0" />
             <span>Limites Oficiais do Tiiny.host (Verificados em {activityConfig.tiinyHostLimits.verifiedDate})</span>
           </div>
 
@@ -170,7 +158,6 @@ export const Step5TiinyHost: React.FC = () => {
         {/* Como Atualizar o Site Publicado */}
         <div className="bg-slate-50 p-4 sm:p-5 rounded-xl border border-slate-200 space-y-2 text-xs sm:text-sm text-slate-700">
           <div className="flex items-center gap-2 font-bold text-slate-900">
-            <RefreshCw className="w-4 h-4 text-blue-600 shrink-0" />
             <span>Precisa corrigir algo após publicar? Veja como atualizar:</span>
           </div>
           <p className="leading-relaxed">

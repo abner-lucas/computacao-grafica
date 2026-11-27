@@ -274,9 +274,110 @@
             const saida = v.soma(ponto, v.escala(normal, 1e-4));
             if (objeto === 'chao' && intersecaoEsfera(saida, opcoes.luz, cena.esfera.centro, cena.esfera.raio) !== null) sombra = true;
         }
+        // Phong: além do difuso (N · L), um brilho especular quando o reflexo R da luz aponta para o olho V
+        const ks = opcoes.especular || 0, n = opcoes.brilho || 32;
+        const R = v.sub(v.escala(normal, 2 * v.dot(normal, opcoes.luz)), opcoes.luz);
+        const rv = Math.max(0, v.dot(R, v.escala(dir, -1)));
+        const especular = sombra || nl <= 0 ? 0 : ks * Math.pow(rv, n);
         const amb = opcoes.ambiente;
-        const intensidade = Math.min(1, amb + (1 - amb) * (sombra ? 0 : nl));
-        return { objeto, t, ponto, normal, nl, sombra, intensidade };
+        const intensidade = Math.min(1, amb + (1 - amb) * (sombra ? 0 : nl) + especular);
+        return { objeto, t, ponto, normal, nl, sombra, especular, intensidade };
+    }
+
+    /* ---------- imagem digital: ampliar com interpolação ---------- */
+    /* img = { w, h, px: [[r,g,b], ...] } em ordem de linhas. Coordenadas contínuas: centro do pixel i em i + 0,5. */
+    function pixel(img, x, y) {
+        x = Math.min(img.w - 1, Math.max(0, x)); y = Math.min(img.h - 1, Math.max(0, y));
+        return img.px[y * img.w + x];
+    }
+    function cubica(p0, p1, p2, p3, t) { // Catmull-Rom (a = -0,5)
+        return p1 + 0.5 * t * (p2 - p0 + t * (2 * p0 - 5 * p1 + 4 * p2 - p3 + t * (3 * (p1 - p2) + p3 - p0)));
+    }
+    function amostrar(img, x, y, metodo) {
+        if (metodo === 'vizinho') return pixel(img, Math.floor(x), Math.floor(y)).slice();
+        const fx = x - 0.5, fy = y - 0.5, x0 = Math.floor(fx), y0 = Math.floor(fy), tx = fx - x0, ty = fy - y0;
+        const r = [0, 0, 0];
+        for (let c = 0; c < 3; c++) {
+            if (metodo === 'bilinear') {
+                const a = pixel(img, x0, y0)[c] * (1 - tx) + pixel(img, x0 + 1, y0)[c] * tx;
+                const b = pixel(img, x0, y0 + 1)[c] * (1 - tx) + pixel(img, x0 + 1, y0 + 1)[c] * tx;
+                r[c] = a * (1 - ty) + b * ty;
+            } else { // bicúbica: 4 × 4 vizinhos
+                const linhas = [];
+                for (let j = -1; j <= 2; j++)
+                    linhas.push(cubica(pixel(img, x0 - 1, y0 + j)[c], pixel(img, x0, y0 + j)[c], pixel(img, x0 + 1, y0 + j)[c], pixel(img, x0 + 2, y0 + j)[c], tx));
+                r[c] = Math.min(255, Math.max(0, cubica(linhas[0], linhas[1], linhas[2], linhas[3], ty)));
+            }
+        }
+        return r;
+    }
+    function ampliar(img, fator, metodo) {
+        const w = img.w * fator, h = img.h * fator, px = [];
+        for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) px.push(amostrar(img, (x + 0.5) / fator, (y + 0.5) / fator, metodo));
+        return { w, h, px };
+    }
+
+    /* ---------- serrilhado e anti-aliasing (superamostragem) ---------- */
+    /* Fração de cada pixel coberta por uma linha grossa, testando n × n pontos dentro do pixel. */
+    function coberturaLinha(a, b, espessura, largura, altura, n) {
+        const dx = b[0] - a[0], dy = b[1] - a[1], comp2 = dx * dx + dy * dy;
+        const dist = (px, py) => {
+            const t = Math.max(0, Math.min(1, ((px - a[0]) * dx + (py - a[1]) * dy) / comp2));
+            return Math.hypot(px - a[0] - t * dx, py - a[1] - t * dy);
+        };
+        const cob = new Array(largura * altura).fill(0);
+        for (let y = 0; y < altura; y++) for (let x = 0; x < largura; x++) {
+            let dentro = 0;
+            for (let j = 0; j < n; j++) for (let i = 0; i < n; i++)
+                if (dist(x + (i + 0.5) / n, y + (j + 0.5) / n) <= espessura / 2) dentro++;
+            cob[y * largura + x] = dentro / (n * n);
+        }
+        return cob;
+    }
+
+    /* ---------- transformações 2D (matrizes 3 × 3, coordenadas homogêneas) ---------- */
+    const m3 = {
+        identidade: () => [1, 0, 0, 0, 1, 0, 0, 0, 1],
+        multiplicar(a, b) {
+            const r = new Array(9).fill(0);
+            for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) for (let k = 0; k < 3; k++) r[i * 3 + j] += a[i * 3 + k] * b[k * 3 + j];
+            return r;
+        },
+        translacao: (x, y) => [1, 0, x, 0, 1, y, 0, 0, 1],
+        escala: (sx, sy) => [sx, 0, 0, 0, sy, 0, 0, 0, 1],
+        rotacao(g) { const c = Math.cos(g * GRAU), s = Math.sin(g * GRAU); return [c, -s, 0, s, c, 0, 0, 0, 1]; },
+        aplicar: (m, p) => [m[0] * p[0] + m[1] * p[1] + m[2], m[3] * p[0] + m[4] * p[1] + m[5]],
+    };
+    /* Cartesiano → polar (r, θ em graus, de 0 a 360). */
+    function polar(x, y) {
+        let t = Math.atan2(y, x) / GRAU;
+        if (t < 0) t += 360;
+        return { r: Math.hypot(x, y), theta: t };
+    }
+
+    /* ---------- framebuffer: qual quadro aparece em cada linha do monitor ----------
+     * O monitor desenha a tela de cima para baixo em 1/hz segundos. A placa de vídeo termina
+     * quadros a fpsPlaca por segundo. Sem V-Sync, a troca de buffer acontece no meio da varredura
+     * e a tela mistura dois quadros (screen tearing). Com V-Sync, a troca espera a próxima varredura. */
+    function quadroNaLinha(y, altura, inicio, fpsPlaca, vsync, hz = 60) {
+        if (vsync) {
+            const atualizacoesPorQuadro = Math.max(1, Math.ceil(hz / fpsPlaca - 1e-9));
+            return Math.floor(Math.round(inicio * hz) / atualizacoesPorQuadro);
+        }
+        const t = inicio + (y / altura) / hz;
+        return Math.floor(t * fpsPlaca + 1e-9);
+    }
+
+    /* ---------- cilindro (caneca, foguete…) ---------- */
+    function cilindro(n = 12, raio = 1, altura = 2) {
+        const vertices = [], faces = [];
+        for (let i = 0; i < n; i++) {
+            const a = (i / n) * Math.PI * 2;
+            vertices.push([Math.cos(a) * raio, -altura / 2, Math.sin(a) * raio], [Math.cos(a) * raio, altura / 2, Math.sin(a) * raio]);
+        }
+        for (let i = 0; i < n; i++) { const j = (i + 1) % n; faces.push([2 * i, 2 * j, 2 * j + 1, 2 * i + 1]); }
+        faces.push([...Array(n).keys()].map((i) => 2 * i).reverse(), [...Array(n).keys()].map((i) => 2 * i + 1));
+        return { vertices, faces };
     }
 
     /* ---------- formatação para o aluno ---------- */
@@ -286,7 +387,8 @@
 
     return {
         GRAU, v, m4, projetar, paraTela, fracaoNaTela, recortarSegmento,
-        cubo, aviao, arestas, euler, rasterizar, desenharCena,
+        cubo, aviao, cilindro, arestas, euler, rasterizar, desenharCena,
+        amostrar, ampliar, coberturaLinha, m3, polar, quadroNaLinha,
         intersecaoEsfera, intersecaoPlano, direcaoLuz, lambert, cenaPadrao, raioDoPixel, lancarRaio, fmt,
     };
 });

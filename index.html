@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Computação Gráfica · IFPA Campus Breves</title>
-    <meta name="description" content="Portal da disciplina de Computação Gráfica · Prof. Ábner Lucas · IFPA Campus Breves. Avisos, projetos com Three.js, a 3ª avaliação Mundo 3D e laboratórios interativos de câmera, varredura com z-buffer e rayshader.">
-    <meta name="theme-color" content="#edebe5" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d0f13'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='none' stroke='%23ff7a1a' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M7 11l9 5 9-5M16 16v10' fill='none' stroke='%239aa0ab' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23ff7a1a'/%3E%3C/svg%3E">
+    <meta name="description" content="Portal da disciplina de Computação Gráfica · Prof. Ábner Lucas · IFPA Campus Breves. Avisos, projetos com Three.js, a atividade Mundo 3D e laboratórios interativos de câmera, varredura com z-buffer e rayshader.">
+    <meta name="theme-color" content="#eef0f4" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#080b1a" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0f24'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='none' stroke='%23ff3d5e' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M7 11l9 5 9-5M16 16v10' fill='none' stroke='%233ee6f0' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23ff3d5e'/%3E%3C/svg%3E">
 
     <!-- Tema e cortina decididos antes da primeira pintura (evita piscar) -->
     <script>
@@ -26,7 +26,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Instrument+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=2026.11.27d">
+    <link rel="stylesheet" href="style.css?v=2026.11.27q">
 
     <!-- Three.js para a cena da abertura (carregado só por abertura3d.js) -->
     <script type="importmap">
@@ -70,7 +70,8 @@
                 <a href="#projetos">Projetos</a>
                 <a href="#laboratorio">Laboratório</a>
                 <a href="#ferramentas">Ferramentas</a>
-                <a href="#trilha">Trilha</a>
+                <a href="#trilha">Mapa</a>
+                <a href="blender/">Blender</a>
                 <a href="disciplina/">Plano</a>
             </nav>
 
@@ -108,14 +109,13 @@
                 <div class="abertura-texto">
                     <p class="kicker entra" style="--atraso: .05s">
                         <span>IFPA Campus Breves</span>
-                        <span>Técnico em Informática</span>
                         <span>Prof. Ábner Lucas</span>
                     </p>
                     <h1 class="abertura-titulo entra" style="--atraso: .2s">
-                        Computação <span class="vazado">Gráfica</span>
+                        Computação <span class="vazado">Gráfica<i class="ponto">.</i></span>
                     </h1>
                     <p class="lede entra" style="--atraso: .45s">
-                        Como o computador transforma pontos no espaço em imagem: câmera, malhas, varredura, luz e cenas 3D na web com Three.js.
+                        Como o computador cria e mostra imagens: do pixel e do vetor às projeções, à luz e às cenas 3D que você modela e publica na web.
                     </p>
                     <div class="acoes entra" style="--atraso: .6s">
                         <a href="#projetos" class="botao botao-sel">
@@ -127,7 +127,7 @@
                     <a class="agora entra" style="--atraso: .75s" href="02-atividade-site-com-modelos-3d/">
                         <i aria-hidden="true"></i>
                         <small>agora na disciplina</small>
-                        <b>3ª Avaliação · Mundo 3D em duplas</b>
+                        <b>Atividade avaliativa · Mundo 3D em duplas</b>
                         <span aria-hidden="true">→</span>
                     </a>
                 </div>
@@ -154,8 +154,8 @@
 
         <div class="fita" aria-hidden="true">
             <div class="fita-trilho">
-                <span>vértice</span><i></i><span>aresta</span><i></i><span>face</span><i></i><span>FOV</span><i></i><span>near / far</span><i></i><span>matriz 4×4</span><i></i><span>.glb</span><i></i><span>z-buffer</span><i></i><span>rasterização</span><i></i><span>raycasting</span><i></i><span>N · L</span><i></i><span>OrbitControls</span><i></i>
-                <span>vértice</span><i></i><span>aresta</span><i></i><span>face</span><i></i><span>FOV</span><i></i><span>near / far</span><i></i><span>matriz 4×4</span><i></i><span>.glb</span><i></i><span>z-buffer</span><i></i><span>rasterização</span><i></i><span>raycasting</span><i></i><span>N · L</span><i></i><span>OrbitControls</span><i></i>
+                <span>pixel</span><span>Pillow + NumPy</span><span>PNG × SVG</span><span>coordenadas polares</span><span>matriz 3×3</span><span>projeção</span><span>framebuffer</span><span>V-Sync</span><span>z-buffer</span><span>raytracing</span><span>Phong</span><span>anti-aliasing</span><span>bilinear</span><span>Tinkercad</span><span>Blender</span><span>.glb</span><span>Three.js</span>
+                <span>pixel</span><span>Pillow + NumPy</span><span>PNG × SVG</span><span>coordenadas polares</span><span>matriz 3×3</span><span>projeção</span><span>framebuffer</span><span>V-Sync</span><span>z-buffer</span><span>raytracing</span><span>Phong</span><span>anti-aliasing</span><span>bilinear</span><span>Tinkercad</span><span>Blender</span><span>.glb</span><span>Three.js</span>
             </div>
         </div>
 
@@ -164,8 +164,8 @@
             <div class="moldura">
                 <header class="cabecalho" data-n="01">
                     <div>
-                        <p class="objeto"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="o-aresta" d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10" /><circle class="o-vert" cx="12" cy="12" r="2" /></svg><span>Cena › <b>obj.01</b> · mural</span></p>
-                        <h2 class="titulo" data-palavras>Avisos da turma</h2>
+                        <p class="objeto"><span>Cena › <b>obj.01</b> · mural</span></p>
+                        <h2 class="titulo" data-palavras>Avisos</h2>
                     </div>
                     <p class="cabecalho-desc">Como as chaves de uma animação: cada aviso marca um momento da disciplina, e o mais recente fica no topo.</p>
                 </header>
@@ -182,7 +182,7 @@
                         <div>
                             <span class="aviso-tipo">portal</span>
                             <h3>Portal renovado, com laboratório no navegador</h3>
-                            <p>O portal agora tem modo escuro e um <a href="#laboratorio">laboratório</a> com três bancadas: câmera e projeção, conversão por varredura com buffer de profundidade e um rayshader. A ementa e a bibliografia estão no <a href="disciplina/">plano da disciplina</a>.</p>
+                            <p>O portal agora tem modo escuro e um <a href="#laboratorio">laboratório</a> com seis bancadas, do pixel à luz: ampliação de imagens, transformações 2D, framebuffer, câmera, varredura com buffer de profundidade e um rayshader com o modelo de Phong. A ementa e a bibliografia estão no <a href="disciplina/">plano da disciplina</a>.</p>
                         </div>
                     </li>
                     <li class="aviso" data-tipo="info">
@@ -196,7 +196,7 @@
                     <li class="aviso" data-tipo="prazo">
                         <time class="aviso-data" datetime="2026-10-02"><b>02</b> out 2026</time>
                         <div>
-                            <span class="aviso-tipo">3ª avaliação</span>
+                            <span class="aviso-tipo">atividade avaliativa</span>
                             <h3>Site Mundo 3D: roteiro e projeto base publicados</h3>
                             <p>Em duplas, cada integrante modela um objeto no Tinkercad, exporta em <code>.glb</code> e coloca no site. O <a href="02-atividade-site-com-modelos-3d/pagina-orientacoes/dist/">roteiro</a> explica os 6 passos, até entregar o link do Tiiny.host no Google Classroom.</p>
                         </div>
@@ -212,10 +212,10 @@
             <div class="moldura">
                 <header class="cabecalho" data-n="02">
                     <div>
-                        <p class="objeto"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="o-aresta" d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10" /><circle class="o-vert" cx="12" cy="12" r="2" /></svg><span>Cena › <b>obj.02</b> · projetos</span></p>
+                        <p class="objeto"><span>Cena › <b>obj.02</b> · projetos</span></p>
                         <h2 class="titulo" data-palavras>Projetos e atividades</h2>
                     </div>
-                    <p class="cabecalho-desc">Do primeiro modelo girando na tela ao site com os modelos da dupla publicado na internet.</p>
+                    <p class="cabecalho-desc">Da modelagem com formas básicas ao site da dupla publicado na internet, passando pela primeira cena 3D no navegador.</p>
                 </header>
 
                 <!--
@@ -225,7 +225,7 @@
                 -->
                 <div class="projetos" data-cascata>
                     <article class="vp vp-destaque">
-                        <div class="vp-barra"><b>obj.02</b><span>Mundo 3D · 3ª avaliação</span><span>em duplas</span></div>
+                        <div class="vp-barra"><b>atividade avaliativa</b><span>Mundo 3D</span><span>em duplas</span></div>
                         <div class="vp-tela"><canvas data-malha="dupla" aria-hidden="true"></canvas></div>
                         <div class="vp-corpo">
                             <h3>Site com modelos 3D</h3>
@@ -242,11 +242,24 @@
                     </article>
 
                     <article class="vp">
-                        <div class="vp-barra"><b>obj.01</b><span>Página com 3D</span><span>primeira aula prática</span></div>
+                        <div class="vp-barra"><b>atividade avaliativa</b><span>aviãozinho no Tinkercad</span><span>formas básicas</span></div>
+                        <div class="vp-tela"><canvas data-malha="blocos" aria-hidden="true"></canvas></div>
+                        <div class="vp-corpo">
+                            <h3>Recriar o aviãozinho</h3>
+                            <p>Observar um aviãozinho de referência e reconstruí-lo no Tinkercad usando só formas básicas, com criatividade e bom acabamento.</p>
+                            <dl class="ficha"><dt>avaliado</dt><dd>criatividade · uso das formas básicas · acabamento</dd><dt>onde</dt><dd>sala virtual da turma no Tinkercad</dd></dl>
+                            <div class="vp-acoes">
+                                <a class="botao botao-linha" href="https://www.tinkercad.com/" target="_blank" rel="noopener noreferrer">Abrir o Tinkercad<span class="sr-only"> (abre em nova aba)</span> <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 13 14 6M8 6h6v6" /></svg></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="vp">
+                        <div class="vp-barra"><b>aula prática</b><span>Página com 3D</span><span>HTML · CSS · JS</span></div>
                         <div class="vp-tela"><canvas data-malha="aviao" aria-hidden="true"></canvas></div>
                         <div class="vp-corpo">
                             <h3>Página com 3D</h3>
-                            <p>O primeiro contato: cena, câmera em perspectiva, luz e um modelo <code>aviaozinho.glb</code> girando no laço <code>requestAnimationFrame</code>.</p>
+                            <p>O avião sai do Tinkercad e vai para a web: cena, câmera em perspectiva, luz e o <code>aviaozinho.glb</code> girando no laço <code>requestAnimationFrame</code>.</p>
                             <dl class="ficha"><dt>arquivos</dt><dd>index.html · estilo.css · codigo.js · .glb</dd><dt>conceitos</dt><dd>Scene · PerspectiveCamera · GLTFLoader</dd></dl>
                             <div class="vp-acoes">
                                 <a class="botao botao-linha" href="01-pagina-com-3d/">Abrir a página <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" /></svg></a>
@@ -256,7 +269,7 @@
                     </article>
 
                     <article class="vp">
-                        <div class="vp-barra"><b>obj.03</b><span>Geo3D Lab Interativo</span><span>plataforma</span></div>
+                        <div class="vp-barra"><b>plataforma</b><span>Geo3D Lab Interativo</span><span>sólidos</span></div>
                         <div class="vp-tela"><canvas data-malha="explodido" aria-hidden="true"></canvas></div>
                         <div class="vp-corpo">
                             <h3>Geo3D: sólidos e planificações</h3>
@@ -267,30 +280,109 @@
                             </div>
                         </div>
                     </article>
+
+                    <article class="vp">
+                        <div class="vp-barra"><b>aula prática</b><span>Blender</span><span>arquivos .blend</span></div>
+                        <div class="vp-tela"><canvas data-malha="caneca" aria-hidden="true"></canvas></div>
+                        <div class="vp-corpo">
+                            <h3>Modelagem no Blender</h3>
+                            <p>Do Tinkercad para uma ferramenta profissional de modelagem: projetos de uma caneca e de um foguete para abrir e explorar no Blender.</p>
+                            <dl class="ficha"><dt>projetos</dt><dd>caneca · foguete</dd><dt>arquivos</dt><dd>.blend · na sala virtual da turma</dd></dl>
+                            <div class="vp-acoes">
+                                <a class="botao botao-linha" href="https://www.blender.org/download/" target="_blank" rel="noopener noreferrer">Baixar o Blender<span class="sr-only"> (abre em nova aba)</span> <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 13 14 6M8 6h6v6" /></svg></a>
+                            </div>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <!-- ============ LABORATÓRIO (palco escuro, três bancadas em abas) ============ -->
+        <!-- ============ LABORATÓRIO (palco escuro, seis bancadas em abas: imagem e 3D) ============ -->
         <section id="laboratorio" class="secao secao-palco" data-cena="palco">
             <div class="palco">
                 <header class="cabecalho" data-n="03">
                     <div>
-                        <p class="objeto"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="o-aresta" d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10" /><circle class="o-vert" cx="12" cy="12" r="2" /></svg><span>Cena › <b>obj.03</b> · laboratório</span></p>
+                        <p class="objeto"><span>Cena › <b>obj.03</b> · laboratório</span></p>
                         <h2 class="titulo" data-palavras>Laboratório de renderização</h2>
                     </div>
-                    <p class="cabecalho-desc">Três etapas da ementa funcionando de verdade, calculadas aqui mesmo no navegador. Mexa, observe e leia o console.</p>
+                    <p class="cabecalho-desc">Seis experiências da disciplina, do pixel à luz, calculadas aqui mesmo no navegador. Mexa, observe e leia o console.</p>
                 </header>
 
                 <div class="abas" role="tablist" aria-label="Bancadas do laboratório">
                     <span class="cursor" aria-hidden="true"></span>
-                    <button type="button" role="tab" id="aba-camera" aria-controls="lab-camera" aria-selected="true">Câmera <small>FOV · near · far</small></button>
+                    <span class="abas-grupo" aria-hidden="true">imagem</span>
+                    <button type="button" role="tab" id="aba-zoom" aria-controls="lab-zoom" aria-selected="true">Zoom <small>pixel × vetor</small></button>
+                    <button type="button" role="tab" id="aba-2d" aria-controls="lab-2d" aria-selected="false" tabindex="-1">Transformar <small>2D</small></button>
+                    <button type="button" role="tab" id="aba-fb" aria-controls="lab-fb" aria-selected="false" tabindex="-1">Framebuffer <small>V-Sync</small></button>
+                    <span class="abas-grupo" aria-hidden="true">3D</span>
+                    <button type="button" role="tab" id="aba-camera" aria-controls="lab-camera" aria-selected="false" tabindex="-1">Câmera <small>FOV</small></button>
                     <button type="button" role="tab" id="aba-varredura" aria-controls="lab-varredura" aria-selected="false" tabindex="-1">Varredura <small>z-buffer</small></button>
-                    <button type="button" role="tab" id="aba-raio" aria-controls="lab-raio" aria-selected="false" tabindex="-1">Rayshader <small>luz · sombra</small></button>
+                    <button type="button" role="tab" id="aba-raio" aria-controls="lab-raio" aria-selected="false" tabindex="-1">Rayshader <small>Phong</small></button>
+                </div>
+
+                <!-- Bancada: ampliar imagem (interpolação), matricial × vetorial e serrilhado -->
+                <div class="bancada" id="lab-zoom" role="tabpanel" aria-labelledby="aba-zoom">
+                    <div class="tela-lab tela-dupla">
+                        <div><span class="tela-rotulo" id="zoom-rotulo">matricial · 12 × 16 pixels</span><canvas id="zoom-mat" role="img" aria-label="Foguete em pixel art ampliado com o método de interpolação escolhido"></canvas></div>
+                        <div><span class="tela-rotulo">vetorial · formas e curvas</span><canvas id="zoom-vet" role="img" aria-label="O mesmo foguete desenhado com formas vetoriais, nítido em qualquer tamanho"></canvas></div>
+                    </div>
+                    <div class="controles">
+                        <div class="alternar" role="group" aria-label="Método de interpolação">
+                            <button type="button" data-interp="vizinho" aria-pressed="true">vizinho mais próximo</button>
+                            <button type="button" data-interp="bilinear" aria-pressed="false">bilinear</button>
+                            <button type="button" data-interp="bicubica" aria-pressed="false">bicúbica</button>
+                        </div>
+                        <div class="controle"><label for="zoom-fator">Ampliação</label><output id="zoom-fator-v" for="zoom-fator">8×</output><input type="range" id="zoom-fator" min="1" max="12" value="8"></div>
+                        <p class="console" id="zoom-console" aria-live="polite"></p>
+                        <div class="aa-par">
+                            <div><span>sem anti-aliasing</span><canvas id="aa-sem" role="img" aria-label="Linha em poucos pixels, com degraus"></canvas></div>
+                            <div><span>com anti-aliasing · 4×4</span><canvas id="aa-com" role="img" aria-label="A mesma linha com as bordas suavizadas"></canvas></div>
+                        </div>
+                        <div class="controle"><label for="aa-ang">Inclinação da linha</label><output id="aa-ang-v" for="aa-ang">20°</output><input type="range" id="aa-ang" min="0" max="80" value="20"></div>
+                    </div>
+                </div>
+
+                <!-- Bancada: transformações 2D com matriz 3 × 3 -->
+                <div class="bancada" id="lab-2d" role="tabpanel" aria-labelledby="aba-2d" hidden>
+                    <div class="tela-lab">
+                        <span class="tela-rotulo">plano cartesiano · o ponto P é a ponta da seta</span>
+                        <canvas id="d2-tela" role="img" aria-label="Plano cartesiano com uma seta original e a seta transformada"></canvas>
+                    </div>
+                    <div class="controles">
+                        <div class="controle"><label for="d2-tx">Translação em x</label><output id="d2-tx-v" for="d2-tx">2,0</output><input type="range" id="d2-tx" min="-6" max="6" step="0.5" value="2"></div>
+                        <div class="controle"><label for="d2-ty">Translação em y</label><output id="d2-ty-v" for="d2-ty">1,0</output><input type="range" id="d2-ty" min="-4" max="4" step="0.5" value="1"></div>
+                        <div class="controle"><label for="d2-ang">Rotação</label><output id="d2-ang-v" for="d2-ang">30°</output><input type="range" id="d2-ang" min="-180" max="180" step="5" value="30"></div>
+                        <div class="controle"><label for="d2-esc">Escala</label><output id="d2-esc-v" for="d2-esc">1,0×</output><input type="range" id="d2-esc" min="0.3" max="2.5" step="0.1" value="1"></div>
+                        <div class="alternar"><button type="button" id="d2-ordem" aria-pressed="false">ordem: escala → rotação → translação</button></div>
+                        <p class="console" id="d2-console" aria-live="polite"></p>
+                    </div>
+                </div>
+
+                <!-- Bancada: framebuffer, screen tearing e V-Sync -->
+                <div class="bancada" id="lab-fb" role="tabpanel" aria-labelledby="aba-fb" hidden>
+                    <div class="tela-lab">
+                        <span class="tela-rotulo" id="fb-rotulo">monitor de 60 Hz</span>
+                        <canvas id="fb-tela" role="img" aria-label="Monitor mostrando uma barra que se move; sem V-Sync a barra aparece cortada"></canvas>
+                    </div>
+                    <div class="controles">
+                        <div class="controle"><label for="fb-fps">Quadros que a placa de vídeo gera</label><output id="fb-fps-v" for="fb-fps">144 fps</output><input type="range" id="fb-fps" min="24" max="165" value="144"></div>
+                        <div class="alternar">
+                            <button type="button" id="fb-vsync" aria-pressed="false">V-Sync desligado</button>
+                            <button type="button" id="fb-play" aria-pressed="true">❚❚ pausar</button>
+                            <button type="button" id="fb-passo">próxima atualização</button>
+                        </div>
+                        <dl class="contadores">
+                            <div><dt>monitor</dt><dd>60 Hz</dd></div>
+                            <div><dt>quadros na tela</dt><dd id="fb-n">–</dd></div>
+                            <div><dt>rasgos</dt><dd id="fb-rasgos">–</dd></div>
+                        </dl>
+                        <p class="console" id="fb-console" aria-live="polite"></p>
+                        <p class="formula">o monitor desenha de <b>cima para baixo</b> a cada 1/60 s · a placa troca o <b>buffer</b> quando termina um quadro</p>
+                    </div>
                 </div>
 
                 <!-- Bancada 1: câmera em perspectiva -->
-                <div class="bancada" id="lab-camera" role="tabpanel" aria-labelledby="aba-camera">
+                <div class="bancada" id="lab-camera" role="tabpanel" aria-labelledby="aba-camera" hidden>
                     <div class="tela-lab tela-dupla">
                         <div><span class="tela-rotulo">o que a câmera vê</span><canvas id="cam-vista" width="640" height="420" role="img" aria-label="Vista da câmera com três cubos a distâncias diferentes"></canvas></div>
                         <div><span class="tela-rotulo">vista de cima · frustum</span><canvas id="cam-planta" width="380" height="420" role="img" aria-label="Vista de cima mostrando o campo de visão e os planos near e far"></canvas></div>
@@ -334,7 +426,7 @@
                     </div>
                 </div>
 
-                <!-- Bancada 3: rayshader (raycasting + Lambert + raio de sombra) -->
+                <!-- Bancada: rayshader (raycasting + Phong + raio de sombra) -->
                 <div class="bancada" id="lab-raio" role="tabpanel" aria-labelledby="aba-raio" hidden>
                     <div class="tela-lab">
                         <span class="tela-rotulo">clique num pixel para ver o raio</span>
@@ -349,9 +441,11 @@
                         <div class="controle"><label for="raio-az">Luz: direção</label><output id="raio-az-v" for="raio-az">35°</output><input type="range" id="raio-az" min="-180" max="180" value="35"></div>
                         <div class="controle"><label for="raio-el">Luz: altura</label><output id="raio-el-v" for="raio-el">40°</output><input type="range" id="raio-el" min="2" max="90" value="40"></div>
                         <div class="controle"><label for="raio-amb">Luz ambiente</label><output id="raio-amb-v" for="raio-amb">0,15</output><input type="range" id="raio-amb" min="0" max="0.6" step="0.01" value="0.15"></div>
+                        <div class="controle"><label for="raio-ks">Brilho especular (Phong)</label><output id="raio-ks-v" for="raio-ks">0,50</output><input type="range" id="raio-ks" min="0" max="1" step="0.05" value="0.5"></div>
+                        <div class="controle"><label for="raio-n">Concentração do brilho (n)</label><output id="raio-n-v" for="raio-n">32</output><input type="range" id="raio-n" min="2" max="128" value="32"><small>n alto = superfície polida, brilho pequeno; n baixo = brilho espalhado.</small></div>
                         <div class="alternar"><button type="button" id="raio-sombra" aria-pressed="true">raio de sombra ligado</button></div>
                         <p class="console" id="raio-console" aria-live="polite"></p>
-                        <p class="formula">intensidade = <b>ambiente + (1 − ambiente) · max(0, N · L)</b></p>
+                        <p class="formula">Phong: <b>ambiente + difusa · (N · L) + especular · (R · V)ⁿ</b></p>
                     </div>
                 </div>
 
@@ -366,91 +460,104 @@
             <div class="moldura">
                 <header class="cabecalho" data-n="04">
                     <div>
-                        <p class="objeto"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="o-aresta" d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10" /><circle class="o-vert" cx="12" cy="12" r="2" /></svg><span>Cena › <b>obj.04</b> · ferramentas</span></p>
+                        <p class="objeto"><span>Cena › <b>obj.04</b> · ferramentas</span></p>
                         <h2 class="titulo" data-palavras>Ferramentas das aulas</h2>
                     </div>
-                    <p class="cabecalho-desc">Tudo gratuito e no navegador (menos o editor). É o que usamos para modelar, programar, testar e publicar.</p>
+                    <p class="cabecalho-desc">Tudo gratuito. É o que usamos para tratar imagens, modelar, programar, testar e publicar.</p>
                 </header>
 
                 <!-- COMO ADICIONAR: copie uma <tr>; troque nome, cor do losango (--cor), descrição, tipo e link. -->
                 <table class="outliner" data-cascata>
                     <thead><tr><th scope="col">objeto</th><th scope="col">para que serve</th><th scope="col">tipo</th><th scope="col"><span class="sr-only">link</span></th></tr></thead>
                     <tbody>
-                        <tr><td class="nome"><i style="--cor: var(--sel)"></i>Tinkercad</td><td>Modelar o objeto 3D juntando formas e exportar em .glb.</td><td class="tipo">modelagem</td><td><a class="abrir" href="https://www.tinkercad.com/" target="_blank" rel="noopener noreferrer">abrir ↗<span class="sr-only"> Tinkercad (nova aba)</span></a></td></tr>
-                        <tr><td class="nome"><i style="--cor: var(--z)"></i>Three.js · documentação</td><td>Referência de cena, câmeras, luzes, carregadores e controles.</td><td class="tipo">biblioteca</td><td><a class="abrir" href="https://threejs.org/docs/" target="_blank" rel="noopener noreferrer">abrir ↗<span class="sr-only"> documentação do Three.js (nova aba)</span></a></td></tr>
-                        <tr><td class="nome"><i style="--cor: var(--y)"></i>glTF Viewer</td><td>Conferir se o seu .glb abre, ver a malha e os materiais antes de pôr no site.</td><td class="tipo">validador</td><td><a class="abrir" href="https://gltf-viewer.donmccurdy.com/" target="_blank" rel="noopener noreferrer">abrir ↗<span class="sr-only"> glTF Viewer (nova aba)</span></a></td></tr>
-                        <tr><td class="nome"><i style="--cor: var(--x)"></i>VS Code + Live Server</td><td>Editar o código e testar no navegador sem o bloqueio de arquivos locais (CORS).</td><td class="tipo">editor</td><td><a class="abrir" href="https://code.visualstudio.com/" target="_blank" rel="noopener noreferrer">abrir ↗<span class="sr-only"> VS Code (nova aba)</span></a></td></tr>
-                        <tr><td class="nome"><i style="--cor: var(--sel)"></i>Tiiny.host</td><td>Publicar o site enviando o .zip e receber um link público.</td><td class="tipo">hospedagem</td><td><a class="abrir" href="https://tiiny.host/" target="_blank" rel="noopener noreferrer">abrir ↗<span class="sr-only"> Tiiny.host (nova aba)</span></a></td></tr>
-                        <tr><td class="nome"><i style="--cor: var(--z)"></i>Google Classroom</td><td>Entregar as atividades e acompanhar a turma.</td><td class="tipo">turma</td><td><a class="abrir" href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer">abrir ↗<span class="sr-only"> Google Classroom (nova aba)</span></a></td></tr>
+                        <tr><td class="nome">Google Colab · Python</td><td>Abrir e manipular imagens como matrizes de números com Pillow, NumPy e Matplotlib, sem instalar nada.</td><td class="tipo">imagem</td><td><a class="abrir" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">abrir ↗<span class="sr-only"> Google Colab (nova aba)</span></a></td></tr>
+                        <tr><td class="nome">Tinkercad</td><td>Modelar o objeto 3D juntando formas e exportar em .glb.</td><td class="tipo">modelagem</td><td><a class="abrir" href="https://www.tinkercad.com/" target="_blank" rel="noopener noreferrer">abrir ↗<span class="sr-only"> Tinkercad (nova aba)</span></a></td></tr>
+                        <tr><td class="nome">Blender</td><td>Modelagem 3D profissional e gratuita: malhas, modificadores, materiais e render.</td><td class="tipo">modelagem</td><td><a class="abrir" href="https://www.blender.org/download/" target="_blank" rel="noopener noreferrer">abrir ↗<span class="sr-only"> Blender (nova aba)</span></a></td></tr>
+                        <tr><td class="nome">Tutorial de Blender 5.2 · Guia Interativo</td><td>Subpágina completa em Português com simuladores 3D, ferramentas Antes → Depois, modificadores e renders reais.</td><td class="tipo">tutorial</td><td><a class="abrir" href="blender/">abrir →</a></td></tr>
+                        <tr><td class="nome">Three.js · documentação</td><td>Referência de cena, câmeras, luzes, carregadores e controles.</td><td class="tipo">biblioteca</td><td><a class="abrir" href="https://threejs.org/docs/" target="_blank" rel="noopener noreferrer">abrir ↗<span class="sr-only"> documentação do Three.js (nova aba)</span></a></td></tr>
+                        <tr><td class="nome">glTF Viewer</td><td>Conferir se o seu .glb abre, ver a malha e os materiais antes de pôr no site.</td><td class="tipo">validador</td><td><a class="abrir" href="https://gltf-viewer.donmccurdy.com/" target="_blank" rel="noopener noreferrer">abrir ↗<span class="sr-only"> glTF Viewer (nova aba)</span></a></td></tr>
+                        <tr><td class="nome">VS Code + Live Server</td><td>Editar o código e testar no navegador sem o bloqueio de arquivos locais (CORS).</td><td class="tipo">editor</td><td><a class="abrir" href="https://code.visualstudio.com/" target="_blank" rel="noopener noreferrer">abrir ↗<span class="sr-only"> VS Code (nova aba)</span></a></td></tr>
+                        <tr><td class="nome">Tiiny.host</td><td>Publicar o site enviando o .zip e receber um link público.</td><td class="tipo">hospedagem</td><td><a class="abrir" href="https://tiiny.host/" target="_blank" rel="noopener noreferrer">abrir ↗<span class="sr-only"> Tiiny.host (nova aba)</span></a></td></tr>
+                        <tr><td class="nome">Google Classroom</td><td>Entregar as atividades e acompanhar a turma.</td><td class="tipo">turma</td><td><a class="abrir" href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer">abrir ↗<span class="sr-only"> Google Classroom (nova aba)</span></a></td></tr>
                     </tbody>
                 </table>
             </div>
         </section>
 
-        <div class="divisor" data-para="#trilha" data-n="obj.05" data-nome="Trilha" aria-hidden="true"></div>
+        <div class="divisor" data-para="#trilha" data-n="obj.05" data-nome="Mapa da disciplina" aria-hidden="true"></div>
 
         <!-- ============ TRILHA (as etapas da disciplina num raio que se acende) ============ -->
         <section id="trilha" class="secao" data-cena>
             <div class="moldura">
                 <header class="cabecalho" data-n="05">
                     <div>
-                        <p class="objeto"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="o-aresta" d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10" /><circle class="o-vert" cx="12" cy="12" r="2" /></svg><span>Cena › <b>obj.05</b> · trilha</span></p>
-                        <h2 class="titulo" data-palavras>Do ponto ao site</h2>
+                        <p class="objeto"><span>Cena › <b>obj.05</b> · mapa</span></p>
+                        <h2 class="titulo" data-palavras>Do pixel à cena</h2>
                     </div>
-                    <p class="cabecalho-desc">As quatro etapas da prática, na ordem em que uma imagem 3D nasce. O plano completo, com ementa e bibliografia, fica no <a href="disciplina/">plano da disciplina</a>.</p>
+                    <p class="cabecalho-desc">O que a disciplina estuda, do menor pedaço de uma imagem até uma cena 3D na web. Cada etapa leva a uma bancada ou a um projeto. A ementa e a bibliografia ficam no <a href="disciplina/">plano da disciplina</a>.</p>
                 </header>
 
-                <ol class="trilha-lista" id="trilha-lista">
+                <ol class="trilha-lista mapa" id="trilha-lista">
                     <li class="trilha-raio" aria-hidden="true"><span></span></li>
                     <li class="etapa">
-                        <small>etapa 1</small>
-                        <h3>Espaço tridimensional e câmera</h3>
-                        <p>Coordenadas X, Y e Z, campo de visão, planos de recorte near e far e projeção em perspectiva.</p>
-                        <p class="ligacoes">Pratique na bancada <a href="#lab-camera">Câmera</a>.</p>
+                        <small>imagem digital</small>
+                        <h3>O que é uma imagem no computador</h3>
+                        <p>Pixels, resolução, cores e compressão. Abrir uma foto no Python e vê-la como uma matriz de números.</p>
+                        <p class="ligacoes">Bancada <a href="#lab-zoom">Zoom</a> e o <a href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab<span class="sr-only"> (nova aba)</span></a>.</p>
                     </li>
                     <li class="etapa">
-                        <small>etapa 2</small>
-                        <h3>Modelagem 3D e formatos para a web</h3>
-                        <p>Formas no Tinkercad, malhas poligonais (vértices, arestas e faces) e exportação para GLTF/GLB.</p>
-                        <p class="ligacoes">Pratique no <a href="https://geo3d-lab-interativo.vercel.app/" target="_blank" rel="noopener noreferrer">Geo3D<span class="sr-only"> (nova aba)</span></a> e no <a href="https://www.tinkercad.com/" target="_blank" rel="noopener noreferrer">Tinkercad<span class="sr-only"> (nova aba)</span></a>.</p>
+                        <small>matricial × vetorial</small>
+                        <h3>Pixel ou fórmula?</h3>
+                        <p>PNG guarda pixels; SVG guarda formas. Por que um serrilha ao ampliar e o outro continua nítido.</p>
+                        <p class="ligacoes">Bancada <a href="#lab-zoom">Zoom</a>.</p>
                     </li>
                     <li class="etapa">
-                        <small>etapa 3</small>
-                        <h3>Three.js e interatividade</h3>
-                        <p>Cena, materiais, luz ambiente e direcional, OrbitControls e o laço de renderização.</p>
-                        <p class="ligacoes">Veja a <a href="01-pagina-com-3d/">Página com 3D</a> e as bancadas <a href="#lab-varredura">Varredura</a> e <a href="#lab-raio">Rayshader</a>.</p>
+                        <small>objetos 2D</small>
+                        <h3>Coordenadas e transformações</h3>
+                        <p>Plano cartesiano e polar; translação, rotação e escala com matrizes, e por que a ordem muda o resultado.</p>
+                        <p class="ligacoes">Bancada <a href="#lab-2d">Transformar</a>.</p>
                     </li>
                     <li class="etapa">
-                        <small>etapa 4</small>
-                        <h3>Publicação e entrega</h3>
-                        <p>Os arquivos do site organizados, teste local, publicação no Tiiny.host e entrega do link no Classroom.</p>
-                        <p class="ligacoes">É a <a href="02-atividade-site-com-modelos-3d/">3ª avaliação · Mundo 3D</a>.</p>
+                        <small>realismo 3D</small>
+                        <h3>Objetos 3D e projeções</h3>
+                        <p>Vértices, arestas e faces; projeção ortográfica e em perspectiva; a câmera e o que fica dentro do campo de visão.</p>
+                        <p class="ligacoes">Bancada <a href="#lab-camera">Câmera</a> e o <a href="https://geo3d-lab-interativo.vercel.app/" target="_blank" rel="noopener noreferrer">Geo3D<span class="sr-only"> (nova aba)</span></a>.</p>
+                    </li>
+                    <li class="etapa">
+                        <small>exibição</small>
+                        <h3>Do framebuffer à tela</h3>
+                        <p>Onde a imagem fica antes de aparecer, por que ela às vezes "rasga" (screen tearing) e como o V-Sync resolve.</p>
+                        <p class="ligacoes">Bancada <a href="#lab-fb">Framebuffer</a>.</p>
+                    </li>
+                    <li class="etapa">
+                        <small>renderização</small>
+                        <h3>Pipeline, raios e luz</h3>
+                        <p>Varredura e buffer de profundidade, traçado de raios (raytracing) e o modelo de reflexão de Phong.</p>
+                        <p class="ligacoes">Bancadas <a href="#lab-varredura">Varredura</a> e <a href="#lab-raio">Rayshader</a>.</p>
+                    </li>
+                    <li class="etapa">
+                        <small>refinamento visual</small>
+                        <h3>Serrilhado e interpolação</h3>
+                        <p>Anti-aliasing e as três formas de ampliar uma imagem: vizinho mais próximo, bilinear e bicúbica.</p>
+                        <p class="ligacoes">Bancada <a href="#lab-zoom">Zoom</a>.</p>
+                    </li>
+                    <li class="etapa">
+                        <small>modelagem</small>
+                        <h3>Criar objetos 3D</h3>
+                        <p>Formas básicas no Tinkercad e, depois, projetos mais elaborados no Blender.</p>
+                        <p class="ligacoes">Projetos <a href="#projetos">aviãozinho e Blender</a> · <a href="blender/">Tutorial completo de Blender</a>.</p>
+                    </li>
+                    <li class="etapa">
+                        <small>3D na web</small>
+                        <h3>A cena no navegador</h3>
+                        <p>Three.js, arquivos .glb, câmera, luz, OrbitControls e a publicação do site.</p>
+                        <p class="ligacoes"><a href="01-pagina-com-3d/">Página com 3D</a> e <a href="02-atividade-site-com-modelos-3d/">Mundo 3D</a>.</p>
                     </li>
                 </ol>
                 <p class="trilha-fim"><a class="botao botao-linha" href="disciplina/">Plano da disciplina <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" /></svg></a></p>
             </div>
         </section>
 
-        <div class="divisor" data-para="#docente" data-n="obj.06" data-nome="Docente" aria-hidden="true"></div>
-
-        <!-- ============ DOCENTE ============ -->
-        <section id="docente" class="secao" data-cena>
-            <div class="moldura">
-                <div class="docente" data-cascata>
-                    <img src="professor.png?v=2026.11.27d" alt="Foto do Prof. Me. Ábner Lucas" width="200" height="200" loading="lazy">
-                    <div>
-                        <h3>Prof. Me. Ábner Lucas</h3>
-                        <p>Docente de Computação Gráfica no IFPA Campus Breves, no Marajó. Ensina com tecnologias abertas e projetos que os alunos publicam na web.</p>
-                        <dl class="etiqueta-spec">
-                            <div><dt>disciplina</dt><dd>Computação Gráfica</dd></div>
-                            <div><dt>código</dt><dd>TIINF0938</dd></div>
-                            <div><dt>curso</dt><dd>Técnico em Informática</dd></div>
-                            <div><dt>campus</dt><dd>IFPA Breves</dd></div>
-                        </dl>
-                    </div>
-                </div>
-            </div>
-        </section>
     </main>
 
     <!-- ============ RODAPÉ ============ -->
@@ -459,7 +566,7 @@
             <div class="rodape-grade">
                 <div>
                     <h4>Computação Gráfica · IFPA</h4>
-                    <p>Portal da disciplina do curso Técnico em Informática do IFPA Campus Breves, com o Prof. Me. Ábner Lucas.</p>
+                    <p>Portal da disciplina de Computação Gráfica, com o Prof. Me. Ábner Lucas, no IFPA Campus Breves.</p>
                 </div>
                 <div>
                     <h4>Na página</h4>
@@ -473,23 +580,24 @@
                 <div>
                     <h4>Projetos</h4>
                     <ul>
-                        <li><a href="01-pagina-com-3d/">01 · Página com 3D</a></li>
-                        <li><a href="02-atividade-site-com-modelos-3d/">02 · Mundo 3D (3ª avaliação)</a></li>
-                        <li><a href="https://geo3d-lab-interativo.vercel.app/" target="_blank" rel="noopener noreferrer">03 · Geo3D Lab ↗<span class="sr-only"> (nova aba)</span></a></li>
+                        <li><a href="01-pagina-com-3d/">Página com 3D</a></li>
+                        <li><a href="02-atividade-site-com-modelos-3d/">Mundo 3D (atividade avaliativa)</a></li>
+                        <li><a href="blender/">Tutorial completo de Blender 5.2</a></li>
+                        <li><a href="https://geo3d-lab-interativo.vercel.app/" target="_blank" rel="noopener noreferrer">Geo3D Lab ↗<span class="sr-only"> (nova aba)</span></a></li>
                         <li><a href="https://github.com/abner-lucas/computacao-grafica" target="_blank" rel="noopener noreferrer">Repositório no GitHub ↗<span class="sr-only"> (nova aba)</span></a></li>
                     </ul>
                 </div>
             </div>
             <div class="rodape-base">
-                <span>TIINF0938 · Técnico em Informática · IFPA Campus Breves</span>
+                <span>Computação Gráfica · IFPA Campus Breves</span>
                 <a href="#inicio">↑ voltar ao topo</a>
             </div>
         </div>
     </footer>
 
-    <script src="logica.js?v=2026.11.27d"></script>
-    <script src="script.js?v=2026.11.27d"></script>
-    <script src="lab.js?v=2026.11.27d"></script>
-    <script type="module" src="abertura3d.js?v=2026.11.27d"></script>
+    <script src="logica.js?v=2026.11.27q"></script>
+    <script src="script.js?v=2026.11.27q"></script>
+    <script src="lab.js?v=2026.11.27q"></script>
+    <script type="module" src="abertura3d.js?v=2026.11.27q"></script>
 </body>
 </html>

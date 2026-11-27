@@ -72,16 +72,119 @@
     /* ---------- cascatas: índice de atraso por filho ---------- */
     $$('[data-cascata]').forEach((g) => [...g.children].forEach((c, i) => c.style.setProperty('--k', Math.min(i, 8))));
 
-    /* ---------- divisores: raio de projeção com o nome da próxima seção ---------- */
-    const camSVG = '<svg viewBox="0 0 22 16" aria-hidden="true"><rect x="1" y="3" width="13" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14 8l7-4v8z" fill="var(--sel)"/></svg>';
-    $$('.divisor').forEach((div) => {
-        const ladoE = '<path class="d-raio" d="M0 14H58L100 46"/><path class="d-pulso" d="M0 14H58L100 46"/>';
-        const ladoD = '<path class="d-raio" d="M0 46L42 14H100"/><path class="d-pulso" d="M0 46L42 14H100"/>';
+    /* ---------- divisores: "ponto de fuga" ----------
+       Cada transição é uma pequena cena em perspectiva: a linha do horizonte e as linhas
+       do chão convergindo para o ponto de fuga, onde fica um sólido em wireframe e o nome
+       da próxima seção. O sólido só gira acompanhando a rolagem (nada se move sozinho). */
+    const SOLIDOS = [
+        { nome: 'cubo', v: [[-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1], [-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]],
+          a: [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]] },
+        { nome: 'pirâmide', v: [[-1, -1, -1], [1, -1, -1], [1, -1, 1], [-1, -1, 1], [0, 1.3, 0]],
+          a: [[0, 1], [1, 2], [2, 3], [3, 0], [0, 4], [1, 4], [2, 4], [3, 4]] },
+        { nome: 'octaedro', v: [[0, 1.4, 0], [0, -1.4, 0], [1.4, 0, 0], [-1.4, 0, 0], [0, 0, 1.4], [0, 0, -1.4]],
+          a: [[0, 2], [0, 3], [0, 4], [0, 5], [1, 2], [1, 3], [1, 4], [1, 5], [2, 4], [4, 3], [3, 5], [5, 2]] },
+        { nome: 'prisma', v: [[0, -1.1, 1.2], [1.05, -1.1, -0.6], [-1.05, -1.1, -0.6], [0, 1.1, 1.2], [1.05, 1.1, -0.6], [-1.05, 1.1, -0.6]],
+          a: [[0, 1], [1, 2], [2, 0], [3, 4], [4, 5], [5, 3], [0, 3], [1, 4], [2, 5]] },
+    ];
+    const divisores = [];
+    $$('.divisor').forEach((div, k) => {
+        let fuga = '<line class="d-horizonte" x1="0" y1="46" x2="1000" y2="46"/>';
+        for (let i = -9; i <= 9; i++) fuga += `<line class="d-chao" x1="500" y1="46" x2="${500 + i * 30}" y2="150"/>`;
+        // transversais cada vez mais espaçadas: é assim que a profundidade aparece em perspectiva
+        for (const y of [52, 60, 72, 90, 117, 150]) fuga += `<line class="d-chao d-trans" x1="0" y1="${y}" x2="1000" y2="${y}"/>`;
         div.innerHTML =
-            `<div class="d-lado"><svg viewBox="0 0 100 64" preserveAspectRatio="none">${ladoE}</svg><i class="d-v"></i></div>` +
-            `<a class="d-chip" href="${div.dataset.para}" tabindex="-1">${camSVG}<span class="d-n">${div.dataset.n}</span><b>${div.dataset.nome}</b><em>↓</em></a>` +
-            `<div class="d-lado dir"><svg viewBox="0 0 100 64" preserveAspectRatio="none">${ladoD}</svg><i class="d-v"></i></div>`;
+            `<svg class="d-fuga" viewBox="0 0 1000 150" preserveAspectRatio="none">${fuga}</svg>` +
+            `<canvas class="d-solido" width="120" height="120"></canvas>`;
+        divisores.push({ div, cv: div.querySelector('canvas'), solido: SOLIDOS[k % SOLIDOS.length], fase: k * 37 });
     });
+    function desenharSolido(o) {
+        const r = o.div.getBoundingClientRect();
+        if (r.bottom < -50 || r.top > innerHeight + 50) return;
+        const cv = o.cv, ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+        const ang = (o.fase + (reduzir ? 0 : (r.top / innerHeight) * 140)) * Math.PI / 180, inc = -0.42;
+        const cy = Math.cos(ang), sy = Math.sin(ang), cx = Math.cos(inc), sx = Math.sin(inc);
+        const P = o.solido.v.map(([x, y, z]) => {
+            const x1 = x * cy + z * sy, z1 = -x * sy + z * cy;  // gira em Y (rolagem)
+            const y2 = y * cx - z1 * sx, z2 = y * sx + z1 * cx; // inclina em X
+            const f = 3.2 / (5 - z2);                           // projeção em perspectiva
+            return [W / 2 + x1 * f * W * 0.26, H / 2 - y2 * f * H * 0.26, z2];
+        });
+        const cs = getComputedStyle(d);
+        ctx.clearRect(0, 0, W, H);
+        ctx.lineWidth = 2; ctx.lineCap = 'round';
+        for (const [i, j] of o.solido.a) {
+            ctx.strokeStyle = (P[i][2] + P[j][2]) / 2 < 0 ? cs.getPropertyValue('--ciano').trim() : cs.getPropertyValue('--sel').trim();
+            ctx.globalAlpha = (P[i][2] + P[j][2]) / 2 < 0 ? 0.55 : 1; // arestas de trás mais fracas
+            ctx.beginPath(); ctx.moveTo(P[i][0], P[i][1]); ctx.lineTo(P[j][0], P[j][1]); ctx.stroke();
+        }
+        ctx.globalAlpha = 1; ctx.fillStyle = cs.getPropertyValue('--tinta').trim();
+        for (const p of P) { ctx.beginPath(); ctx.arc(p[0], p[1], 2.6, 0, 7); ctx.fill(); }
+    }
+    const desenharDivisores = () => divisores.forEach(desenharSolido);
+    let pedidoDiv = false;
+    addEventListener('scroll', () => { if (!pedidoDiv) { pedidoDiv = true; requestAnimationFrame(() => { pedidoDiv = false; desenharDivisores(); }); } }, { passive: true });
+    document.addEventListener('cg:tema', () => requestAnimationFrame(desenharDivisores));
+    desenharDivisores();
+
+    /* ---------- fundo: superfície facetada com sombreamento flat ----------
+       Triângulos grandes, sem contorno, cada um pintado pela direção da sua normal
+       (o mesmo "flat shading" das aulas). Duas luzes: vermelha do alto à esquerda e
+       ciano do alto à direita. Contraste baixo, desenhado uma vez: nada se move no fundo. */
+    (function fundoFacetado() {
+        const tela = document.createElement('canvas');
+        tela.className = 'fundo-facetado';
+        tela.setAttribute('aria-hidden', 'true');
+        document.body.prepend(tela);
+        const ctx = tela.getContext('2d');
+        // número pseudoaleatório fixo por vértice: o desenho é sempre o mesmo
+        const ruido = (i, j) => { const x = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return x - Math.floor(x); };
+        const rgb = (hex) => { const n = parseInt(hex.replace('#', ''), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+        const norm = (v) => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
+        const L1 = norm([-0.7, -0.55, 0.45]), L2 = norm([0.7, -0.45, 0.5]), CIMA = norm([0, -0.35, 1]);
+
+        function desenhar() {
+            const dpr = Math.min(2, devicePixelRatio || 1);
+            const w = tela.width = Math.round(innerWidth * dpr);
+            const h = tela.height = Math.round(innerHeight * dpr);
+            const cs = getComputedStyle(d), escuro = d.dataset.tema === 'escuro';
+            const base = rgb(cs.getPropertyValue('--fundo').trim());
+            const verm = rgb(cs.getPropertyValue('--sel').trim()), cia = rgb(cs.getPropertyValue('--ciano').trim());
+            const forca = escuro ? 0.09 : 0.07, relevo = escuro ? 0.05 : 0.035;
+            const t = Math.max(150, Math.min(230, innerWidth / 7)) * dpr;
+            const cols = Math.ceil(w / t) + 2, linhas = Math.ceil(h / t) + 2;
+            const P = [];
+            for (let j = 0; j < linhas; j++) {
+                P.push([]);
+                for (let i = 0; i < cols; i++) {
+                    const x = (i - 0.5 + (ruido(i, j) - 0.5) * 0.7) * t;
+                    const y = (j - 0.5 + (ruido(j + 9, i + 3) - 0.5) * 0.7) * t;
+                    const z = (Math.sin(i * 0.9 + j * 0.4) + Math.cos(j * 1.1 - i * 0.3) + (ruido(i + 5, j + 7) - 0.5) * 1.6) * t * 0.32;
+                    P[j].push([x, y, z]);
+                }
+            }
+            ctx.clearRect(0, 0, w, h);
+            const face = (a, b, c) => {
+                const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+                let n = norm([u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]);
+                if (n[2] < 0) n = [-n[0], -n[1], -n[2]];
+                const dot = (L) => Math.max(0, n[0] * L[0] + n[1] * L[1] + n[2] * L[2]);
+                const k1 = forca * dot(L1) ** 3, k2 = forca * dot(L2) ** 3, sombra = 1 - relevo + relevo * 2 * dot(CIMA) ** 2;
+                const cor = base.map((c0, k) => Math.round(Math.min(255, (c0 * sombra) * (1 - k1 - k2) + verm[k] * k1 + cia[k] * k2)));
+                ctx.fillStyle = ctx.strokeStyle = `rgb(${cor})`;
+                ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1]); ctx.closePath();
+                ctx.fill(); ctx.stroke(); // o contorno da mesma cor fecha as frestas entre triângulos
+            };
+            ctx.lineWidth = 1;
+            for (let j = 0; j < linhas - 1; j++) for (let i = 0; i < cols - 1; i++) {
+                const a = P[j][i], b = P[j][i + 1], c = P[j + 1][i], e = P[j + 1][i + 1];
+                if ((i + j) % 2) { face(a, b, e); face(a, e, c); } else { face(a, b, c); face(b, e, c); }
+            }
+        }
+        let espera;
+        addEventListener('resize', () => { clearTimeout(espera); espera = setTimeout(desenhar, 150); });
+        document.addEventListener('cg:tema', desenhar);
+        desenhar();
+    })();
 
     /* ---------- revelação ao entrar na tela ---------- */
     const alvos = $$('[data-cena], [data-cascata], .divisor, .cabecalho');
@@ -112,12 +215,11 @@
         }
         ultimoY = y;
         if (!reduzir) for (const el of cenas) {
-            // a "cena" termina de se abrir quando o topo chega a ~65% da altura da tela
+            // entrada suave sem clip-path (evita cortar texto/bordas na parte inferior da tela)
             const t = el.getBoundingClientRect().top;
             const p = Math.min(1, Math.max(0, (h - t) / (h * 0.35)));
-            el.style.setProperty('--rc', `${((1 - p) * 5).toFixed(2)}%`);
-            el.style.setProperty('--ty', `${((1 - p) * 40).toFixed(1)}px`);
-            el.style.setProperty('--op', (0.6 + 0.4 * p).toFixed(3));
+            el.style.setProperty('--ty', `${((1 - p) * 24).toFixed(1)}px`);
+            el.style.setProperty('--op', (0.7 + 0.3 * p).toFixed(3));
         }
         if (trilha) {
             const r = trilha.getBoundingClientRect();
@@ -138,7 +240,8 @@
         const c = $('.cursor', grupo);
         if (!c || !botao) return;
         c.style.width = botao.offsetWidth + 'px';
-        c.style.transform = `translateX(${botao.offsetLeft}px)`;
+        c.style.height = botao.offsetHeight + 'px';
+        c.style.transform = `translate(${botao.offsetLeft}px, ${botao.offsetTop}px)`;
     }
     window.CGUI = { posicionarCursor, reduzir };
 

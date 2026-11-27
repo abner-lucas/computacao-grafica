@@ -21,7 +21,7 @@ function escreverLog(html) {
     const li = document.createElement('li');
     li.innerHTML = html;
     log.appendChild(li);
-    while (log.children.length > 4) log.firstElementChild.remove();
+    while (log.children.length > 2) log.firstElementChild.remove();
 }
 function escolher(novo, origem) {
     modo = novo;
@@ -96,11 +96,15 @@ async function iniciarThree() {
 
     cena.add(new THREE.AmbientLight(0xffffff, 0.55));
     const sol = new THREE.DirectionalLight(0xfff1e0, 2.4); sol.position.set(4, 6, 5); cena.add(sol);
-    const contra = new THREE.DirectionalLight(0x6b97ff, 1.2); contra.position.set(-5, 2, -4); cena.add(contra);
+    const contra = new THREE.DirectionalLight(0x3ee6f0, 1.4); contra.position.set(-5, 2, -4); cena.add(contra);
 
     const pivo = new THREE.Group(); cena.add(pivo);
-    const matPontos = new THREE.PointsMaterial({ color: 0xff7a1a, size: 0.035, sizeAttenuation: true });
-    const matLinhas = new THREE.LineBasicMaterial({ color: 0xe9e8e3, transparent: true, opacity: 0.32 });
+    const matPontos = new THREE.PointsMaterial({ color: 0xff3d5e, size: 0.035, sizeAttenuation: true });
+    const matLinhas = new THREE.LineBasicMaterial({ color: 0x3ee6f0, transparent: true, opacity: 0.38 });
+    // a cena agora fica sobre o fundo da página: as arestas mudam de tom com o tema
+    const tomLinhas = () => { const esc = document.documentElement.dataset.tema === 'escuro'; matLinhas.color.set(esc ? 0x3ee6f0 : 0x007a85); matLinhas.opacity = esc ? 0.38 : 0.5; };
+    tomLinhas();
+    document.addEventListener('cg:tema', () => { tomLinhas(); redesenhar(); });
     const matNormal = new THREE.MeshNormalMaterial({ flatShading: true });
     const matOculto = new THREE.MeshBasicMaterial({ visible: false });
     let partes = [];
@@ -110,7 +114,7 @@ async function iniciarThree() {
         // centraliza e coloca o modelo num tamanho padrão
         const caixa = new THREE.Box3().setFromObject(objeto);
         const tam = caixa.getSize(new THREE.Vector3()), centro = caixa.getCenter(new THREE.Vector3());
-        const k = 2.9 / Math.max(tam.x, tam.y, tam.z);
+        const k = 3.45 / Math.max(tam.x, tam.y, tam.z);
         objeto.position.sub(centro.multiplyScalar(k)); objeto.scale.multiplyScalar(k);
         const embrulho = new THREE.Group(); embrulho.add(objeto); pivo.add(embrulho);
         let nv = 0, nt = 0;
@@ -138,7 +142,7 @@ async function iniciarThree() {
     };
 
     // enquanto o .glb não chega: um icosaedro
-    const prov = new THREE.Mesh(new THREE.IcosahedronGeometry(1.5, 1), new THREE.MeshStandardMaterial({ color: 0xff7a1a, roughness: 0.5, flatShading: true }));
+    const prov = new THREE.Mesh(new THREE.IcosahedronGeometry(1.5, 1), new THREE.MeshStandardMaterial({ color: 0xff3d5e, roughness: 0.5, flatShading: true }));
     montar(prov);
     escreverLog('<span class="vai">[ .. ]</span> carregando aviaozinho.glb');
 
@@ -153,9 +157,9 @@ async function iniciarThree() {
         const r = el.getBoundingClientRect();
         renderizador.setSize(r.width, r.height, false);
         camera.aspect = r.width / Math.max(1, r.height);
-        // no desktop o texto fica à esquerda: o modelo vai para a direita
+        // no desktop o texto fica à esquerda e o pipeline embaixo à direita: o modelo sobe livre acima do pipeline
         const largo = innerWidth > 1020;
-        camera.setViewOffset(r.width, r.height, largo ? -r.width * 0.25 : 0, largo ? r.height * 0.1 : 0, r.width, r.height);
+        camera.setViewOffset(r.width, r.height, largo ? -r.width * 0.24 : 0, largo ? r.height * 0.19 : 0, r.width, r.height);
         camera.updateProjectionMatrix();
         redesenhar();
     }
@@ -199,12 +203,12 @@ function iniciarPlanoB() {
             for (const { f } of ordem) {
                 const n = CG.v.normalizar(CG.v.cross(CG.v.sub(pc[f[1]], pc[f[0]]), CG.v.sub(pc[f[2]], pc[f[0]])));
                 const k = modo === 'luz' ? 0.2 + 0.8 * Math.abs(CG.v.dot(n, luz)) : 1;
-                ctx.fillStyle = modo === 'luz' ? `rgb(${255 * k | 0},${122 * k | 0},${26 * k | 0})` : `rgb(${(n[0] * .5 + .5) * 255 | 0},${(n[1] * .5 + .5) * 255 | 0},${(n[2] * .5 + .5) * 255 | 0})`;
+                ctx.fillStyle = modo === 'luz' ? `rgb(${255 * k | 0},${61 * k | 0},${94 * k | 0})` : `rgb(${(n[0] * .5 + .5) * 255 | 0},${(n[1] * .5 + .5) * 255 | 0},${(n[2] * .5 + .5) * 255 | 0})`;
                 ctx.beginPath(); f.forEach((i, j) => (j ? ctx.lineTo(...pp[i]) : ctx.moveTo(...pp[i]))); ctx.closePath(); ctx.fill();
             }
         }
-        if (modo === 'arestas') { ctx.strokeStyle = 'rgba(233,232,227,.6)'; ctx.lineWidth = dpr; ctx.beginPath(); for (const [a, b] of ar) { ctx.moveTo(...pp[a]); ctx.lineTo(...pp[b]); } ctx.stroke(); }
-        if (modo === 'vertices' || modo === 'arestas') { ctx.fillStyle = '#ff7a1a'; for (const p of pp) { ctx.beginPath(); ctx.arc(p[0], p[1], 4 * dpr, 0, 7); ctx.fill(); } }
+        if (modo === 'arestas') { ctx.strokeStyle = 'rgba(62,230,240,.7)'; ctx.lineWidth = dpr; ctx.beginPath(); for (const [a, b] of ar) { ctx.moveTo(...pp[a]); ctx.lineTo(...pp[b]); } ctx.stroke(); }
+        if (modo === 'vertices' || modo === 'arestas') { ctx.fillStyle = '#ff3d5e'; for (const p of pp) { ctx.beginPath(); ctx.arc(p[0], p[1], 4 * dpr, 0, 7); ctx.fill(); } }
     }
     redesenhar = () => { if (reduzir) quadro(0.6); };
     addEventListener('resize', () => quadro(0.6));

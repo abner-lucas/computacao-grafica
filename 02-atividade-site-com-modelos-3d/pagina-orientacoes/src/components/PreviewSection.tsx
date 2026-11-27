@@ -159,7 +159,6 @@ export const PreviewSection: React.FC = () => {
   return (
     <section id="previa" className="scroll-mt-6 mb-12">
       <div className="flex items-center gap-2 mb-3">
-        <span className="text-xl">🖥️</span>
         <h2 className="text-2xl font-bold text-blue-700 tracking-tight">
           Seu projeto ficará assim!
         </h2>

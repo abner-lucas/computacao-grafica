@@ -3,17 +3,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { activityConfig, DuplaProject } from '../data/config';
 import { createSampleModel1, createSampleModel2 } from '../utils/sampleModels';
-import {
-  Users,
-  ExternalLink,
-  Eye,
-  Box,
-  X,
-  RotateCw,
-  FolderOpen,
-  Sparkles,
-  Info,
-} from 'lucide-react';
+import { ExternalLink, X } from 'lucide-react';
 
 export const TrabalhosDuplasSection: React.FC = () => {
   // O professor pode preencher os projetos em activityConfig.duplasProjects
@@ -56,7 +46,6 @@ export const TrabalhosDuplasSection: React.FC = () => {
     <section id="trabalhos" className="scroll-mt-6 mb-12">
       <div className="flex items-center justify-between flex-wrap gap-2 mb-3">
         <div className="flex items-center gap-2">
-          <span className="text-xl">👥</span>
           <h2 className="text-2xl font-bold text-blue-700 tracking-tight">
             Trabalhos das Duplas
           </h2>
@@ -82,9 +71,6 @@ export const TrabalhosDuplasSection: React.FC = () => {
       {/* Caso vazio: exatamente conforme exigido */}
       {projectsToDisplay.length === 0 ? (
         <div className="p-8 sm:p-10 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center space-y-2">
-          <div className="w-12 h-12 rounded-full bg-slate-200/80 text-slate-500 mx-auto flex items-center justify-center">
-            <FolderOpen className="w-6 h-6" />
-          </div>
           <h3 className="font-semibold text-slate-800 text-base">
             Mural de Trabalhos da Turma
           </h3>
@@ -149,7 +135,6 @@ export const TrabalhosDuplasSection: React.FC = () => {
                   className="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg text-xs font-medium transition-colors"
                   title="Visualizar modelos 3D desta dupla"
                 >
-                  <Eye className="w-3.5 h-3.5 text-slate-600" />
                   <span>Ver modelos</span>
                 </button>
               </div>

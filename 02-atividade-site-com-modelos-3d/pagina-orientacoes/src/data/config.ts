@@ -23,7 +23,7 @@ export const activityConfig = {
   institution: "IFPA Campus Breves",
   discipline: "Computação Gráfica",
   activityTitle: "Criação de Site com Modelos 3D",
-  activityEvaluation: "3ª Avaliação Prática",
+  activityEvaluation: "Atividade avaliativa prática",
   projectName: "Mundo 3D",
 
   // Links Externos Configuráveis
@@ -68,7 +68,7 @@ export const activityConfig = {
     {
       id: "envio",
       title: "4. Envio",
-      description: "Entrega correta do link público do Tiiny.host na tarefa correspondente da 3ª Avaliação no Google Classroom dentro do prazo estipulado.",
+      description: "Entrega correta do link público do Tiiny.host na tarefa correspondente no Google Classroom dentro do prazo estipulado.",
       icon: "Send",
     },
   ],

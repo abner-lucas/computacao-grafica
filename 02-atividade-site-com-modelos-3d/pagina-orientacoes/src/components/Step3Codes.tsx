@@ -1,20 +1,7 @@
 import React, { useState } from 'react';
 import { studentIndexHtml, studentStyleCss, studentScriptJs } from '../data/studentCode';
 import { downloadStudentZip, downloadSingleFile } from '../utils/zipGenerator';
-import {
-  Copy,
-  Check,
-  Download,
-  FolderArchive,
-  ChevronDown,
-  ChevronRight,
-  Code2,
-  FileText,
-  FileCode,
-  Info,
-  Sparkles,
-  Loader2,
-} from 'lucide-react';
+import { Copy, Check, Download, ChevronRight, Loader2 } from 'lucide-react';
 
 interface CodeBlockProps {
   id: string;
@@ -22,7 +9,7 @@ interface CodeBlockProps {
   language: string;
   content: string;
   badgeType: string;
-  icon: React.ReactNode;
+  icon?: React.ReactNode;
   summaryTitle: string;
   description: string;
   customizationTips: string[];
@@ -67,7 +54,6 @@ const CodeBlockItem: React.FC<CodeBlockProps> = ({
           <div className="text-slate-400 group-open:rotate-90 transition-transform duration-200">
             <ChevronRight className="w-5 h-5" />
           </div>
-          <div className="p-1.5 rounded-md bg-slate-100 text-slate-700">{icon}</div>
           <div>
             <div className="flex items-center gap-2">
               <span className="font-mono font-bold text-slate-900 text-sm sm:text-base">{filename}</span>
@@ -92,7 +78,7 @@ const CodeBlockItem: React.FC<CodeBlockProps> = ({
             title={`Copiar código de ${filename}`}
           >
             {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-            <span>{copied ? 'Copiado! ✓' : 'Copiar código'}</span>
+            <span>{copied ? 'Copiado!' : 'Copiar código'}</span>
           </button>
 
           <button
@@ -117,7 +103,6 @@ const CodeBlockItem: React.FC<CodeBlockProps> = ({
         {/* Dicas de personalização para os estudantes */}
         <div className="p-3.5 rounded-lg bg-blue-50/80 border border-blue-200 text-xs sm:text-sm text-blue-950">
           <div className="flex items-center gap-2 font-bold text-blue-900 mb-1.5">
-            <Info className="w-4 h-4 text-blue-600 shrink-0" />
             <span>Trechos que sua dupla deve personalizar:</span>
           </div>
           <ul className="list-disc list-inside space-y-1 text-slate-700 text-xs sm:text-[13px]">
@@ -176,7 +161,6 @@ export const Step3Codes: React.FC = () => {
   return (
     <section id="passo-3" className="scroll-mt-6 mb-12">
       <div className="flex items-center gap-2 mb-3">
-        <span className="text-xl">🔗</span>
         <h3 className="text-xl sm:text-2xl font-bold text-blue-700 tracking-tight">
           Passo 3 — Utilizando os códigos fornecidos
         </h3>
@@ -194,7 +178,6 @@ export const Step3Codes: React.FC = () => {
         <div className="p-5 sm:p-6 rounded-xl bg-gradient-to-r from-blue-900 to-indigo-950 text-white shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
-              <FolderArchive className="w-5 h-5 text-blue-300" />
               <h4 className="text-base sm:text-lg font-bold">Pacote Inicial Completo: mundo-3d.zip</h4>
             </div>
             <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
@@ -216,7 +199,7 @@ export const Step3Codes: React.FC = () => {
               ) : zipSuccess ? (
                 <>
                   <Check className="w-4 h-4 text-emerald-300" />
-                  <span>Download Concluído! ✓</span>
+                  <span>Download concluído</span>
                 </>
               ) : (
                 <>
@@ -233,7 +216,6 @@ export const Step3Codes: React.FC = () => {
 
         {/* Caixa de orientação sobre substituição dos modelos */}
         <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 flex items-start gap-3">
-          <Sparkles className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
           <p>
             <strong>Importante sobre os modelos do pacote ZIP:</strong> O arquivo <code className="font-mono bg-white px-1.5 py-0.5 rounded border border-slate-200 text-blue-800">aviaozinho.glb</code> incluído no download é um modelo demonstrativo para você testar a página imediatamente. 
             A sua dupla deve <strong>substituí-lo pelos modelos que vocês criaram e exportaram do Tinkercad</strong>.
@@ -247,7 +229,6 @@ export const Step3Codes: React.FC = () => {
             id="code-html"
             filename="index.html"
             badgeType="HTML5"
-            icon={<FileText className="w-4 h-4 text-orange-600" />}
             summaryTitle="Estrutura semântica, seções e contêineres 3D"
             description="Define a estrutura semântica da página do site: cabeçalho com menu, seção de boas-vindas (Hero), seção Sobre (com nomes da dupla), seção Galeria (com os dois contêineres que receberão as cenas 3D), seção Contato e Rodapé."
             customizationTips={[
@@ -264,7 +245,6 @@ export const Step3Codes: React.FC = () => {
             id="code-css"
             filename="estilo.css"
             badgeType="CSS3"
-            icon={<FileCode className="w-4 h-4 text-sky-600" />}
             summaryTitle="Estilos visuais, cards e responsividade"
             description="Controla toda a aparência estética do site Mundo 3D: paleta de cores moderna (azul e ardósia escura), espaçamento generoso, bordas arredondadas nos cartões, iluminação visual nos visualizadores e regras de mídia (@media) para que a galeria fique perfeitamente empilhada em celulares."
             customizationTips={[
@@ -281,7 +261,6 @@ export const Step3Codes: React.FC = () => {
             id="code-js"
             filename="codigo.js"
             badgeType="JavaScript (Three.js)"
-            icon={<Code2 className="w-4 h-4 text-yellow-600" />}
             summaryTitle="Inicialização WebGL, iluminação e animação 3D"
             description="Executa após o carregamento do DOM. Inicializa duas cenas Three.js independentes para renderizar os arquivos .glb'. Cria câmera perspectiva, luz ambiente, duas luzes direcionais (estúdio 3 pontos), grade no piso, centraliza automaticamente os modelos pelo cálculo do Box3 e adiciona animação de rotação contínua e controle por toque/mouse."
             customizationTips={[

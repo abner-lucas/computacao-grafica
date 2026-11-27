@@ -1,12 +1,11 @@
 import React from 'react';
 import { activityConfig } from '../data/config';
-import { Send, ExternalLink, CheckCircle, Clock, Award } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 
 export const Step6Classroom: React.FC = () => {
   return (
     <section id="passo-6" className="scroll-mt-6 mb-12">
       <div className="flex items-center gap-2 mb-3">
-        <span className="text-xl">📤</span>
         <h3 className="text-xl sm:text-2xl font-bold text-blue-700 tracking-tight">
           Passo 6 — Compartilhando com o professor
         </h3>
@@ -34,7 +33,7 @@ export const Step6Classroom: React.FC = () => {
               2
             </span>
             <div>
-              <strong>Acesse a tarefa no Google Classroom:</strong> Localize a atividade <strong>“3ª Avaliação: Criação de Site com Modelos 3D”</strong> na turma de {activityConfig.discipline}.
+              <strong>Acesse a tarefa no Google Classroom:</strong> Localize a atividade <strong>“Criação de Site com Modelos 3D”</strong> na turma de {activityConfig.discipline}.
             </div>
           </div>
 
@@ -65,7 +64,6 @@ export const Step6Classroom: React.FC = () => {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold rounded-lg shadow-xs transition-colors"
           >
-            <Send className="w-4 h-4" />
             <span>Abrir Google Classroom</span>
             <ExternalLink className="w-4 h-4 text-blue-200" />
           </a>
