@@ -25,7 +25,7 @@ export const Step5TiinyHost: React.FC = () => {
               Regra de Ouro: Os 5 arquivos devem estar na raiz do ZIP!
             </h4>
             <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-              Não compacte a pasta inteira contendo outra pasta dentro. Ao dar duplo clique em <code className="bg-white px-1.5 py-0.5 rounded font-mono text-xs border border-blue-200">mundo-3d.zip</code>, os arquivos <strong className="font-mono">index.html</strong>, <strong className="font-mono">estilo.css</strong>, <strong className="font-mono">codigo.js</strong>, <strong className="font-mono">modelo1.glb</strong> e <strong className="font-mono">modelo2.glb</strong> devem aparecer imediatamente, sem nenhuma subpasta no caminho.
+              Não compacte a pasta inteira contendo outra pasta dentro. Ao dar duplo clique em <code className="bg-white px-1.5 py-0.5 rounded font-mono text-xs border border-blue-200">mundo-3d.zip</code>, os arquivos <code className="cod">index.html</code>, <code className="cod">estilo.css</code>, <code className="cod">codigo.js</code>, <code className="cod">modelo1.glb</code> e <code className="cod">modelo2.glb</code> devem aparecer imediatamente, sem nenhuma subpasta no caminho.
             </p>
           </div>
         </div>
@@ -51,7 +51,7 @@ export const Step5TiinyHost: React.FC = () => {
                 2
               </span>
               <div>
-                <strong>Compactar em ZIP:</strong> Clique com o botão direito nos 5 arquivos selecionados e escolha a opção de compactar para <strong>ZIP</strong> (no Windows: <kbd className="px-1.5 py-0.5 bg-slate-100 rounded border border-slate-300 text-[10px]">Enviar para → Pasta compactada (ZIP)</kbd> ou <kbd className="px-1.5 py-0.5 bg-slate-100 rounded border border-slate-300 text-[10px]">Compactar para arquivo ZIP</kbd>). Nomeie o arquivo como <code className="font-mono text-slate-800 bg-slate-100 px-1 py-0.5 rounded">mundo-3d.zip</code>.
+                <strong>Compactar em ZIP:</strong> Clique com o botão direito nos 5 arquivos selecionados e escolha a opção de compactar para <strong>ZIP</strong> (no Windows: <span className="ui">Enviar para</span> → <span className="ui">Pasta compactada (ZIP)</span> ou <span className="ui">Compactar para arquivo ZIP</span>). Nomeie o arquivo como <code className="font-mono text-slate-800 bg-slate-100 px-1 py-0.5 rounded">mundo-3d.zip</code>.
               </div>
             </li>
 
@@ -60,7 +60,7 @@ export const Step5TiinyHost: React.FC = () => {
                 3
               </span>
               <div>
-                <strong>Conferir o interior do ZIP:</strong> Abra o arquivo <code className="font-mono text-slate-800 bg-slate-100 px-1 py-0.5 rounded">mundo-3d.zip</code> e confira se <strong className="font-mono">index.html</strong> está na raiz do arquivo compactado, junto com os outros 4 arquivos.
+                <strong>Conferir o interior do ZIP:</strong> Abra o arquivo <code className="font-mono text-slate-800 bg-slate-100 px-1 py-0.5 rounded">mundo-3d.zip</code> e confira se <code className="cod">index.html</code> está na raiz do arquivo compactado, junto com os outros 4 arquivos.
               </div>
             </li>
 
@@ -69,7 +69,7 @@ export const Step5TiinyHost: React.FC = () => {
                 4
               </span>
               <div>
-                <strong>Acessar o Tiiny.host:</strong> Abra o site oficial (<a href={activityConfig.links.tiinyHost} target="_blank" rel="noopener noreferrer" className="text-blue-600 underline font-medium">tiiny.host</a>) e selecione a aba <strong>Code</strong> (ou Web Hosting).
+                <strong>Acessar o Tiiny.host:</strong> Abra o site oficial (<a href={activityConfig.links.tiinyHost} target="_blank" rel="noopener noreferrer" className="text-blue-600 underline font-medium">tiiny.host</a>) e selecione a aba <span className="ui">Code</span> (ou Web Hosting).
               </div>
             </li>
 
@@ -78,7 +78,7 @@ export const Step5TiinyHost: React.FC = () => {
                 5
               </span>
               <div>
-                <strong>Definir o Subdomínio (Link):</strong> No campo <strong>Subdomain</strong>, digite um nome único para o site da sua dupla, sem espaços ou acentos, por exemplo: <code className="font-mono text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded border border-blue-200">mundo3d-dupla01</code>. O endereço final ficará <strong className="font-mono text-slate-900">mundo3d-dupla01.tiiny.site</strong>.
+                <strong>Definir o Subdomínio (Link):</strong> No campo <span className="ui">Subdomain</span>, digite um nome único para o site da sua dupla, sem espaços ou acentos, por exemplo: <code className="font-mono text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded border border-blue-200">mundo3d-dupla01</code>. O endereço final ficará <code className="cod">mundo3d-dupla01.tiiny.site</code>.
               </div>
             </li>
 
@@ -87,7 +87,7 @@ export const Step5TiinyHost: React.FC = () => {
                 6
               </span>
               <div>
-                <strong>Fazer upload do arquivo:</strong> Clique na área de <strong>Upload file</strong> e selecione o arquivo <code className="font-mono text-slate-800 bg-slate-100 px-1 py-0.5 rounded">mundo-3d.zip</code> do seu computador, ou arraste o pacote diretamente para a caixa tracejada.
+                <strong>Fazer upload do arquivo:</strong> Clique na área de <span className="ui">Upload file</span> e selecione o arquivo <code className="font-mono text-slate-800 bg-slate-100 px-1 py-0.5 rounded">mundo-3d.zip</code> do seu computador, ou arraste o pacote diretamente para a caixa tracejada.
               </div>
             </li>
 
@@ -96,7 +96,7 @@ export const Step5TiinyHost: React.FC = () => {
                 7
               </span>
               <div>
-                <strong>Concluir a publicação:</strong> Clique no botão <strong>Publish</strong> (em algumas versões da interface pode aparecer como <strong>Launch</strong>). Se o serviço solicitar login ou criação de conta, conclua o cadastro gratuito com o fluxo do próprio Tiiny.host.
+                <strong>Concluir a publicação:</strong> Clique no botão <span className="ui">Publish</span> (em algumas versões da interface pode aparecer como <span className="ui">Launch</span>). Se o serviço solicitar login ou criação de conta, conclua o cadastro gratuito com o fluxo do próprio Tiiny.host.
               </div>
             </li>
 
@@ -163,7 +163,7 @@ export const Step5TiinyHost: React.FC = () => {
           <p className="leading-relaxed">
             Se vocês identificaram algum erro e precisam enviar uma versão corrigida, <strong>não criem um novo subdomínio</strong>. 
             Gere o <code className="font-mono bg-white px-1 py-0.5 rounded border border-slate-200">mundo-3d.zip</code> atualizado, 
-            acesse sua conta no Tiiny.host, localize o projeto existente e clique em <strong>Update</strong> escolhendo a opção de substituir os arquivos. 
+            acesse sua conta no Tiiny.host, localize o projeto existente e clique em <span className="ui">Update</span> escolhendo a opção de substituir os arquivos. 
             Dessa forma, o link público entregue no Classroom continuará funcionando perfeitamente sem mudar de endereço.
           </p>
         </div>

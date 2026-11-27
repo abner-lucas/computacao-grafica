@@ -88,3 +88,19 @@ details > summary::-webkit-details-marker {
 .animate-fadeIn {
   animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
+
+/*
+ * Convenção das instruções (a mesma do portal):
+ *  .ui  = nome de botão, menu, aba, campo ou opção que aparece na tela (caminhos: Arquivo → Salvar como)
+ *  .cod / code = o que o aluno digita, nome de arquivo ou pasta e trechos de código
+ *  kbd  = tecla do teclado
+ */
+.ui {
+  display: inline-block; padding: 0 .4em; margin: 0 .05em; border-radius: 5px;
+  font-weight: 600; font-size: .94em; line-height: 1.45; white-space: nowrap;
+  color: #10142a; background: #e6fbfc; border: 1px solid #8fdde3; box-shadow: 0 1px 0 #8fdde3;
+}
+.cod {
+  font-family: var(--font-mono); font-size: .9em; padding: .05em .4em; border-radius: 5px;
+  background: #eceef3; border: 1px solid #cfd3df; color: #10142a;
+}

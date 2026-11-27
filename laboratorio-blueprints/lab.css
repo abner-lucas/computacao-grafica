@@ -1,0 +1,169 @@
+/* =====================================================================
+   Laboratório de blueprints: usa ../style.css e ../blender/tutorial.css
+   e acrescenta o kit, a cena, a prancha projetiva, os painéis simulados
+   do Blender, o checklist e o conferidor.
+   ===================================================================== */
+.eixo-x { color: #d6243f; font-weight: 600; } .eixo-y { color: #3b8f00; font-weight: 600; } .eixo-z { color: #1f6fe0; font-weight: 600; }
+[data-tema="escuro"] .eixo-x { color: #ff5470; } [data-tema="escuro"] .eixo-y { color: #8bdc00; } [data-tema="escuro"] .eixo-z { color: #6ba4ff; }
+.bp-dica { max-width: 78ch; color: var(--tinta-2); margin: 0 0 18px; }
+.bp-link { font-size: .9rem; color: var(--tinta-3); margin: 6px 0 0; }
+
+/* ---------- kit ---------- */
+.kit { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
+.kit-item { display: flex; flex-direction: column; gap: 8px; padding: 10px; border: 1px solid var(--linha); border-radius: 12px; background: var(--superficie); text-decoration: none; color: var(--tinta); transition: border-color .2s, transform .25s var(--ease); }
+.kit-item:hover { border-color: var(--sel); transform: translateY(-2px); }
+.kit-item img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 30%; border-radius: 7px; }
+.kit-item code { font-size: .72rem; overflow-wrap: anywhere; }
+.kit-item small { color: var(--tinta-3); font-size: .8rem; }
+.kit-zip, .kit-item:last-child { justify-content: center; background: color-mix(in srgb, var(--ciano) 10%, var(--superficie)); }
+
+/* ---------- cena 3D ---------- */
+.cena-vista { position: relative; height: min(70vh, 560px); outline: none; }
+.cena-vista:focus-visible { box-shadow: inset 0 0 0 2px var(--bl-ativo); }
+.cena-vista canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.cena-hud { position: absolute; top: 8px; left: 10px; margin: 0; font: 500 .78rem/1.45 var(--f-mono); color: #e6e6e6; pointer-events: none; text-shadow: 0 1px 2px #000; }
+.cena-cont { position: absolute; left: 10px; bottom: 10px; font: 500 .72rem var(--f-mono); color: #a8a8a8; }
+.cena-baixo { display: grid; grid-template-columns: minmax(0, 260px) auto minmax(0, 1fr); gap: 10px 18px; align-items: center; padding: 10px 12px; background: var(--bl-painel); border-top: 1px solid var(--bl-borda); }
+.cena-op label, .cena-op output { color: var(--bl-texto); }
+.cena-op output { color: #3ee6f0; }
+.cena-etapas { display: flex; gap: 3px; }
+.cena-etapa-txt { margin: 0; font-size: .86rem; color: var(--bl-texto-2); }
+.cena-etapa-txt b { color: var(--bl-texto); }
+
+/* ---------- prancha projetiva ---------- */
+.dupla-proj { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+.bp-proj { width: 100%; aspect-ratio: 1; display: block; border-radius: 12px; background: #0d1129; cursor: crosshair; touch-action: none; }
+.bp-proj-saida { margin: 10px 0 0; font: 500 .85rem/1.6 var(--f-mono); color: var(--tinta-2); min-height: 3.2em; }
+
+/* ---------- painéis simulados (tema escuro do Blender) ---------- */
+.bp-abas li { padding: 0; }
+.bp-abas button { width: 100%; text-align: left; border: 0; background: transparent; color: var(--bl-texto-2); font: inherit; padding: 4px 8px; border-radius: 4px; cursor: pointer; }
+.bp-abas button.ativa { background: var(--bl-azul); color: #fff; }
+.bp-chk { display: flex; gap: 8px; }
+.bp-menu, .bp-vazio, .bp-esq { border-radius: 10px; overflow: hidden; border: 1px solid var(--bl-borda); background: var(--bl-fundo); color: var(--bl-texto); font: 500 .85rem var(--f-texto); align-self: start; }
+.bp-menu button, .bp-esq button, .bp-vazio button { min-height: 30px; padding: 0 10px; border: 1px solid var(--bl-borda); border-radius: 5px; background: var(--bl-botao); color: var(--bl-texto); font: 500 .8rem var(--f-texto); cursor: pointer; }
+.bp-menu button[aria-pressed="true"] { background: var(--bl-azul); }
+.bp-menu-topo { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; padding: 8px; background: var(--bl-cab); }
+.bp-menu-topo span { color: var(--bl-texto-2); margin-right: 4px; }
+.bp-menu-vista { position: relative; height: 470px; background: #3d3d3d; overflow: hidden; }
+.bp-menu-vista pre { margin: 0; padding: 8px 10px; font: 500 .76rem var(--f-mono); color: #e6e6e6; }
+.bp-shifta { position: absolute; left: 10px; bottom: 10px; }
+.bp-lista { position: absolute; left: 30px; top: 34px; z-index: 2; width: 150px; padding: 6px; background: #181818; border: 1px solid #000; border-radius: 6px; display: grid; gap: 1px; }
+.bp-lista[hidden], .bp-sub[hidden] { display: none; }
+.bp-lista p { margin: 0 0 4px; padding: 0 6px; font: 600 .72rem var(--f-mono); color: #a8a8a8; }
+.bp-lista > span, .bp-sub span { padding: 5px 8px; color: #8d8d8d; }
+.bp-lista > button, .bp-sub button { background: transparent !important; border: 0 !important; text-align: left; }
+.bp-lista > button:hover, .bp-sub button:hover, .bp-lista > button:focus-visible, .bp-sub button:focus-visible { background: var(--bl-azul) !important; }
+.bp-sub { position: absolute; left: 152px; top: 268px; width: 150px; padding: 6px; background: #181818; border: 1px solid #000; border-radius: 6px; display: grid; gap: 1px; }
+.bp-img-sim { position: absolute; left: 50%; top: 52%; width: 120px; height: 120px; margin: -60px 0 0 -60px; background: url(kit/vista_frontal.png?v=1) center / cover; opacity: 0; transition: opacity .4s, transform .6s var(--ease); }
+[data-estado="frente"] .bp-img-sim { opacity: .8; background-image: url(kit/vista_frontal.png?v=1); }
+[data-estado="direita"] .bp-img-sim { opacity: .8; background-image: url(kit/vista_lateral_direita.png?v=1); }
+[data-estado="topo"] .bp-img-sim { opacity: .8; background-image: url(kit/vista_superior.png?v=1); }
+[data-estado="torta"] .bp-img-sim { opacity: .8; transform: perspective(300px) rotateY(38deg) rotateX(18deg); }
+.bp-menu .console, .bp-vazio .console, .bp-esq .console { border-radius: 0; border-width: 1px 0 0; min-height: 70px; }
+
+/* painel Vazio */
+.bp-vazio-corpo { display: grid; gap: 8px; padding: 10px 12px; }
+.bp-campo { display: grid; grid-template-columns: 120px minmax(0, 1fr); align-items: center; gap: 10px; }
+.bp-campo > span:first-child { color: var(--bl-texto-2); text-align: right; }
+.bp-campo input:not([type]) { min-height: 28px; background: #545454; border: 1px solid #1a1a1a; border-radius: 4px; color: #fff; padding: 0 8px; font: 500 .82rem var(--f-mono); width: 110px; }
+.bp-seg { display: inline-flex; }
+.bp-seg label { cursor: pointer; }
+.bp-seg input { position: absolute; opacity: 0; pointer-events: none; }
+.bp-seg b { display: inline-block; padding: 5px 10px; background: #545454; border: 1px solid #1a1a1a; font-weight: 500; font-size: .8rem; }
+.bp-seg label:first-child b { border-radius: 4px 0 0 4px; } .bp-seg label:last-child b { border-radius: 0 4px 4px 0; }
+.bp-seg input:checked + b { background: var(--bl-azul); }
+.bp-seg input:focus-visible + b { outline: 2px solid var(--bl-ativo); }
+.bp-col { display: grid; gap: 2px; }
+.bp-op { display: flex; align-items: center; gap: 8px; }
+.bp-op input[type="range"] { flex: 1; accent-color: var(--bl-azul); }
+.bp-op output { font: 500 .8rem var(--f-mono); width: 3em; }
+.bp-vazio-prev { position: relative; margin: 0 12px 12px; height: 170px; border-radius: 6px; background: #3d3d3d; overflow: hidden; }
+.prev-img { position: absolute; left: 50%; top: 50%; width: 170px; height: 170px; margin: -85px 0 0 -85px; object-fit: cover; opacity: var(--op, 1); transition: opacity .3s, transform .5s var(--ease); z-index: 1; }
+.prev-malha { position: absolute; left: 50%; top: 50%; width: 170px; height: 170px; margin: -85px 0 0 -85px; z-index: 2; }
+.prev-malha path { fill: #9a9a9a; stroke: #111; stroke-width: 1.2; }
+.bp-vazio-prev[data-prof="FRONT"] .prev-img { z-index: 3; }
+.bp-vazio-prev[data-prof="DEFAULT"] .prev-malha path { fill: #9a9a9a; clip-path: inset(0 50% 0 0); }
+.bp-vazio-prev[data-modo="persp"] .prev-img { transform: perspective(300px) rotateY(32deg) rotateX(14deg); }
+.bp-vazio-prev.sem-img .prev-img { opacity: 0; }
+.bp-vazio-prev.tam-errado .prev-img { transform: scale(.62); }
+
+/* Esquematizador */
+.bp-esq .prefs-titulo { display: flex; justify-content: space-between; align-items: center; }
+.bp-funil { min-height: 24px !important; font-size: .74rem !important; }
+.bp-filtro { padding: 8px 12px; background: #181818; border-bottom: 1px solid #000; display: grid; gap: 4px; }
+.bp-filtro p { margin: 0; font: 600 .72rem var(--f-mono); color: #a8a8a8; }
+.bp-esq ul { list-style: none; margin: 0; padding: 6px; }
+.bp-esq li { display: flex; align-items: center; justify-content: space-between; min-height: 30px; padding: 0 6px 0 22px; border-radius: 4px; }
+.bp-esq li.col { padding-left: 6px; color: #a8a8a8; }
+.bp-esq li:nth-child(even) { background: rgba(255, 255, 255, .03); }
+.bp-esq .seta { display: none; width: 30px; padding: 0 !important; background: transparent !important; border: 0 !important; font-size: 1rem !important; }
+.bp-esq.mostra-sel .seta { display: inline-block; }
+.bp-esq .seta[aria-pressed="false"] { opacity: .3; }
+.bp-esq li.travada span { color: #8d8d8d; }
+
+/* ---------- etapas de modelagem ---------- */
+.etapas-bp { list-style: none; counter-reset: etp; margin: 0; padding: 0; display: grid; border-top: 1.5px solid var(--tinta); }
+.etapas-bp li { counter-increment: etp; position: relative; padding: 18px 0 18px 64px; border-bottom: 1px dashed color-mix(in srgb, var(--tinta) 16%, transparent); }
+.etapas-bp li::before { content: counter(etp); position: absolute; left: 0; top: 14px; width: 42px; height: 42px; display: grid; place-items: center; border: 2px solid var(--sel); border-radius: 50%; font: 800 1.2rem var(--f-titulo); color: var(--sel-txt); }
+.etapas-bp h4 { font: 800 1.2rem var(--f-titulo); margin: 0 0 6px; }
+.etapas-bp p { margin: 0; color: var(--tinta-2); }
+
+/* ---------- checklist ---------- */
+.bp-check { display: grid; gap: 2px; border-top: 1.5px solid var(--tinta); padding-top: 12px; }
+.bp-check-topo { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+.bp-check-topo .concluir { margin: 0; min-height: 36px; }
+.bp-check-barra { flex: 1; height: 6px; border-radius: 6px; background: color-mix(in srgb, var(--tinta) 10%, transparent); overflow: hidden; }
+.bp-check-barra span { display: block; height: 100%; background: linear-gradient(90deg, var(--sel), var(--ciano)); transform-origin: 0 50%; transform: scaleX(0); transition: transform .5s var(--ease); }
+.bp-check label { display: flex; gap: 12px; align-items: center; padding: 9px 4px; border-bottom: 1px dashed color-mix(in srgb, var(--tinta) 12%, transparent); cursor: pointer; color: var(--tinta-2); }
+.bp-check input { width: 20px; height: 20px; accent-color: var(--ciano-txt); flex: none; }
+.bp-check input:checked ~ * { opacity: .75; }
+
+/* ---------- prancha para baixar ---------- */
+.prancha { display: grid; gap: 8px; text-decoration: none; color: var(--tinta-2); align-self: start; }
+.prancha img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--linha); transition: transform .3s var(--ease); }
+.prancha:hover img { transform: translateY(-3px); }
+.prancha b { color: var(--sel-txt); }
+
+/* ---------- conferidor ---------- */
+.conf { border-radius: 12px; overflow: hidden; border: 1px solid var(--bl-borda); background: var(--bl-cab); color: var(--bl-texto); }
+.conf-ferr { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px; }
+.conf-arq { display: inline-flex; gap: 8px; align-items: center; padding: 6px 10px; border: 1px solid #000; border-radius: 6px; background: var(--bl-botao); font: 500 .82rem var(--f-texto); }
+.conf-arq { cursor: pointer; position: relative; }
+.conf-arq input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.conf-arq:focus-within { outline: 2px solid var(--bl-ativo); }
+.conf-arq small { color: var(--bl-texto-2); font: 500 .74rem var(--f-mono); max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.conf-mesma { display: flex; gap: 8px; align-items: center; font-size: .82rem; color: var(--bl-texto); }
+.conf-ferr .concluir { margin: 0 0 0 auto; min-height: 36px; border-color: #777; color: var(--bl-texto); }
+.conf-palco { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; height: min(62vh, 480px); background: #000; user-select: none; }
+.conf-painel { position: relative; overflow: hidden; background: repeating-linear-gradient(0deg, #2b2b2b 0 1px, transparent 1px 24px), repeating-linear-gradient(90deg, #2b2b2b 0 1px, transparent 1px 24px), #1d1d1d; cursor: ns-resize; touch-action: none; }
+.conf-painel img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; transform-origin: 50% 50%; opacity: 0; }
+.conf-painel.com-img img { opacity: .92; }
+.conf-painel > span { position: absolute; left: 8px; top: 6px; font: 600 .74rem var(--f-mono); color: #a8a8a8; background: rgba(0, 0, 0, .6); padding: 2px 6px; border-radius: 4px; }
+.conf-guia { position: absolute; left: 0; right: 0; height: 0; border-top: 2px dashed #ff3d5e; cursor: row-resize; z-index: 3; touch-action: none; }
+.conf-guia::before { content: ''; position: absolute; left: 0; right: 0; top: -10px; height: 20px; }
+.conf-guia i { position: absolute; right: 6px; top: -22px; font: 600 .7rem var(--f-mono); font-style: normal; color: #fff; background: #ff3d5e; padding: 1px 6px; border-radius: 4px; }
+.conf-guia:focus-visible { outline: 2px solid var(--bl-ativo); }
+.conf-escalas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; padding: 10px 12px; }
+.conf-escalas label { color: var(--bl-texto); }
+.conf .console { border-radius: 0; border-width: 1px 0 0; }
+
+@media (max-width: 1100px) {
+    .kit { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .dupla-proj { grid-template-columns: 1fr; }
+    .cena-baixo { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+    .kit { grid-template-columns: 1fr 1fr; }
+    .cena-vista { height: 380px; }
+    .cena-etapas { flex-wrap: wrap; }
+    .bp-campo { grid-template-columns: 1fr; }
+    .bp-campo > span:first-child { text-align: left; }
+    .conf-palco { height: 300px; }
+    .conf-escalas { grid-template-columns: 1fr; }
+    .etapas-bp li { padding-left: 54px; }
+}
+/* checklist: texto corrido (quebra em volta das etiquetas no celular) */
+.bp-check label { display: block; position: relative; padding: 9px 4px 9px 36px; line-height: 1.9; }
+.bp-check label input { position: absolute; left: 4px; top: 12px; }
+.bp-check-topo { flex-wrap: wrap; }

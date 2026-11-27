@@ -44,7 +44,7 @@ export const Step1Tinkercad: React.FC = () => {
             </span>
             <div>
               <strong>Exportar no formato GLTF (.glb):</strong> No canto superior direito do editor do Tinkercad, clique em{' '}
-              <strong className="text-slate-900">Exportar</strong> e selecione a opção <strong className="text-blue-700">GLTF (.glb)</strong>.
+              <span className="ui">Exportar</span> e selecione a opção <span className="ui">GLTF (.glb)</span>.
             </div>
           </li>
 
@@ -80,7 +80,7 @@ export const Step1Tinkercad: React.FC = () => {
           <div className="space-y-1">
             <span className="font-semibold text-amber-950">Atenção ao formato de exportação:</span>
             <p>
-              Escolha sempre a opção <strong>GLTF (.glb)</strong>. Não utilize <em>.STL</em> ou <em>.OBJ</em>, pois o 
+              Escolha sempre a opção <span className="ui">GLTF (.glb)</span>. Não utilize <em>.STL</em> ou <em>.OBJ</em>, pois o 
               código JavaScript com a biblioteca Three.js e o componente <em>GLTFLoader</em> foi configurado para renderizar arquivos 
               no padrão <strong>.glb</strong>, que preserva as cores e materiais embutidos em um único arquivo binário.
             </p>

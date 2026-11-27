@@ -1,0 +1,49 @@
+{
+ "versao": "5.2.1 LTS",
+ "etapas": [
+  {
+   "arquivo": "etapa1_bloco.glb",
+   "vertices": 8,
+   "faces": 6,
+   "dimensoes": [
+    1.6,
+    1.4,
+    2.0
+   ]
+  },
+  {
+   "arquivo": "etapa2_silhueta.glb",
+   "vertices": 18,
+   "faces": 13,
+   "dimensoes": [
+    2.0,
+    1.9,
+    2.1
+   ]
+  },
+  {
+   "arquivo": "etapa3_detalhes.glb",
+   "vertices": 114,
+   "faces": 65,
+   "dimensoes": [
+    2.0,
+    2.08,
+    2.1
+   ]
+  },
+  {
+   "arquivo": "etapa4_final.glb",
+   "vertices": 130,
+   "faces": 77,
+   "dimensoes": [
+    2.04,
+    2.08,
+    2.16
+   ]
+  }
+ ],
+ "blueprint": {
+  "px": 1000,
+  "metros": 5.0
+ }
+}

@@ -256,11 +256,6 @@ h1, h2, h3, h4 { font-family: var(--f-titulo); line-height: 1.05; margin: 0; let
 .js [data-cena] > .moldura, .js [data-cena] > .palco { transform: translateY(var(--ty, 0px)); opacity: var(--op, 1); }
 
 .cabecalho { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 20px 48px; align-items: end; margin-bottom: 40px; }
-.cabecalho::before { /* número gigante vazado */
-    content: attr(data-n); position: absolute; left: -12px; top: -64px; z-index: -1;
-    font: 800 clamp(7rem, 16vw, 13rem)/1 var(--f-titulo); font-stretch: 125%; letter-spacing: -.06em;
-    color: transparent; -webkit-text-stroke: 1.2px var(--grade-forte); pointer-events: none;
-}
 .objeto { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 14px; font: 500 .82rem var(--f-mono); color: var(--tinta-2); }
 .objeto svg { width: 24px; height: 24px; overflow: visible; }
 .objeto .o-aresta { fill: none; stroke: var(--sel); stroke-width: 1.6; stroke-linejoin: round; stroke-dasharray: 80; stroke-dashoffset: 80; transition: stroke-dashoffset 1.1s var(--ease) .1s; }
@@ -714,3 +709,23 @@ h1, h2, h3, h4 { font-family: var(--f-titulo); line-height: 1.05; margin: 0; let
 .biblio li { padding-left: 0; }
 .biblio li::before { display: none; }
 .biblio li.basica b { color: var(--sel-txt); }
+
+/* =====================================================================
+   CONVENÇÃO DAS INSTRUÇÕES (vale para todas as páginas do portal)
+   .ui  = nome que aparece na tela: botão, menu, aba, painel, campo, opção.
+          Caminhos de menu: <span class="ui">Arquivo</span> → <span class="ui">Salvar como</span>
+   code = o que se digita, nome de arquivo/pasta e código
+   kbd  = tecla
+   ===================================================================== */
+.ui {
+    display: inline-block; padding: 0 .42em; margin: 0 .04em; border-radius: 5px;
+    font: 600 .94em/1.5 var(--f-texto); white-space: nowrap; color: var(--tinta);
+    background: color-mix(in srgb, var(--ciano) 13%, var(--superficie));
+    border: 1px solid color-mix(in srgb, var(--ciano-txt) 45%, transparent);
+    box-shadow: 0 1px 0 color-mix(in srgb, var(--ciano-txt) 45%, transparent);
+}
+code { border: 1px solid var(--linha); }
+kbd { display: inline-block; min-width: 1.7em; padding: .08em .45em; border: 1px solid color-mix(in srgb, var(--tinta) 25%, transparent); border-bottom-width: 2px; border-radius: 6px; background: var(--superficie); font: 600 .82em var(--f-mono); color: var(--tinta); text-align: center; line-height: 1.5; }
+.legenda-ui { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin: 16px 0 0; font-size: .88rem; color: var(--tinta-3); }
+
+.vp-tela .vp-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; }

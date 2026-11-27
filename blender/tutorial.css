@@ -185,10 +185,21 @@ kbd { display: inline-block; min-width: 1.7em; padding: .08em .45em; border: 1px
 .busca .alternar button { min-height: 40px; padding: 0 12px; border: 1px solid var(--linha); border-radius: 10px; background: transparent; color: var(--tinta-2); font: 600 .85rem var(--f-texto); cursor: pointer; }
 .busca .alternar button[aria-pressed="true"] { border-color: var(--sel); color: var(--tinta); background: color-mix(in srgb, var(--sel) 12%, transparent); }
 .busca-cont { margin: 0; font: 500 .8rem var(--f-mono); color: var(--tinta-3); width: 100%; }
-.teclado { display: grid; gap: 5px; margin-bottom: 22px; padding: 12px; border-radius: 12px; background: var(--bl-cab); overflow-x: auto; }
-.teclado div { display: flex; gap: 5px; }
-.teclado span { min-width: 40px; padding: 8px 8px; border-radius: 6px; background: #3a3a3a; border-bottom: 3px solid #1f1f1f; color: #bdbdbd; font: 600 .76rem var(--f-mono); text-align: center; white-space: nowrap; transition: background-color .25s, color .25s, transform .25s; }
-.teclado span.acesa { background: var(--ciano); color: #062328; border-bottom-color: #0a8f98; transform: translateY(-2px); }
+.teclado { margin-bottom: 8px; padding: 14px; border-radius: 14px; background: #101010; overflow-x: auto; box-shadow: inset 0 0 0 1px #2a2a2a, 0 20px 40px -28px rgba(0, 0, 0, .8); }
+/* placa do teclado: 23 × 6,5 unidades de tecla, posicionadas como no ABNT2 */
+.teclado-placa { --u: calc((100% - 2px) / 23); position: relative; min-width: 820px; aspect-ratio: 23 / 6.5; }
+.teclado-placa span { position: absolute; left: calc(var(--x) * 100% / 23); top: calc(var(--y) * 100% / 6.5); width: calc(var(--w) * 100% / 23 - 4px); height: calc(var(--h) * 100% / 6.5 - 4px);
+    display: flex; flex-direction: column; justify-content: space-between; padding: 4px 6px; border-radius: 5px; background: #2b2b2b; border-bottom: 3px solid #161616;
+    color: #c9c9c9; font: 600 .68rem/1.1 var(--f-mono); transition: background-color .25s, color .25s, transform .25s; }
+.teclado-placa span small { font-size: .6rem; font-weight: 500; color: #8d8d8d; }
+.teclado-placa span b { font-weight: 600; }
+.teclado-placa span:not([data-tecla]) { opacity: .55; }
+.teclado-placa .enter-l { clip-path: polygon(0 0, 100% 0, 100% 100%, 16.7% 100%, 16.7% 50%, 0 50%); }
+.teclado-placa span.acesa { background: var(--ciano); color: #062328; border-bottom-color: #0a8f98; transform: translateY(-2px); opacity: 1; }
+.teclado-placa span.acesa small { color: #0b4e54; }
+.teclado-placa .led { position: absolute; left: calc(var(--x) * 100% / 23); top: 1%; font: 500 .58rem var(--f-mono); font-style: normal; color: #777; }
+.teclado-placa .led::before { content: ''; display: block; width: 6px; height: 6px; margin: 0 auto 3px; border-radius: 50%; background: #2f2f2f; }
+.teclado-mouse { min-height: 1.4em; margin: 0 0 18px; font: 500 .82rem var(--f-mono); color: var(--ciano-txt); }
 .lista-atalhos { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1.5px solid var(--tinta); }
 .lista-atalhos li { display: grid; grid-template-columns: 190px 200px minmax(0, 1fr) 120px; gap: 6px 18px; padding: 12px 0; border-bottom: 1px dashed color-mix(in srgb, var(--tinta) 14%, transparent); align-items: baseline; }
 .lista-atalhos a { color: var(--tinta); text-decoration: none; }
@@ -223,3 +234,25 @@ kbd { display: inline-block; min-width: 1.7em; padding: .08em .45em; border: 1px
     .lista-atalhos li { grid-template-columns: 1fr; }
     .mapa-ui { aspect-ratio: 4 / 5; }
 }
+
+/* teclado: rótulos do tamanho da tecla (a fonte acompanha a largura do teclado) */
+.teclado-placa { container-type: inline-size; }
+.teclado-placa span { overflow: hidden; font-size: clamp(6px, 1cqw, 12px); }
+.teclado-placa span small { font-size: .82em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.teclado-placa span b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.teclado-placa .led { font-size: clamp(6px, .9cqw, 10px); }
+/* lista: nome longo quebra em vez de invadir a descrição */
+.lista-atalhos li { grid-template-columns: minmax(0, 190px) minmax(0, 220px) minmax(0, 1fr) minmax(0, 120px); cursor: pointer; }
+.lista-atalhos .ui { white-space: normal; }
+.lista-atalhos li.apontado { background: color-mix(in srgb, var(--ciano) 9%, transparent); }
+/* teclado flutuante no rodapé */
+.teclado-flutuante { position: fixed; left: 50%; bottom: 12px; z-index: 50; width: min(760px, calc(100% - 24px)); padding: 8px 10px 10px; border-radius: 14px;
+    background: #101010; box-shadow: 0 0 0 1px #2a2a2a, 0 20px 50px -10px rgba(0, 0, 0, .7);
+    transform: translate(-50%, 140%); opacity: 0; pointer-events: none; transition: transform .45s var(--ease), opacity .3s; }
+.teclado-flutuante.visivel { transform: translate(-50%, 0); opacity: 1; }
+.teclado-flutuante p { margin: 0 0 6px; font: 500 .78rem var(--f-mono); color: #bdbdbd; }
+.teclado-flutuante p b { color: #3ee6f0; }
+.teclado-flutuante .teclado-placa { min-width: 0; }
+.teclado-flutuante .teclado-placa span { padding: 1px 3px; border-bottom-width: 2px; }
+@media (max-width: 640px) { .teclado-flutuante .teclado-placa span small { display: none; } .lista-atalhos li { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .teclado-flutuante { transition: none; } }

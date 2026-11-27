@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratório de blueprints · Computação Gráfica</title>
+    <meta name="description" content="Aula prática: vistas ortográficas, preparação de imagens e imagens de referência (blueprints) no Blender para modelar objetos 3D simples. Kit real para baixar, cena 3D interativa e conferidor de alinhamento.">
+    <meta name="theme-color" content="#eef0f4" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#080b1a" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0f24'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='none' stroke='%23ff3d5e' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%233ee6f0'/%3E%3C/svg%3E">
+    <script>
+        (function () {
+            var d = document.documentElement;
+            try {
+                var salvo = localStorage.getItem('cg:tema');
+                var escuro = salvo ? salvo === 'escuro' : matchMedia('(prefers-color-scheme: dark)').matches;
+                d.dataset.tema = escuro ? 'escuro' : 'claro';
+            } catch (e) { d.dataset.tema = 'claro'; }
+            d.dataset.visitado = '';
+            d.classList.add('js');
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Instrument+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css?v=2026.11.27x">
+    <link rel="stylesheet" href="../blender/tutorial.css?v=2026.11.27w">
+    <link rel="stylesheet" href="lab.css?v=2026.11.27c">
+    <script type="importmap">
+        { "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        } }
+    </script>
+</head>
+<body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <div class="progresso" aria-hidden="true"><span id="progresso-barra"></span></div>
+
+    <header class="topo" id="topo">
+        <div class="topo-inner">
+            <a href="../" class="marca" aria-label="Computação Gráfica, voltar ao portal">
+                <svg class="gizmo" viewBox="0 0 30 30" aria-hidden="true"><path class="gizmo-x" d="M13 17h13" /><path class="gizmo-y" d="M13 17V3" /><path class="gizmo-z" d="M13 17l-9 9" /><circle cx="13" cy="17" r="3" /></svg>
+                <span>Computação <em>Gráfica</em></span>
+            </a>
+            <nav class="menu" id="menu" aria-label="Seções do laboratório">
+                <a href="#passo0">Passo 0</a>
+                <a href="#momento1">Momento 1</a>
+                <a href="#momento2">Momento 2</a>
+                <a href="../blender/">Tutorial de Blender</a>
+                <a href="../">Portal</a>
+            </nav>
+            <div class="topo-acoes">
+                <button class="botao-tema" id="botao-tema" type="button" aria-label="Alternar modo escuro" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="esfera-contorno" cx="12" cy="12" r="8.5" /><path class="esfera-luz" d="M12 3.5a8.5 8.5 0 0 1 0 17z" /></svg>
+                </button>
+                <button class="botao-menu" id="botao-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <div class="tut">
+        <aside class="trilha-lateral" aria-label="Roteiro do laboratório">
+            <ol class="trilha-mods">
+                <li><a href="#passo0"><i>0</i>Blender em português</a></li>
+                <li><a href="#vistas"><i>A</i>O que é uma vista ortográfica</a></li>
+                <li><a href="#momento1"><i>1</i>Momento 1 · prática guiada</a></li>
+                <li><a href="#kit"><i>·</i>Kit para baixar</a></li>
+                <li><a href="#cena"><i>·</i>Cena com os blueprints</a></li>
+                <li><a href="#inserir"><i>·</i>Inserir e ajustar</a></li>
+                <li><a href="#modelar"><i>·</i>Modelar pelas vistas</a></li>
+                <li><a href="#checklist"><i>✓</i>Checklist de bancada</a></li>
+                <li><a href="#momento2"><i>2</i>Momento 2 · seu blueprint</a></li>
+                <li><a href="#conferidor"><i>·</i>Conferidor de alinhamento</a></li>
+            </ol>
+        </aside>
+
+        <main id="conteudo" class="tut-conteudo">
+
+            <!-- ============ ABERTURA ============ -->
+            <section class="tut-abertura">
+                <a class="voltar" href="../">← portal da disciplina</a>
+                <p class="kicker"><span>Aula prática</span><span>Blender 5.2</span><span>laboratório</span></p>
+                <h1>Das vistas <em>ortográficas</em> ao modelo 3D</h1>
+                <p class="lede">Um objeto visto de frente, de lado e de cima, desenhado na mesma escala, vira o mapa da modelagem. Primeiro você modela uma casinha de passarinho sobre blueprints prontos; depois desenha os seus e confere se as vistas batem.</p>
+                <p class="legenda-ui" aria-label="Como ler as instruções"><span><span class="ui">Assim</span> nomes de botões, menus e opções do Blender</span><span><code>assim</code> o que se digita e nomes de arquivo</span><span><kbd>Num 1</kbd> teclas</span></p>
+            </section>
+
+            <!-- =================================================================
+                 MÓDULO passo0 · reaproveitável em qualquer laboratório de Blender
+                 ================================================================= -->
+            <section id="passo0" class="secao modulo" data-modulo="passo0">
+                <div class="moldura">
+                    <header class="cabecalho" data-n="0">
+                        <div>
+                            <p class="objeto"><span>Passo 0 · antes de tudo</span></p>
+                            <h2 class="titulo" data-palavras>Blender em português</h2>
+                        </div>
+                        <p class="cabecalho-desc">Na primeira vez, o Blender abre em inglês. Siga os nomes em inglês só até trocar o idioma; daqui para a frente, tudo está como aparece em português.</p>
+                    </header>
+                    <div class="dupla">
+                        <ol class="passos">
+                            <li>Clique em <span class="ui">Edit</span> → <span class="ui">Preferences…</span>.</li>
+                            <li>Na aba <span class="ui">Interface</span>, painel <span class="ui">Language</span>, escolha <span class="ui">Portuguese (Brazil) - Português brasileiro</span> em <span class="ui">Language</span>.</li>
+                            <li>Em <span class="ui">Translate</span>, deixe marcados <span class="ui">Tooltips</span> e <span class="ui">Interface</span>.</li>
+                            <li>No notebook, vá à aba <span class="ui">Entrada</span> e marque <span class="ui">Emular teclado numérico</span> (as teclas <kbd>1</kbd> <kbd>3</kbd> <kbd>7</kbd> de cima viram as vistas) e <span class="ui">Emular mouse de 3 botões</span> (<kbd>Alt</kbd> + botão esquerdo gira a vista).</li>
+                            <li>Feche a janela. Mais detalhes no <a href="../blender/#m0">tutorial de Blender</a>.</li>
+                        </ol>
+                        <!-- painel de Preferências simulado -->
+                        <div class="prefs" id="bp-prefs" aria-label="Simulação das Preferências do Blender">
+                            <p class="prefs-titulo" id="bp-titulo">Blender Preferences</p>
+                            <div class="prefs-corpo">
+                                <ul class="prefs-abas bp-abas" id="bp-abas"></ul>
+                                <div class="prefs-painel">
+                                    <div class="bp-pagina" data-pag="0">
+                                        <p class="prefs-sub">▾ Language</p>
+                                        <label class="prefs-linha"><span data-en="Language" data-pt="Linguagem">Language</span>
+                                            <select id="bp-lang"><option value="en">English (English)</option><option value="pt_BR">Portuguese (Brazil) - Português brasileiro</option></select>
+                                        </label>
+                                        <fieldset class="prefs-linha prefs-traduzir"><legend>Translate</legend>
+                                            <label><input type="checkbox" checked> <span data-en="Tooltips" data-pt="Dicas">Tooltips</span></label>
+                                            <label><input type="checkbox" id="bp-int" checked> <span data-en="Interface" data-pt="Interface">Interface</span></label>
+                                        </fieldset>
+                                    </div>
+                                    <div class="bp-pagina" data-pag="7" hidden>
+                                        <p class="prefs-sub">▾ <span data-en="Keyboard" data-pt="Teclado">Teclado</span></p>
+                                        <label class="prefs-linha bp-chk"><input type="checkbox" id="bp-numpad"> <span data-en="Emulate Numpad" data-pt="Emular teclado numérico">Emular teclado numérico</span></label>
+                                        <p class="prefs-sub">▾ Mouse</p>
+                                        <label class="prefs-linha bp-chk"><input type="checkbox" id="bp-mouse3"> <span data-en="Emulate 3 Button Mouse" data-pt="Emular mouse de 3 botões">Emular mouse de 3 botões</span></label>
+                                    </div>
+                                    <p class="prefs-efeito" id="bp-pref-msg" aria-live="polite"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="divisor" data-para="#vistas" aria-hidden="true"></div>
+
+            <!-- =================================================================
+                 MÓDULO vistas · conceito + prancha projetiva
+                 ================================================================= -->
+            <section id="vistas" class="secao modulo" data-modulo="vistas">
+                <div class="moldura">
+                    <header class="cabecalho" data-n="A">
+                        <div>
+                            <p class="objeto"><span>Conceito</span></p>
+                            <h2 class="titulo" data-palavras>Uma vista, duas medidas</h2>
+                        </div>
+                        <p class="cabecalho-desc">Na vista ortográfica não há perspectiva: o que é longe tem o mesmo tamanho do que é perto. Por isso dá para medir em cima dela.</p>
+                    </header>
+                    <div class="dupla dupla-proj">
+                        <div>
+                            <canvas id="bp-proj" class="bp-proj" role="img" aria-label="Vistas Superior, Frontal e Lateral direita da casinha, alinhadas; ao passar o ponteiro, linhas tracejadas mostram o mesmo ponto nas outras vistas"></canvas>
+                            <p class="bp-proj-saida" id="bp-proj-saida" aria-live="polite">Passe o ponteiro (ou toque) em qualquer ponto de uma das três vistas.</p>
+                        </div>
+                        <div class="tabela-limpa">
+                            <div><b>Vista Frontal <kbd>Num 1</kbd></b><span>Mostra <span class="eixo-x">largura (X)</span> e <span class="eixo-z">altura (Z)</span>.</span></div>
+                            <div><b>Vista Lateral direita <kbd>Num 3</kbd></b><span>Mostra <span class="eixo-y">profundidade (Y)</span> e <span class="eixo-z">altura (Z)</span>.</span></div>
+                            <div><b>Vista Superior <kbd>Num 7</kbd></b><span>Mostra <span class="eixo-x">largura (X)</span> e <span class="eixo-y">profundidade (Y)</span>.</span></div>
+                            <div><b>A regra das três vistas</b><span>Cada medida aparece em duas vistas, e nas duas ela tem que ter o mesmo tamanho: a altura da Frente é a altura do Lado, a largura da Frente é a largura do Topo, a profundidade do Lado é a profundidade do Topo.</span></div>
+                            <div><b>Por que três imagens</b><span>Na casinha, a Frente mostra o pentágono e a entrada; só o Lado mostra o comprimento do poleiro; só o Topo mostra as duas águas do telhado. Uma imagem sozinha não descreve a peça.</span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="divisor" data-para="#momento1" aria-hidden="true"></div>
+
+            <!-- =================================================================
+                 MÓDULO momento1 · prática guiada com blueprint real
+                 ================================================================= -->
+            <section id="momento1" class="secao modulo" data-modulo="momento1">
+                <div class="moldura">
+                    <header class="cabecalho" data-n="1">
+                        <div>
+                            <p class="objeto"><span>Momento 1 · prática guiada</span></p>
+                            <h2 class="titulo" data-palavras>Casinha de passarinho sobre blueprints</h2>
+                        </div>
+                        <p class="cabecalho-desc">Tudo nesta parte foi feito no Blender 5.2: o modelo, as quatro etapas e as três imagens.</p>
+                    </header>
+
+                    <!-- Kit -->
+                    <h3 class="sub" id="kit">Kit para baixar</h3>
+                    <div class="kit">
+                        <a class="kit-item kit-zip" href="kit/kit_blueprints_casinha.zip" download><b>Pacote completo</b><code>kit_blueprints_casinha.zip</code><small>3 vistas + prancha + .blend + LEIA-ME</small></a>
+                        <a class="kit-item" href="kit/vista_frontal.png" download><img src="kit/vista_frontal.png?v=1" alt="Blueprint da vista frontal da casinha" loading="lazy" width="1000" height="1000"><code>vista_frontal.png</code></a>
+                        <a class="kit-item" href="kit/vista_lateral_direita.png" download><img src="kit/vista_lateral_direita.png?v=1" alt="Blueprint da vista lateral direita da casinha" loading="lazy" width="1000" height="1000"><code>vista_lateral_direita.png</code></a>
+                        <a class="kit-item" href="kit/vista_superior.png" download><img src="kit/vista_superior.png?v=1" alt="Blueprint da vista superior da casinha" loading="lazy" width="1000" height="1000"><code>vista_superior.png</code></a>
+                        <a class="kit-item" href="kit/casinha_blueprints_referencia.blend" download><b>Arquivo de referência</b><code>casinha_blueprints_referencia.blend</code><small>as 3 imagens já posicionadas; o modelo pronto fica escondido para comparar</small></a>
+                    </div>
+                    <div class="tabela-limpa">
+                        <div><b>Escala 1:1</b><span>Cada imagem tem 1000 × 1000 pixels e representa 5 m × 5 m. O centro da imagem é a origem do mundo e cada quadrado da grade mede 0,25 m.</span></div>
+                        <div><b>Sem redimensionar</b><span>Uma imagem de referência entra no Blender com <span class="ui">Tamanho</span> 5 m. Com o Cursor 3D na origem, ela já cai na posição e no tamanho certos. Confira só o valor do <span class="ui">Tamanho</span>.</span></div>
+                    </div>
+
+                    <!-- Cena 3D -->
+                    <h3 class="sub" id="cena">A casinha dentro dos três blueprints</h3>
+                    <div class="bl cena-bp" id="cena-bp">
+                        <div class="bl-topo">
+                            <span class="bl-modo">Modo de objeto</span>
+                            <span class="bl-direita-topo">
+                                <button type="button" data-acao="raiox" aria-pressed="false" title="Alt + Z">Raio-X</button>
+                                <span role="group" aria-label="Blueprints visíveis" class="bl-somb">
+                                    <button type="button" data-plano="frente" aria-pressed="true">Frente</button>
+                                    <button type="button" data-plano="lado" aria-pressed="true">Lado</button>
+                                    <button type="button" data-plano="topo" aria-pressed="true">Topo</button>
+                                </span>
+                            </span>
+                        </div>
+                        <div class="cena-vista" tabindex="0" role="application" aria-label="Cena 3D: a casinha cercada pelos blueprints. Use 1, 3, 7 e 5 para mudar a vista e Alt+Z para o Raio-X.">
+                            <canvas></canvas>
+                            <pre class="cena-hud" aria-hidden="true"></pre>
+                            <div class="bl-vistas">
+                                <button type="button" data-vista="frente" title="Num 1">Frente</button>
+                                <button type="button" data-vista="direita" title="Num 3">Direita</button>
+                                <button type="button" data-vista="topo" title="Num 7">Topo</button>
+                                <button type="button" data-acao="persp" title="Num 5">persp/orto</button>
+                            </div>
+                            <span class="cena-cont"></span>
+                        </div>
+                        <div class="cena-baixo">
+                            <div class="controle cena-op"><label for="cena-opacidade">Opacidade dos blueprints</label><output id="cena-opacidade-v" for="cena-opacidade">0,60</output><input type="range" id="cena-opacidade" min="0.1" max="1" step="0.05" value="0.6"></div>
+                            <div class="cena-etapas" role="group" aria-label="Etapas da modelagem">
+                                <button type="button" data-etapa="0" aria-pressed="false">1 · Bloco</button>
+                                <button type="button" data-etapa="1" aria-pressed="false">2 · Silhueta</button>
+                                <button type="button" data-etapa="2" aria-pressed="false">3 · Detalhes</button>
+                                <button type="button" data-etapa="3" aria-pressed="true">4 · Final</button>
+                            </div>
+                            <p class="cena-etapa-txt"></p>
+                        </div>
+                    </div>
+                    <p class="experimente"><b>Experimente:</b> clique na cena e aperte <kbd>1</kbd>, <kbd>3</kbd> e <kbd>7</kbd>. Em cada vista o modelo encaixa exatamente no desenho. Depois volte a <span class="ui">1 · Bloco</span> e avance as etapas na vista <span class="ui">Frente</span>: é assim que a malha vai "preenchendo" o blueprint.</p>
+
+                    <!-- Inserir e ajustar -->
+                    <h3 class="sub" id="inserir">Inserir e ajustar as imagens</h3>
+                    <article class="ferramenta">
+                        <header><h3>1. Vista certa, depois a imagem</h3><p class="teclas"><kbd>Num 1</kbd> <kbd>Num 3</kbd> <kbd>Num 7</kbd>, depois <kbd>Shift</kbd>+<kbd>A</kbd></p></header>
+                        <div class="ficha-corpo">
+                            <ol class="passos">
+                                <li>Apague o cubo inicial (<kbd>X</kbd> → <span class="ui">Apagar</span>) e deixe o Cursor 3D na origem: <kbd>Shift</kbd>+<kbd>C</kbd> (<span class="ui">Center Cursor and Frame All</span>) leva o cursor para o centro e enquadra a cena.</li>
+                                <li>Aperte <kbd>Num 1</kbd>: o canto da vista deve mostrar <span class="ui">Frente Ortográfica</span>.</li>
+                                <li><kbd>Shift</kbd>+<kbd>A</kbd> → <span class="ui">Imagem</span> → <span class="ui">Reference...</span> (no Blender 5.2 esse item continua em inglês) e escolha <code>vista_frontal.png</code>. A imagem entra no Cursor 3D, de frente para você, com o nome <code>Vazio</code>.</li>
+                                <li>Repita com <kbd>Num 3</kbd> para <code>vista_lateral_direita.png</code> e com <kbd>Num 7</kbd> para <code>vista_superior.png</code>.</li>
+                                <li>Renomeie cada imagem com <kbd>F2</kbd>: <code>Ref_frontal</code>, <code>Ref_lateral_direita</code>, <code>Ref_superior</code>. Assim fica fácil achar no <span class="ui">Esquematizador</span>.</li>
+                            </ol>
+                            <!-- simulação do menu Adicionar -->
+                            <div class="bp-menu" id="bp-menu">
+                                <div class="bp-menu-topo">
+                                    <span>Vista:</span>
+                                    <button type="button" data-v="perspectiva" aria-pressed="true">Perspectiva</button>
+                                    <button type="button" data-v="frente" aria-pressed="false">Num 1</button>
+                                    <button type="button" data-v="direita" aria-pressed="false">Num 3</button>
+                                    <button type="button" data-v="topo" aria-pressed="false">Num 7</button>
+                                </div>
+                                <div class="bp-menu-vista" id="bp-menu-res" data-estado="">
+                                    <pre id="bp-menu-hud">Perspectiva do usuário</pre>
+                                    <button type="button" class="bp-shifta" id="bp-shifta">Shift + A</button>
+                                    <div class="bp-lista" id="bp-menu-lista" hidden>
+                                        <p>Adicionar</p>
+                                        <span>Malha ▸</span><span>Curva ▸</span><span>Superfície ▸</span><span>Meta-esfera ▸</span><span>Texto</span><span>Volumes ▸</span><span>Lápis de cera ▸</span><span>Armação</span><span>Treliça</span><span>Vazio ▸</span>
+                                        <button type="button" id="bp-item-imagem">Imagem ▸</button>
+                                        <span>Luz ▸</span><span>Sonda de Luz ▸</span><span>Câmera</span>
+                                        <div class="bp-sub" id="bp-submenu" hidden>
+                                            <button type="button" id="bp-referencia">Reference...</button>
+                                            <span>Background...</span><span>Mesh Plane...</span><span>Empty Image</span>
+                                        </div>
+                                    </div>
+                                    <div class="bp-img-sim" aria-hidden="true"></div>
+                                </div>
+                                <p class="console" id="bp-menu-msg" aria-live="polite">Escolha uma vista e abra o menu.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="ferramenta">
+                        <header><h3>2. Ajustar cada imagem</h3><p class="teclas">Propriedades → aba Dados do objeto (Vazio)</p></header>
+                        <div class="ficha-corpo">
+                            <ol class="passos">
+                                <li>Clique na imagem para selecioná-la (antes de travar a seleção) e abra <span class="ui">Propriedades</span> → aba <span class="ui">Dados do objeto</span> (o último ícone, de imagem). Painel <span class="ui">Vazio</span>.</li>
+                                <li><span class="ui">Tamanho</span>: <code>5 m</code>. É o valor com que a imagem entra; se estiver diferente, digite <code>5</code>.</li>
+                                <li><span class="ui">Profundidade</span>: troque <span class="ui">Padrão</span> por <span class="ui">Trás</span>, para a imagem ficar sempre atrás da malha.</li>
+                                <li>Em <span class="ui">Show In</span> (ainda em inglês), deixe <span class="ui">Ortográfica</span> marcado e desmarque <span class="ui">Perspectiva</span>: ao orbitar, as imagens somem e não atrapalham.</li>
+                                <li>Marque a caixa de <span class="ui">Opacidade</span> (vem desligada) e digite um valor entre <code>0.3</code> e <code>0.6</code> (o Blender usa ponto).</li>
+                            </ol>
+                            <!-- painel Vazio simulado com prévia -->
+                            <div class="bp-vazio" id="bp-vazio">
+                                <p class="prefs-titulo">Propriedades · Vazio</p>
+                                <div class="bp-vazio-corpo">
+                                    <label class="bp-campo"><span>Tamanho</span><input id="bp-tam" value="5 m" aria-label="Tamanho"></label>
+                                    <div class="bp-campo"><span>Profundidade</span><span class="bp-seg">
+                                        <label><input type="radio" name="bp-prof" value="DEFAULT" checked><b>Padrão</b></label>
+                                        <label><input type="radio" name="bp-prof" value="FRONT"><b>Frente</b></label>
+                                        <label><input type="radio" name="bp-prof" value="BACK"><b>Trás</b></label></span></div>
+                                    <div class="bp-campo"><span>Show In</span><span class="bp-col">
+                                        <label><input type="checkbox" id="bp-show-orto" checked> Ortográfica</label>
+                                        <label><input type="checkbox" id="bp-show-persp" checked> Perspectiva</label></span></div>
+                                    <div class="bp-campo"><span>Opacidade</span><span class="bp-op">
+                                        <input type="checkbox" id="bp-op-on" aria-label="Ligar Opacidade">
+                                        <input type="range" id="bp-op" min="0" max="1" step="0.05" value="1" aria-label="Opacidade"><output id="bp-op-v">1,00</output></span></div>
+                                    <div class="bp-campo"><span>A vista agora está</span><span class="bp-seg">
+                                        <label><input type="radio" name="bp-modo-vista" value="orto" checked><b>Ortográfica</b></label>
+                                        <label><input type="radio" name="bp-modo-vista" value="persp"><b>Perspectiva</b></label></span></div>
+                                </div>
+                                <div class="bp-vazio-prev" id="bp-vazio-prev" aria-hidden="true">
+                                    <img src="kit/vista_frontal.png?v=1" alt="" class="prev-img">
+                                    <svg viewBox="0 0 100 100" class="prev-malha"><path d="M30 78V44L50 26 70 44V78Z" /></svg>
+                                </div>
+                                <p class="console" id="bp-vazio-msg" aria-live="polite"></p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="ferramenta">
+                        <header><h3>3. Travar a seleção das imagens</h3><p class="teclas">Esquematizador → Filtrar → Selecionável</p></header>
+                        <div class="ficha-corpo">
+                            <ol class="passos">
+                                <li>No <span class="ui">Esquematizador</span>, clique no funil (<span class="ui">Filtrar</span>).</li>
+                                <li>Em <span class="ui">Restriction Toggles</span>, ligue o ícone de seta: <span class="ui">Selecionável</span>. Aparece uma coluna de setas ao lado de cada objeto.</li>
+                                <li>Clique na seta das três imagens. Agora clicar na vista não seleciona mais a imagem por engano (a propriedade se chama <span class="ui">Disable Selection</span>).</li>
+                                <li>Ligue o <span class="ui">Raio-X</span> (<kbd>Alt</kbd>+<kbd>Z</kbd>) para enxergar o desenho através da malha enquanto modela.</li>
+                            </ol>
+                            <div class="bp-esq" id="bp-esq">
+                                <p class="prefs-titulo">Esquematizador <button type="button" id="bp-filtro-btn" class="bp-funil" title="Filtrar">⏷ Filtrar</button></p>
+                                <div class="bp-filtro" id="bp-filtro" hidden>
+                                    <p>Restriction Toggles</p>
+                                    <label><input type="checkbox" id="bp-sel-col"> ⇱ Selecionável</label>
+                                    <label><input type="checkbox" checked disabled> 👁 Hide in Viewport</label>
+                                </div>
+                                <ul>
+                                    <li class="col"><span>▾ Coleção</span></li>
+                                    <li><span>Casinha</span><button type="button" class="seta" data-trava="Casinha" aria-pressed="true">⇱</button></li>
+                                    <li><span>Ref_frontal</span><button type="button" class="seta" data-trava="Ref_frontal" aria-pressed="true">⇱</button></li>
+                                    <li><span>Ref_lateral_direita</span><button type="button" class="seta" data-trava="Ref_lateral_direita" aria-pressed="true">⇱</button></li>
+                                    <li><span>Ref_superior</span><button type="button" class="seta" data-trava="Ref_superior" aria-pressed="true">⇱</button></li>
+                                </ul>
+                                <p class="console" id="bp-esq-msg" aria-live="polite"></p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Modelar -->
+                    <h3 class="sub" id="modelar">Modelar acompanhando as vistas</h3>
+                    <p class="bp-dica">Regra de ouro: cada movimento é feito na vista onde aquela medida aparece. Largura na <kbd>Num 1</kbd>, profundidade na <kbd>Num 3</kbd>, conferência geral na <kbd>Num 7</kbd>. Use a cena acima para ver cada etapa pronta.</p>
+                    <ol class="etapas-bp">
+                        <li>
+                            <h4>Bloco base</h4>
+                            <p><kbd>Shift</kbd>+<kbd>A</kbd> → <span class="ui">Malha</span> → <span class="ui">Cubo</span>. Em <kbd>Num 1</kbd>, <kbd>S</kbd> <kbd>X</kbd> até a largura das paredes e <kbd>S</kbd> <kbd>Z</kbd> até a altura da cumeeira; <kbd>G</kbd> <kbd>Z</kbd> para apoiar o bloco na base. Em <kbd>Num 3</kbd>, <kbd>S</kbd> <kbd>Y</kbd> até a profundidade. Confira na <span class="ui">Barra Lateral</span> (<kbd>N</kbd>): <span class="ui">Dimensões</span> perto de <code>1,6 × 1,4 × 2 m</code>.</p>
+                            <p class="bp-link">Ver também: <a href="../blender/#t-mover">Mover, Rotacionar, Redimensionar</a> · <a href="../blender/#t-aplicar">Aplicar a escala</a> (<kbd>Ctrl</kbd>+<kbd>A</kbd> → <span class="ui">Escala</span> antes dos próximos passos).</p>
+                        </li>
+                        <li>
+                            <h4>Silhueta do telhado</h4>
+                            <p><kbd>Tab</kbd> para o <span class="ui">Modo de edição</span>. Com a ferramenta <span class="ui">Cortar anéis</span> (<kbd>Ctrl</kbd>+<kbd>R</kbd>), passe o mouse sobre uma aresta do topo que corre no eixo X (a linha do anel aparece atravessando o topo), clique uma vez e aperte o botão direito: o anel fica exatamente no meio. Em <kbd>Num 1</kbd> com <span class="ui">Raio-X</span>, selecione os vértices dos dois cantos de cima (caixa de seleção pega os de trás também) e desça com <kbd>G</kbd> <kbd>Z</kbd> até a linha do beiral. A frente vira o pentágono do desenho. A base é outro <span class="ui">Cubo</span> achatado.</p>
+                            <p class="bp-link">Ver também: <a href="../blender/#t-aneis">Cortar anéis</a> · <a href="../blender/#m2">Raio-X e vistas</a>.</p>
+                        </li>
+                        <li>
+                            <h4>Detalhes</h4>
+                            <p>Entrada: <span class="ui">Cilindro</span>, <kbd>R</kbd> <kbd>X</kbd> <kbd>90</kbd>, ajuste o raio ao círculo da Frente; no corpo, <span class="ui">Adicionar modificador</span> → <span class="ui">Gerar</span> → <span class="ui">Booliana</span>, deixe <span class="ui">Diferença</span> e escolha o cilindro em <span class="ui">Objeto</span>; depois esconda o cilindro com <kbd>H</kbd>. Poleiro: um cilindro fino, posicionado na Frente e com o comprimento medido no Lado (<kbd>Num 3</kbd>).</p>
+                            <p class="bp-link">Ver também: <a href="../blender/#m6">Modificadores</a> · <a href="../blender/#t-extrusao">Executar extrusão da região</a> e <a href="../blender/#t-inserir">Insertar faces</a> (outra forma de abrir a entrada).</p>
+                        </li>
+                        <li>
+                            <h4>Telhado e acabamento</h4>
+                            <p>Com o Cursor 3D na origem, adicione um <span class="ui">Cubo</span> e entre no <span class="ui">Modo de edição</span> (<kbd>Tab</kbd>). Ali dentro, em <kbd>Num 1</kbd>, achate a placa (<kbd>S</kbd> <kbd>Z</kbd>), incline com <kbd>R</kbd> <kbd>Y</kbd> até a água da direita do desenho e encoste no pentágono com <kbd>G</kbd>, deixando o beiral. Como a origem ficou no centro, o modificador <span class="ui">Espelhar</span> no eixo X cria a outra água no lugar certo. Confira as duas águas no Topo (<kbd>Num 7</kbd>). Um <span class="ui">Chanfro</span> leve nas bordas da base dá acabamento.</p>
+                            <p class="bp-link">Ver também: <a href="../blender/#mod-espelhar">Espelhar</a> · <a href="../blender/#t-chanfro">Chanfro</a>.</p>
+                        </li>
+                    </ol>
+                    <p class="experimente"><b>Para comparar:</b> abra <code>casinha_blueprints_referencia.blend</code>. No <span class="ui">Esquematizador</span>, ligue a coleção <span class="ui">Modelo pronto (para comparar)</span>.</p>
+
+                    <!-- Checklist -->
+                    <h3 class="sub" id="checklist">Checklist de bancada</h3>
+                    <!-- MÓDULO checklist: para o laboratório avaliativo, troque os itens; a chave do localStorage fica em lab.js -->
+                    <div class="bp-check" id="bp-check">
+                        <div class="bp-check-topo"><b id="bp-check-cont">0 de 0</b><span class="bp-check-barra"><span id="bp-check-barra"></span></span><button type="button" id="bp-check-zerar" class="concluir">Recomeçar</button></div>
+                        <label><input type="checkbox" value="idioma"> Blender em português (Passo 0)</label>
+                        <label><input type="checkbox" value="kit"> Kit baixado e extraído</label>
+                        <label><input type="checkbox" value="cubo"> Cubo inicial apagado e Cursor 3D na origem</label>
+                        <label><input type="checkbox" value="frente"> <code>vista_frontal.png</code> inserida em <kbd>Num 1</kbd></label>
+                        <label><input type="checkbox" value="lado"> <code>vista_lateral_direita.png</code> inserida em <kbd>Num 3</kbd></label>
+                        <label><input type="checkbox" value="topo"> <code>vista_superior.png</code> inserida em <kbd>Num 7</kbd></label>
+                        <label><input type="checkbox" value="nomes"> Imagens renomeadas com <kbd>F2</kbd></label>
+                        <label><input type="checkbox" value="tamanho"> As três com <span class="ui">Tamanho</span> 5 m e <span class="ui">Profundidade</span> Trás</label>
+                        <label><input type="checkbox" value="persp"> <span class="ui">Perspectiva</span> desmarcado e <span class="ui">Opacidade</span> ligada</label>
+                        <label><input type="checkbox" value="trava"> Seleção das imagens travada no <span class="ui">Esquematizador</span></label>
+                        <label><input type="checkbox" value="e1"> Etapa 1: bloco base com as dimensões do desenho</label>
+                        <label><input type="checkbox" value="e2"> Etapa 2: silhueta do pentágono e base</label>
+                        <label><input type="checkbox" value="e3"> Etapa 3: entrada e poleiro</label>
+                        <label><input type="checkbox" value="e4"> Etapa 4: telhado conferido em Frente, Lado e Topo</label>
+                        <label><input type="checkbox" value="salvo"> Arquivo salvo (<kbd>Ctrl</kbd>+<kbd>S</kbd>) como <code>casinha_seunome.blend</code></label>
+                    </div>
+                </div>
+            </section>
+
+            <div class="divisor" data-para="#momento2" aria-hidden="true"></div>
+
+            <!-- =================================================================
+                 MÓDULO momento2 · desafio autoral
+                 ================================================================= -->
+            <section id="momento2" class="secao modulo" data-modulo="momento2">
+                <div class="moldura">
+                    <header class="cabecalho" data-n="2">
+                        <div>
+                            <p class="objeto"><span>Momento 2 · desafio autoral</span></p>
+                            <h2 class="titulo" data-palavras>Crie o seu próprio blueprint</h2>
+                        </div>
+                        <p class="cabecalho-desc">Agora as vistas são suas: escolha um objeto, desenhe Frente, Lado e Topo e confira se elas conversam entre si antes de levar ao Blender.</p>
+                    </header>
+
+                    <div class="dupla">
+                        <div>
+                            <h3 class="sub">1. Escolha o objeto</h3>
+                            <p class="bp-dica">Prefira algo com formas retas ou cilíndricas e com vistas diferentes entre si: caneca, luminária de mesa, banquinho, caixa de som, pote com tampa, cadeira simples, carrinho de brinquedo. Evite rostos e formas orgânicas por enquanto.</p>
+                            <h3 class="sub">2. Desenhe as três vistas</h3>
+                            <ol class="passos">
+                                <li>Baixe e imprima a prancha em A4 deitado, ou use um editor de imagem com grade.</li>
+                                <li>Desenhe a <b>Frente</b> no quadro de baixo, à esquerda, apoiada na linha de base vermelha.</li>
+                                <li>Leve a altura para o quadro <b>Lado</b> com linhas horizontais: o topo e a base têm que estar nas mesmas linhas.</li>
+                                <li>Leve a largura para o quadro <b>Topo</b> com linhas verticais.</li>
+                                <li>Use a mesma escala nas três vistas (ex.: 1 quadrado = 1 cm do objeto real) e anote a escala.</li>
+                                <li>Fotografe de cima, com o celular paralelo à folha, ou exporte cada vista recortada como <code>.png</code> quadrada, com o mesmo tamanho de quadro nas três.</li>
+                            </ol>
+                        </div>
+                        <a class="prancha" href="kit/prancha_vistas_quadriculada.png" download>
+                            <img src="kit/prancha_vistas_quadriculada.png?v=1" alt="Prancha quadriculada com quadros para Vista Superior, Vista Frontal e Vista Lateral direita, e uma linha de base comum" loading="lazy" width="2339" height="1654">
+                            <span><b>Baixar a prancha</b> <code>prancha_vistas_quadriculada.png</code> · A4 paisagem · 1 quadrado = 5 mm</span>
+                        </a>
+                    </div>
+
+                    <!-- Conferidor -->
+                    <h3 class="sub" id="conferidor">3. Conferidor de alinhamento</h3>
+                    <p class="bp-dica">Carregue as fotos ou imagens da sua Frente e do seu Lado, tiradas do mesmo jeito (mesma distância e enquadramento). <b>1.</b> Leve as duas linhas vermelhas até a base e o topo da Frente (arraste a imagem e use a escala, se precisar). <b>2.</b> Arraste o Lado para cima ou para baixo, sem mudar a escala, até a base encostar na linha. <b>3.</b> Se o topo do Lado também encosta na linha de cima, as alturas batem; se sobra ou falta, corrija o desenho. <b>As imagens não saem do seu computador.</b></p>
+                    <div class="conf" id="bp-conf">
+                        <div class="conf-ferr">
+                            <label class="conf-arq">Escolher a Frente <input type="file" accept="image/*" data-arq="frente"><small data-nome="frente">nenhum arquivo</small></label>
+                            <label class="conf-arq">Escolher o Lado <input type="file" accept="image/*" data-arq="lado"><small data-nome="lado">nenhum arquivo</small></label>
+                            <label class="conf-mesma"><input type="checkbox" id="bp-mesma" checked> mesma escala nas duas</label>
+                            <button type="button" id="bp-conf-exemplo" class="concluir">Testar com a casinha</button>
+                        </div>
+                        <div class="conf-palco">
+                            <div class="conf-painel" data-painel="frente"><img data-img="frente" alt="Sua vista frontal" draggable="false"><span>Frente</span></div>
+                            <div class="conf-painel" data-painel="lado"><img data-img="lado" alt="Sua vista lateral" draggable="false"><span>Lado</span></div>
+                            <div class="conf-guia" data-guia="topo" tabindex="0" role="slider" aria-label="Linha-guia do topo (setas para mover)" aria-valuetext="topo"><i>topo</i></div>
+                            <div class="conf-guia" data-guia="base" tabindex="0" role="slider" aria-label="Linha-guia da base (setas para mover)" aria-valuetext="base"><i>base</i></div>
+                        </div>
+                        <div class="conf-escalas">
+                            <div class="controle"><label for="esc-f">Escala da Frente</label><input type="range" id="esc-f" data-esc="frente" min="0.3" max="3" step="0.01" value="1"></div>
+                            <div class="controle"><label for="esc-l">Escala do Lado</label><input type="range" id="esc-l" data-esc="lado" min="0.3" max="3" step="0.01" value="1"></div>
+                        </div>
+                        <p class="console" id="bp-conf-msg" aria-live="polite"></p>
+                    </div>
+
+                    <h3 class="sub">4. Levar ao Blender</h3>
+                    <ol class="passos">
+                        <li>Deixe as três imagens quadradas e com o mesmo tamanho de quadro, com o objeto na mesma posição em cada uma (a base na mesma altura da Frente e do Lado).</li>
+                        <li>Insira como no Momento 1: <kbd>Num 1</kbd>, <kbd>Num 3</kbd> e <kbd>Num 7</kbd>, cada uma com <kbd>Shift</kbd>+<kbd>A</kbd> → <span class="ui">Imagem</span> → <span class="ui">Reference...</span>.</li>
+                        <li>Se o desenho não estiver na escala do Blender, mude o <span class="ui">Tamanho</span> igual nas três imagens, até uma medida conhecida bater (ex.: a altura da caneca).</li>
+                        <li>Se uma imagem ficou deslocada, corrija com <span class="ui">Deslocamento X</span> e <span class="ui">Y</span> no painel <span class="ui">Vazio</span>, sem girar a imagem.</li>
+                        <li>Modele em etapas, como a casinha: bloco, silhueta, detalhes, acabamento.</li>
+                    </ol>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer class="rodape">
+        <div class="moldura">
+            <div class="rodape-base" style="margin-top: 0; border-top: 0; padding-top: 0;">
+                <span>Computação Gráfica · Prof. Me. Ábner Lucas · IFPA Campus Breves</span>
+                <span><a href="../blender/">tutorial de Blender</a> · <a href="../">← voltar ao portal</a></span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../script.js?v=2026.11.27v"></script>
+    <script src="lab.js?v=2026.11.27b"></script>
+    <script type="module" src="cena.js?v=2026.11.27a"></script>
+</body>
+</html>

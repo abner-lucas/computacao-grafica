@@ -67,6 +67,12 @@ export const HeaderCover: React.FC = () => {
           integração de modelos 3D desenvolvidos no Tinkercad, biblioteca Three.js e publicação no Tiiny.host.
         </p>
 
+        {/* Como ler as instruções: mesma convenção do portal */}
+        <p className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-500" aria-label="Como ler as instruções">
+          <span><span className="ui">Assim</span> nomes de botões, menus e opções</span>
+          <span><code className="cod">assim</code> o que se digita e nomes de arquivo</span>
+        </p>
+
         {/* Caixa de Índice / Links Internos Rápidos */}
         <nav aria-label="Índice da Atividade" className="mt-6 p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-sm">
           <div className="flex items-center gap-2 font-semibold text-slate-800 mb-2.5">

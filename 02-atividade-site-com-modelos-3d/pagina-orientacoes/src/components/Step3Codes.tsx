@@ -170,7 +170,7 @@ export const Step3Codes: React.FC = () => {
         <p className="text-sm text-slate-700 leading-relaxed">
           Abaixo estão disponíveis os <strong>três arquivos de código completos e comentados</strong>. 
           Você pode copiar o conteúdo diretamente para os arquivos na sua pasta ou clicar no botão{' '}
-          <strong className="text-slate-900">Baixar códigos (.zip)</strong> para obter todo o projeto já organizado 
+          <span className="ui">Baixar códigos (.zip)</span> para obter todo o projeto já organizado 
           com os modelos demonstrativos.
         </p>
 

@@ -66,13 +66,13 @@
 
     /* ---------- Módulo 1: mapa da interface ---------- */
     const AREAS = {
-        topo: ['Barra superior', 'Menus <b>Arquivo</b>, <b>Editar</b>, <b>Renderizar</b>, Janela e Ajuda, e as abas dos espaços de trabalho (Layout, Modeling, Shading…). Em Arquivo ficam Salvar, Recuperar e Exportar.'],
+        topo: ['Barra superior', 'Menus <span class="ui">Arquivo</span>, <span class="ui">Editar</span>, <span class="ui">Renderizar</span>, Janela e Ajuda, e as abas dos espaços de trabalho (Layout, Modeling, Shading…). Em Arquivo ficam Salvar, Recuperar e Exportar.'],
         ferr: ['Barra de Ferramentas', 'Ferramentas da esquerda: selecionar, Cursor 3D, Mover, Rotacionar, Redimensionar e, no Modo de edição, Extrusão, Insertar faces, Chanfro, Faca… <kbd>T</kbd> mostra ou esconde. Segure o clique num botão com triângulo para ver variações.'],
-        vista: ['Janela de Exibição 3D', 'Onde você vê e edita a cena. No cabeçalho: o seletor <b>Modo de objeto / Modo de edição</b>, os menus Visualizar, Selecionar, Adicionar e Objeto, e à direita o Raio-X e os quatro botões de <b>Sombreamento</b>. No canto, o gizmo de eixos: clique num eixo para olhar dali.'],
-        lateral: ['Barra Lateral', '<kbd>N</kbd> abre e fecha. A aba Item mostra <b>Transformações</b>: Localização, Rotação, Escala e Dimensões, que você pode digitar. A aba Visualizar tem "Bloquear a câmera para a visualização".'],
-        outliner: ['Esquematizador', 'A lista de tudo que existe na cena, organizado em <b>Coleções</b>. Clique para selecionar, dois cliques para renomear, o olho para esconder.'],
-        props: ['Propriedades', 'Coluna de abas (ícones) com os ajustes do que está selecionado: Render, Saída, Cena, Mundo, Objeto, <b>Modificadores</b>, Dados do objeto e <b>Materiais</b>.'],
-        tempo: ['Linha do tempo', 'Quadros de animação, play e chaves. Num projeto só de modelagem, dá para trocar o Tipo de editor dessa área por outro.'],
+        vista: ['Janela de Exibição 3D', 'Onde você vê e edita a cena. No cabeçalho: o seletor <span class="ui">Modo de objeto / Modo de edição</span>, os menus Visualizar, Selecionar, Adicionar e Objeto, e à direita o Raio-X e os quatro botões de <span class="ui">Sombreamento</span>. No canto, o gizmo de eixos: clique num eixo para olhar dali.'],
+        lateral: ['Barra Lateral', '<kbd>N</kbd> abre e fecha. A aba Item mostra <span class="ui">Transformações</span>: Localização, Rotação, Escala e Dimensões, que você pode digitar. A aba Visualizar tem "Bloquear a câmera para a visualização".'],
+        outliner: ['Esquematizador', 'A lista de tudo que existe na cena, organizado em <span class="ui">Coleções</span>. Clique para selecionar, dois cliques para renomear, o olho para esconder.'],
+        props: ['Propriedades', 'Coluna de abas (ícones) com os ajustes do que está selecionado: Render, Saída, Cena, Mundo, Objeto, <span class="ui">Modificadores</span>, Dados do objeto e <span class="ui">Materiais</span>.'],
+        tempo: ['Linha do tempo', 'Quadros de animação, play e chaves. Num projeto só de modelagem, dá para trocar o <span class="ui">Tipo de editor</span> dessa área por outro.'],
         status: ['Barra de Status', 'A última linha: mostra o que cada botão do mouse faz no momento e mensagens. Olhe para ela quando não souber o próximo passo.'],
     };
     const mapa = $('#mapa-ui');
@@ -97,10 +97,10 @@
 
     /* ---------- tipos de luz ---------- */
     const LUZES = {
-        ponto: ['luz_ponto', 'Ponto', '<b>Ponto</b>: uma lâmpada sem cúpula, que ilumina para todos os lados e enfraquece com a distância. Sombras de borda dura. Força em <b>Power</b> (watts).'],
-        sol: ['luz_sol', 'Sol', '<b>Sol</b>: raios paralelos vindos de muito longe; só a direção importa, não a posição. Ilumina a cena inteira por igual, com sombras nítidas. Força em Strength.'],
-        spot: ['luz_spot', 'Spot', '<b>Spot</b>: um cone de luz, como lanterna ou refletor de palco. Ajuste o tamanho e a suavidade da borda do cone.'],
-        area: ['luz_area', 'Área', '<b>Área</b>: luz que sai de uma superfície, como janela ou softbox de estúdio. Sombras suaves; é a mais "fotográfica".'],
+        ponto: ['luz_ponto', 'Ponto', '<span class="ui">Ponto</span>: uma lâmpada sem cúpula, que ilumina para todos os lados e enfraquece com a distância. Sombras de borda dura. Força em <span class="ui">Power</span> (watts).'],
+        sol: ['luz_sol', 'Sol', '<span class="ui">Sol</span>: raios paralelos vindos de muito longe; só a direção importa, não a posição. Ilumina a cena inteira por igual, com sombras nítidas. Força em Strength.'],
+        spot: ['luz_spot', 'Spot', '<span class="ui">Spot</span>: um cone de luz, como lanterna ou refletor de palco. Ajuste o tamanho e a suavidade da borda do cone.'],
+        area: ['luz_area', 'Área', '<span class="ui">Área</span>: luz que sai de uma superfície, como janela ou softbox de estúdio. Sombras suaves; é a mais "fotográfica".'],
     };
     const luzes = $('#luzes');
     if (luzes) {
@@ -109,7 +109,7 @@
             abas.forEach((x) => { x.setAttribute('aria-selected', String(x === b)); x.tabIndex = x === b ? 0 : -1; });
             const [arq, nome, txt] = LUZES[b.dataset.luz];
             const img = $('#luz-img'); img.src = `renders/${arq}.webp?v=1`; img.alt = `Cena iluminada por uma luz ${nome}`;
-            $('#luz-texto').innerHTML = txt + ' Adicionar: <kbd>Shift</kbd>+<kbd>A</kbd> → Luz.';
+            $('#luz-texto').innerHTML = txt + ' Adicionar: <kbd>Shift</kbd>+<kbd>A</kbd> → <span class="ui">Luz</span>.';
             if (focar) b.focus();
         }
         abas.forEach((b, i) => {
@@ -123,15 +123,72 @@
     const lista = $('#lista-atalhos');
     if (lista && window.TUTORIAL) {
         const ATALHOS = window.TUTORIAL.ATALHOS;
-        const LINHAS = [
-            ['Esc', 'F2', 'F3', 'F9', 'F12'],
-            ['1', '2', '3', 'Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'],
-            ['Tab', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L'],
-            ['Shift', 'Z', 'X', 'C', 'V', 'B', 'N', 'M', '.'],
-            ['Ctrl', 'Alt', 'Espaço', 'Home', 'Delete'],
-            ['Num 0', 'Num 1', 'Num 3', 'Num 5', 'Num 7', 'Num .'],
-        ];
-        $('#teclado').innerHTML = LINHAS.map((l) => `<div>${l.map((t) => `<span data-tecla="${t}">${t}</span>`).join('')}</div>`).join('');
+        /*
+         * Teclado ABNT2 completo (o padrão brasileiro): bloco principal, teclas de navegação,
+         * setas e teclado numérico. Cada tecla: [rótulo, símbolo de cima, x, y, largura, altura, data-tecla].
+         * Unidade = largura de uma tecla comum. data-tecla é o nome usado em dados.js (vazio = tecla sem atalho no tutorial).
+         */
+        const T = [];
+        const tecla = (rot, cima, x, y, w = 1, h = 1, id = '') => T.push({ rot, cima, x, y, w, h, id });
+        // linha de função
+        tecla('Esc', '', 0, 0, 1, 1, 'Esc');
+        ['F1', 'F2', 'F3', 'F4'].forEach((f, k) => tecla(f, '', 2 + k, 0, 1, 1, f));
+        ['F5', 'F6', 'F7', 'F8'].forEach((f, k) => tecla(f, '', 6.5 + k, 0, 1, 1, f));
+        ['F9', 'F10', 'F11', 'F12'].forEach((f, k) => tecla(f, '', 11 + k, 0, 1, 1, f));
+        tecla('PrtScr<br>SysRq', '', 15.5, 0); tecla('Scroll<br>Lock', '', 16.5, 0); tecla('Pause<br>Break', '', 17.5, 0);
+        // números
+        [["'", '"'], ['1', '!'], ['2', '@'], ['3', '#'], ['4', '$'], ['5', '%'], ['6', '¨'], ['7', '&'], ['8', '*'], ['9', '('], ['0', ')'], ['-', '_'], ['=', '+']]
+            .forEach(([a, b], k) => tecla(a, b, k, 1.5, 1, 1, /^[0-9]$/.test(a) ? a : ''));
+        tecla('⟵', '', 13, 1.5, 2, 1, 'Backspace');
+        // QWERTY
+        tecla('Tab', '', 0, 2.5, 1.5, 1, 'Tab');
+        'QWERTYUIOP'.split('').forEach((l, k) => tecla(l, '', 1.5 + k, 2.5, 1, 1, l));
+        tecla('´', '`', 11.5, 2.5); tecla('[', '{', 12.5, 2.5);
+        tecla('Enter', '', 13.5, 2.5, 1.5, 2, 'Enter');
+        // ASDF
+        tecla('Caps Lock', '', 0, 3.5, 1.75, 1);
+        'ASDFGHJKL'.split('').forEach((l, k) => tecla(l, '', 1.75 + k, 3.5, 1, 1, l));
+        tecla('Ç', '', 10.75, 3.5); tecla('~', '^', 11.75, 3.5); tecla(']', '}', 12.75, 3.5);
+        // ZXCV
+        tecla('Shift', '', 0, 4.5, 1.25, 1, 'Shift');
+        tecla('\\', '|', 1.25, 4.5);
+        'ZXCVBNM'.split('').forEach((l, k) => tecla(l, '', 2.25 + k, 4.5, 1, 1, l));
+        tecla(',', '<', 9.25, 4.5); tecla('.', '>', 10.25, 4.5, 1, 1, '.'); tecla(';', ':', 11.25, 4.5); tecla('/', '?', 12.25, 4.5);
+        tecla('Shift', '', 13.25, 4.5, 1.75, 1, 'Shift');
+        // linha de baixo
+        tecla('Ctrl', '', 0, 5.5, 1.25, 1, 'Ctrl'); tecla('Win', '', 1.25, 5.5, 1.25); tecla('Alt', '', 2.5, 5.5, 1.25, 1, 'Alt');
+        tecla('Espaço', '', 3.75, 5.5, 6.25, 1, 'Espaço');
+        tecla('Alt Gr', '', 10, 5.5, 1.25); tecla('Win', '', 11.25, 5.5, 1.25); tecla('Menu', '', 12.5, 5.5, 1.25); tecla('Ctrl', '', 13.75, 5.5, 1.25, 1, 'Ctrl');
+        // navegação e setas
+        tecla('Insert', '', 15.5, 1.5); tecla('Home', '', 16.5, 1.5, 1, 1, 'Home'); tecla('Page<br>Up', '', 17.5, 1.5);
+        tecla('Delete', '', 15.5, 2.5, 1, 1, 'Delete'); tecla('End', '', 16.5, 2.5); tecla('Page<br>Down', '', 17.5, 2.5);
+        tecla('↑', '', 16.5, 4.5); tecla('←', '', 15.5, 5.5); tecla('↓', '', 16.5, 5.5); tecla('→', '', 17.5, 5.5);
+        // teclado numérico
+        tecla('Num<br>Lock', '', 19, 1.5); tecla('/', '', 20, 1.5); tecla('*', '', 21, 1.5); tecla('-', '', 22, 1.5);
+        tecla('7', 'Home', 19, 2.5, 1, 1, 'Num 7'); tecla('8', '↑', 20, 2.5); tecla('9', 'PgUp', 21, 2.5); tecla('+', '', 22, 2.5, 1, 2);
+        tecla('4', '←', 19, 3.5); tecla('5', '', 20, 3.5, 1, 1, 'Num 5'); tecla('6', '→', 21, 3.5);
+        tecla('1', 'End', 19, 4.5, 1, 1, 'Num 1'); tecla('2', '↓', 20, 4.5); tecla('3', 'PgDn', 21, 4.5, 1, 1, 'Num 3'); tecla('Enter', '', 22, 4.5, 1, 2);
+        tecla('0', 'Ins', 19, 5.5, 2, 1, 'Num 0'); tecla(',', 'Del', 21, 5.5, 1, 1, 'Num .');
+        $('#teclado').innerHTML = '<div class="teclado-placa">' + T.map((k) =>
+            `<span${k.id ? ` data-tecla="${k.id}"` : ''} class="${k.rot === 'Enter' && k.x === 13.5 ? 'enter-l' : ''}" style="--x:${k.x};--y:${k.y};--w:${k.w};--h:${k.h}">` +
+            (k.cima ? `<small>${k.cima}</small>` : '') + `<b>${k.rot}</b></span>`).join('') +
+            '<i class="led" style="--x:19.2">Num</i><i class="led" style="--x:20.4">Caps</i><i class="led" style="--x:21.6">Scroll</i></div>';
+        // teclado flutuante: cópia menor que aparece no rodapé quando o teclado grande sai da tela
+        const flut = document.createElement('div');
+        flut.className = 'teclado-flutuante'; flut.setAttribute('aria-hidden', 'true');
+        flut.innerHTML = '<p><span class="tf-nome">Aponte ou toque num atalho da lista</span></p>' + $('#teclado').innerHTML;
+        document.body.appendChild(flut);
+        let tecladoVisivel = true, listaVisivel = false;
+        const mostrarFlut = () => flut.classList.toggle('visivel', !tecladoVisivel && listaVisivel);
+        new IntersectionObserver(([e]) => { tecladoVisivel = e.isIntersecting; mostrarFlut(); }).observe($('#teclado'));
+        new IntersectionObserver(([e]) => { listaVisivel = e.isIntersecting; mostrarFlut(); }).observe(lista);
+        const acender = (teclas) => $$('.teclado-placa [data-tecla]').forEach((k) => k.classList.toggle('acesa', teclas.has(k.dataset.tecla)));
+        const avisoMouse = document.createElement('p');
+        avisoMouse.className = 'teclado-mouse'; $('#teclado').after(avisoMouse);
+        function marcarMouse(teclas) {
+            const m = ['Botão do meio', 'Botão direito', 'Roda do mouse'].filter((t) => teclas.has(t));
+            avisoMouse.textContent = m.length ? 'Também com o mouse: ' + m.join(' · ') : '';
+        }
         let filtro = 'todos';
         function desenhar() {
             const q = semAcento($('#busca-atalho').value.trim()).replace(/\s*\+\s*/g, '+');
@@ -142,10 +199,12 @@
                 return semAcento(nome).includes(q) || semAcento(faz).includes(q) || combo === q || combo.split('+').includes(q) || (q.includes('+') && combo.includes(q));
             });
             lista.innerHTML = achados.map(([teclas, nome, faz, modo, sec]) =>
-                `<li><span class="combo">${teclas.map((t) => `<kbd>${t}</kbd>`).join('+')}</span><a href="${sec}"><b>${nome}</b></a><span>${faz}</span><small>${modo === 'ambos' ? 'objeto e edição' : modo}</small></li>`).join('');
+                `<li><span class="combo">${teclas.map((t) => `<kbd>${t}</kbd>`).join('+')}</span><a href="${sec}"><span class="ui">${nome}</span></a><span>${faz}</span><small>${modo === 'ambos' ? 'objeto e edição' : modo}</small></li>`).join('');
             $('#busca-cont').textContent = `${achados.length} de ${ATALHOS.length} atalhos`;
             const acesas = new Set(q ? achados.flatMap(([t]) => t) : []);
-            $$('#teclado [data-tecla]').forEach((k) => k.classList.toggle('acesa', acesas.has(k.dataset.tecla)));
+            acender(acesas);
+            marcarMouse(acesas);
+            $('.tf-nome', flut).textContent = 'Aponte ou toque num atalho da lista';
         }
         $('#busca-atalho').addEventListener('input', desenhar);
         $$('[data-filtro]').forEach((b) => b.addEventListener('click', () => {
@@ -154,11 +213,17 @@
             desenhar();
         }));
         // passar o mouse num atalho acende as teclas dele
-        lista.addEventListener('mouseover', (e) => {
-            const li = e.target.closest('li'); if (!li) return;
-            const teclas = [...li.querySelectorAll('.combo kbd')].map((k) => k.textContent);
-            $$('#teclado [data-tecla]').forEach((k) => k.classList.toggle('acesa', teclas.includes(k.dataset.tecla)));
-        });
+        function mostrarItem(li) {
+            const teclas = new Set([...li.querySelectorAll('.combo kbd')].map((k) => k.textContent));
+            acender(teclas); marcarMouse(teclas);
+            $$('li', lista).forEach((x) => x.classList.toggle('apontado', x === li));
+            const nome = li.querySelector('.ui').textContent;
+            const mouse = ['Botão do meio', 'Botão direito', 'Roda do mouse'].filter((t) => teclas.has(t));
+            $('.tf-nome', flut).innerHTML = `<b>${nome}</b> · ${[...teclas].join(' + ')}${mouse.length ? ' (mouse)' : ''}`;
+        }
+        lista.addEventListener('mouseover', (e) => { const li = e.target.closest('li'); if (li) mostrarItem(li); });
+        // no celular não há "passar o mouse": tocar na linha (fora do link) mostra as teclas
+        lista.addEventListener('click', (e) => { const li = e.target.closest('li'); if (li && !e.target.closest('a')) mostrarItem(li); });
         lista.addEventListener('mouseleave', desenhar); // volta a mostrar só as teclas da busca
         desenhar();
     }

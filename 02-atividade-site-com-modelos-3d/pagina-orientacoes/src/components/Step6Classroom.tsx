@@ -33,7 +33,7 @@ export const Step6Classroom: React.FC = () => {
               2
             </span>
             <div>
-              <strong>Acesse a tarefa no Google Classroom:</strong> Localize a atividade <strong>“Criação de Site com Modelos 3D”</strong> na turma de {activityConfig.discipline}.
+              <strong>Acesse a tarefa no Google Classroom:</strong> Localize a atividade <span className="ui">Criação de Site com Modelos 3D</span> na turma de {activityConfig.discipline}.
             </div>
           </div>
 
@@ -42,7 +42,7 @@ export const Step6Classroom: React.FC = () => {
               3
             </span>
             <div>
-              <strong>Adicione o link e entregue:</strong> Na seção de entrega da tarefa, clique em <strong>Adicionar ou criar → Link</strong>, cole o endereço público do Tiiny.host e clique no botão final <strong>Entregar</strong>.
+              <strong>Adicione o link e entregue:</strong> Na seção de entrega da tarefa, clique em <span className="ui">Adicionar ou criar</span> → <span className="ui">Link</span>, cole o endereço público do Tiiny.host e clique no botão final <span className="ui">Entregar</span>.
             </div>
           </div>
 

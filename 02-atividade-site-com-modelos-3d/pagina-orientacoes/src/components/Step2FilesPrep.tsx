@@ -12,7 +12,7 @@ export const Step2FilesPrep: React.FC = () => {
 
       <div className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-5">
         <p className="text-sm text-slate-700 leading-relaxed">
-          Crie uma nova pasta no seu computador com o nome <strong className="text-slate-900 font-mono text-xs sm:text-sm bg-slate-100 px-2 py-0.5 rounded border border-slate-200">mundo-3d</strong>.
+          Crie uma nova pasta no seu computador com o nome <code className="cod">mundo-3d</code>.
           Todos os cinco arquivos necessários para o funcionamento do site deverão ficar juntos <strong>diretamente dentro dessa pasta</strong>.
         </p>
 
@@ -77,7 +77,7 @@ export const Step2FilesPrep: React.FC = () => {
               <span>Edição local no VS Code</span>
             </div>
             <p className="text-slate-600 leading-relaxed">
-              Abra a pasta <code className="text-slate-800 font-mono">mundo-3d</code> no Visual Studio Code (<kbd className="px-1.5 py-0.5 bg-white border border-slate-300 rounded text-[11px]">Arquivo → Abrir Pasta</kbd>). 
+              Abra a pasta <code className="text-slate-800 font-mono">mundo-3d</code> no Visual Studio Code (<span className="ui">Arquivo</span> → <span className="ui">Abrir Pasta</span>). 
               Crie os arquivos com as extensões exatas e cole os códigos fornecidos no Passo 3.
             </p>
           </div>
@@ -100,7 +100,7 @@ export const Step2FilesPrep: React.FC = () => {
               <span className="font-semibold text-rose-900">Cuidado com extensões duplicadas no Windows:</span>
               <p>
                 Certifique-se de que o Windows não renomeou seus arquivos como <code className="bg-white/80 px-1 py-0.5 rounded font-mono text-rose-800">index.html.txt</code> ou <code className="bg-white/80 px-1 py-0.5 rounded font-mono text-rose-800">estilo.css.txt</code>. 
-                No Explorador de Arquivos do Windows, ative a opção <strong>Exibir → Extensões de nomes de arquivos</strong> para conferir se o nome termina rigorosamente em <strong className="font-mono">.html</strong>, <strong className="font-mono">.css</strong>, <strong className="font-mono">.js</strong> e <strong className="font-mono">.glb</strong>.
+                No Explorador de Arquivos do Windows, ative a opção <span className="ui">Exibir</span> → <span className="ui">Extensões de nomes de arquivos</span> para conferir se o nome termina rigorosamente em <code className="cod">.html</code>, <code className="cod">.css</code>, <code className="cod">.js</code> e <code className="cod">.glb</code>.
               </p>
             </div>
           </div>
@@ -110,7 +110,7 @@ export const Step2FilesPrep: React.FC = () => {
               <span className="font-semibold text-emerald-900">Como testar no computador usando Live Server:</span>
               <p>
                 Os navegadores modernos bloqueiam o carregamento de modelos 3D locais via protocolo <code className="bg-white/80 px-1 py-0.5 rounded font-mono text-emerald-800">file:///</code> por restrições de segurança (CORS). 
-                Para testar no VS Code, instale a extensão <strong>Live Server</strong> e clique em <em>“Go Live”</em> ou clique com o botão direito em <code className="font-mono">index.html</code> e selecione <strong>Open with Live Server</strong>.
+                Para testar no VS Code, instale a extensão <strong>Live Server</strong> e clique em <span className="ui">Go Live</span> ou clique com o botão direito em <code className="font-mono">index.html</code> e selecione <span className="ui">Open with Live Server</span>.
               </p>
             </div>
           </div>

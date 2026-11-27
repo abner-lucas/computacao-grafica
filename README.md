@@ -13,6 +13,8 @@ Portal da disciplina de Computação Gráfica, com o Prof. Me. Ábner Lucas (IFP
 | `01-pagina-com-3d/` | Projeto 01: primeira página com um modelo 3D (aula prática) |
 | `02-atividade-site-com-modelos-3d/` | Atividade Mundo 3D: central, roteiro e projeto base |
 | `blender/` | Tutorial interativo de Blender |
+| `laboratorio-blueprints/` | Aula prática de vistas ortográficas e imagens de referência no Blender (kit em `kit/`) |
+| `ferramentas/` | Scripts do Blender que geram os modelos, blueprints e renders das páginas |
 | `style.css`, `script.js` | Visual e comportamento do portal e das subpáginas |
 | `logica.js`, `lab.js`, `abertura3d.js` | Matemática do laboratório, as bancadas e a cena 3D da abertura |
 | `testes/` | Testes da matemática (`node --test testes/logica.test.js`) |

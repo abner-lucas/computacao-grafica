@@ -323,7 +323,7 @@
             $('#var-rotulo').textContent = vista === 'cor' ? `imagem · ${W} × ${H} pixels` : 'buffer de profundidade · claro = perto';
 
             const con = $('#var-console');
-            if (mostrados === 0) con.innerHTML = `Ordem: primeiro o <b>${trasPorUltimo ? TRI.frente.nome : TRI.tras.nome}</b>, depois o <b>${trasPorUltimo ? TRI.tras.nome : TRI.frente.nome}</b>. Aperte <span class="sel">varrer</span>.`;
+            if (mostrados === 0) con.innerHTML = `Ordem: primeiro o <b>${trasPorUltimo ? TRI.frente.nome : TRI.tras.nome}</b>, depois o <b>${trasPorUltimo ? TRI.tras.nome : TRI.frente.nome}</b>. Aperte <span class="ui">▶ varrer linha a linha</span>.`;
             else if (mostrados < passos.length) {
                 const n = (a) => linha.eventos.filter((e) => e.acao === a).length;
                 con.innerHTML = `triângulo <b>${TRI[linha.id].nome}</b> · linha ${linha.y}: ${n('pintado')} pintados, ${n('sobrescrito')} sobrescritos` + (usarZ ? `, <span class="aviso-c">${n('descartado')} descartados</span>` : '');
@@ -333,7 +333,7 @@
                 const esperado = CG.desenharCena([TRI.tras, TRI.frente], W, H, true).cor.filter((c) => c === 'frente').length;
                 con.innerHTML = frenteVisivel === esperado
                     ? `<span class="bom">Imagem correta.</span> O ciano está na frente e aparece inteiro.` + (usarZ && conta.descartado ? ` O z-buffer recusou <b>${conta.descartado}</b> pixels do vermelho que estavam atrás.` : '')
-                    : `<span class="aviso-c">Imagem errada:</span> o vermelho, que está atrás, foi desenhado por último e cobriu <b>${esperado - frenteVisivel}</b> pixels do ciano. Ligue o z-buffer.`;
+                    : `<span class="aviso-c">Imagem errada:</span> o vermelho, que está atrás, foi desenhado por último e cobriu <b>${esperado - frenteVisivel}</b> pixels do ciano. Ligue o <span class="ui">z-buffer</span>.`;
                 void certo;
             }
         }

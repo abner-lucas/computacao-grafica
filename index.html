@@ -26,7 +26,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Instrument+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=2026.11.27q">
+    <link rel="stylesheet" href="style.css?v=2026.11.27x">
 
     <!-- Three.js para a cena da abertura (carregado só por abertura3d.js) -->
     <script type="importmap">
@@ -167,37 +167,45 @@
                         <p class="objeto"><span>Cena › <b>obj.01</b> · mural</span></p>
                         <h2 class="titulo" data-palavras>Avisos</h2>
                     </div>
-                    <p class="cabecalho-desc">Como as chaves de uma animação: cada aviso marca um momento da disciplina, e o mais recente fica no topo.</p>
+                    <p class="cabecalho-desc">Destaques, orientações e recursos ativos da disciplina, organizados por categoria para consulta a qualquer momento.</p>
                 </header>
 
                 <ol class="dope" data-cascata>
                     <!--
                         COMO ADICIONAR UM AVISO
                         Copie um <li class="aviso"> e cole no TOPO da lista.
-                        Troque a data (datetime e o texto), o data-tipo, o título e o texto.
-                        data-tipo: info (azul) · prazo (laranja) · ok (verde)
+                        Troque o marcador (<span class="aviso-data"><b>SIGLA</b> rótulo</span>), o data-tipo, o título e o texto.
+                        data-tipo: info (azul) · prazo (laranja) · ok (ciano)
                     -->
                     <li class="aviso" data-tipo="ok">
-                        <time class="aviso-data" datetime="2026-11-27"><b>27</b> nov 2026</time>
+                        <span class="aviso-data"><b>BL</b> tutorial 5.2</span>
+                        <div>
+                            <span class="aviso-tipo">guia interativo</span>
+                            <h3>Tutorial completo de Blender 5.2 em Português</h3>
+                            <p>Do Passo 0 de idioma às 9 ferramentas do Modo de edição com modelos 3D Antes → Depois, modificadores e renders reais. Acesse em <a href="blender/">Tutorial de Blender</a>.</p>
+                        </div>
+                    </li>
+                    <li class="aviso" data-tipo="ok">
+                        <span class="aviso-data"><b>LAB</b> 6 bancadas</span>
                         <div>
                             <span class="aviso-tipo">portal</span>
-                            <h3>Portal renovado, com laboratório no navegador</h3>
-                            <p>O portal agora tem modo escuro e um <a href="#laboratorio">laboratório</a> com seis bancadas, do pixel à luz: ampliação de imagens, transformações 2D, framebuffer, câmera, varredura com buffer de profundidade e um rayshader com o modelo de Phong. A ementa e a bibliografia estão no <a href="disciplina/">plano da disciplina</a>.</p>
+                            <h3>Laboratório interativo no navegador</h3>
+                            <p>O portal conta com modo escuro e um <a href="#laboratorio">laboratório</a> com seis bancadas, do pixel à luz: ampliação de imagens, transformações 2D, framebuffer, câmera, varredura com buffer de profundidade e um rayshader com o modelo de Phong. A ementa e a bibliografia estão no <a href="disciplina/">plano da disciplina</a>.</p>
                         </div>
                     </li>
                     <li class="aviso" data-tipo="info">
-                        <time class="aviso-data" datetime="2026-10-09"><b>09</b> out 2026</time>
+                        <span class="aviso-data"><b>GEO</b> sólidos 3D</span>
                         <div>
                             <span class="aviso-tipo">plataforma</span>
                             <h3>Geo3D Lab Interativo disponível</h3>
-                            <p>Laboratório de geometria espacial com sólidos que dobram e desdobram em planificações, projeções e desafios com correção. Acesse pelo projeto <a href="#projetos">03 · Geo3D</a>.</p>
+                            <p>Laboratório de geometria espacial com sólidos que dobram e desdobram em planificações, projeções e desafios com correção. Acesse pelo projeto <a href="#projetos">Geo3D</a>.</p>
                         </div>
                     </li>
                     <li class="aviso" data-tipo="prazo">
-                        <time class="aviso-data" datetime="2026-10-02"><b>02</b> out 2026</time>
+                        <span class="aviso-data"><b>WEB</b> em duplas</span>
                         <div>
                             <span class="aviso-tipo">atividade avaliativa</span>
-                            <h3>Site Mundo 3D: roteiro e projeto base publicados</h3>
+                            <h3>Site Mundo 3D: roteiro e projeto base disponíveis</h3>
                             <p>Em duplas, cada integrante modela um objeto no Tinkercad, exporta em <code>.glb</code> e coloca no site. O <a href="02-atividade-site-com-modelos-3d/pagina-orientacoes/dist/">roteiro</a> explica os 6 passos, até entregar o link do Tiiny.host no Google Classroom.</p>
                         </div>
                     </li>
@@ -260,7 +268,7 @@
                         <div class="vp-corpo">
                             <h3>Página com 3D</h3>
                             <p>O avião sai do Tinkercad e vai para a web: cena, câmera em perspectiva, luz e o <code>aviaozinho.glb</code> girando no laço <code>requestAnimationFrame</code>.</p>
-                            <dl class="ficha"><dt>arquivos</dt><dd>index.html · estilo.css · codigo.js · .glb</dd><dt>conceitos</dt><dd>Scene · PerspectiveCamera · GLTFLoader</dd></dl>
+                            <dl class="ficha"><dt>arquivos</dt><dd><code>index.html</code> <code>estilo.css</code> <code>codigo.js</code> <code>.glb</code></dd><dt>conceitos</dt><dd>Scene · PerspectiveCamera · GLTFLoader</dd></dl>
                             <div class="vp-acoes">
                                 <a class="botao botao-linha" href="01-pagina-com-3d/">Abrir a página <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" /></svg></a>
                                 <a class="botao botao-linha" href="https://github.com/abner-lucas/computacao-grafica/tree/master/01-pagina-com-3d" target="_blank" rel="noopener noreferrer">Código no GitHub<span class="sr-only"> (abre em nova aba)</span></a>
@@ -277,6 +285,19 @@
                             <dl class="ficha"><dt>sólidos</dt><dd>5 · com dobrar e desdobrar</dd><dt>desafios</dt><dd>10 · correção interativa</dd></dl>
                             <div class="vp-acoes">
                                 <a class="botao botao-linha" href="https://geo3d-lab-interativo.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir o Geo3D<span class="sr-only"> (abre em nova aba)</span> <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 13 14 6M8 6h6v6" /></svg></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="vp">
+                        <div class="vp-barra"><b>laboratório</b><span>blueprints no Blender</span><span>vistas ortográficas</span></div>
+                        <div class="vp-tela"><img class="vp-img" src="laboratorio-blueprints/kit/vista_frontal.png?v=1" alt="" loading="lazy"></div>
+                        <div class="vp-corpo">
+                            <h3>Laboratório de blueprints</h3>
+                            <p>Vistas Frente, Lado e Topo como mapa da modelagem: kit real para baixar, a casinha de passarinho modelada passo a passo e um conferidor para as vistas que você mesmo desenhar.</p>
+                            <dl class="ficha"><dt>kit</dt><dd><code>.png</code> 1:1 · <code>.blend</code> · prancha quadriculada</dd><dt>no Blender</dt><dd><span class="ui">Imagem</span> → <span class="ui">Reference...</span></dd></dl>
+                            <div class="vp-acoes">
+                                <a class="botao botao-linha" href="laboratorio-blueprints/">Abrir o laboratório <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" /></svg></a>
                             </div>
                         </div>
                     </article>
@@ -471,13 +492,13 @@
                     <thead><tr><th scope="col">objeto</th><th scope="col">para que serve</th><th scope="col">tipo</th><th scope="col"><span class="sr-only">link</span></th></tr></thead>
                     <tbody>
                         <tr><td class="nome">Google Colab · Python</td><td>Abrir e manipular imagens como matrizes de números com Pillow, NumPy e Matplotlib, sem instalar nada.</td><td class="tipo">imagem</td><td><a class="abrir" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">abrir ↗<span class="sr-only"> Google Colab (nova aba)</span></a></td></tr>
-                        <tr><td class="nome">Tinkercad</td><td>Modelar o objeto 3D juntando formas e exportar em .glb.</td><td class="tipo">modelagem</td><td><a class="abrir" href="https://www.tinkercad.com/" target="_blank" rel="noopener noreferrer">abrir ↗<span class="sr-only"> Tinkercad (nova aba)</span></a></td></tr>
+                        <tr><td class="nome">Tinkercad</td><td>Modelar o objeto 3D juntando formas e exportar em <code>.glb</code>.</td><td class="tipo">modelagem</td><td><a class="abrir" href="https://www.tinkercad.com/" target="_blank" rel="noopener noreferrer">abrir ↗<span class="sr-only"> Tinkercad (nova aba)</span></a></td></tr>
                         <tr><td class="nome">Blender</td><td>Modelagem 3D profissional e gratuita: malhas, modificadores, materiais e render.</td><td class="tipo">modelagem</td><td><a class="abrir" href="https://www.blender.org/download/" target="_blank" rel="noopener noreferrer">abrir ↗<span class="sr-only"> Blender (nova aba)</span></a></td></tr>
                         <tr><td class="nome">Tutorial de Blender 5.2 · Guia Interativo</td><td>Subpágina completa em Português com simuladores 3D, ferramentas Antes → Depois, modificadores e renders reais.</td><td class="tipo">tutorial</td><td><a class="abrir" href="blender/">abrir →</a></td></tr>
                         <tr><td class="nome">Three.js · documentação</td><td>Referência de cena, câmeras, luzes, carregadores e controles.</td><td class="tipo">biblioteca</td><td><a class="abrir" href="https://threejs.org/docs/" target="_blank" rel="noopener noreferrer">abrir ↗<span class="sr-only"> documentação do Three.js (nova aba)</span></a></td></tr>
-                        <tr><td class="nome">glTF Viewer</td><td>Conferir se o seu .glb abre, ver a malha e os materiais antes de pôr no site.</td><td class="tipo">validador</td><td><a class="abrir" href="https://gltf-viewer.donmccurdy.com/" target="_blank" rel="noopener noreferrer">abrir ↗<span class="sr-only"> glTF Viewer (nova aba)</span></a></td></tr>
+                        <tr><td class="nome">glTF Viewer</td><td>Conferir se o seu <code>.glb</code> abre, ver a malha e os materiais antes de pôr no site.</td><td class="tipo">validador</td><td><a class="abrir" href="https://gltf-viewer.donmccurdy.com/" target="_blank" rel="noopener noreferrer">abrir ↗<span class="sr-only"> glTF Viewer (nova aba)</span></a></td></tr>
                         <tr><td class="nome">VS Code + Live Server</td><td>Editar o código e testar no navegador sem o bloqueio de arquivos locais (CORS).</td><td class="tipo">editor</td><td><a class="abrir" href="https://code.visualstudio.com/" target="_blank" rel="noopener noreferrer">abrir ↗<span class="sr-only"> VS Code (nova aba)</span></a></td></tr>
-                        <tr><td class="nome">Tiiny.host</td><td>Publicar o site enviando o .zip e receber um link público.</td><td class="tipo">hospedagem</td><td><a class="abrir" href="https://tiiny.host/" target="_blank" rel="noopener noreferrer">abrir ↗<span class="sr-only"> Tiiny.host (nova aba)</span></a></td></tr>
+                        <tr><td class="nome">Tiiny.host</td><td>Publicar o site enviando o <code>.zip</code> e receber um link público.</td><td class="tipo">hospedagem</td><td><a class="abrir" href="https://tiiny.host/" target="_blank" rel="noopener noreferrer">abrir ↗<span class="sr-only"> Tiiny.host (nova aba)</span></a></td></tr>
                         <tr><td class="nome">Google Classroom</td><td>Entregar as atividades e acompanhar a turma.</td><td class="tipo">turma</td><td><a class="abrir" href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer">abrir ↗<span class="sr-only"> Google Classroom (nova aba)</span></a></td></tr>
                     </tbody>
                 </table>
@@ -544,13 +565,13 @@
                     <li class="etapa">
                         <small>modelagem</small>
                         <h3>Criar objetos 3D</h3>
-                        <p>Formas básicas no Tinkercad e, depois, projetos mais elaborados no Blender.</p>
-                        <p class="ligacoes">Projetos <a href="#projetos">aviãozinho e Blender</a> · <a href="blender/">Tutorial completo de Blender</a>.</p>
+                        <p>Formas básicas no Tinkercad e, depois, projetos mais elaborados no Blender, modelando sobre vistas ortográficas (blueprints).</p>
+                        <p class="ligacoes">Projetos <a href="#projetos">aviãozinho e Blender</a> · <a href="blender/">Tutorial completo de Blender</a> · <a href="laboratorio-blueprints/">Laboratório de blueprints</a>.</p>
                     </li>
                     <li class="etapa">
                         <small>3D na web</small>
                         <h3>A cena no navegador</h3>
-                        <p>Three.js, arquivos .glb, câmera, luz, OrbitControls e a publicação do site.</p>
+                        <p>Three.js, arquivos <code>.glb</code>, câmera, luz, OrbitControls e a publicação do site.</p>
                         <p class="ligacoes"><a href="01-pagina-com-3d/">Página com 3D</a> e <a href="02-atividade-site-com-modelos-3d/">Mundo 3D</a>.</p>
                     </li>
                 </ol>
@@ -595,9 +616,9 @@
         </div>
     </footer>
 
-    <script src="logica.js?v=2026.11.27q"></script>
-    <script src="script.js?v=2026.11.27q"></script>
-    <script src="lab.js?v=2026.11.27q"></script>
-    <script type="module" src="abertura3d.js?v=2026.11.27q"></script>
+    <script src="logica.js?v=2026.11.27x"></script>
+    <script src="script.js?v=2026.11.27x"></script>
+    <script src="lab.js?v=2026.11.27x"></script>
+    <script type="module" src="abertura3d.js?v=2026.11.27x"></script>
 </body>
 </html>
