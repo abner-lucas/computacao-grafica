@@ -88,29 +88,29 @@ function iniciar(raiz) {
     // ---------- câmera: perspectiva livre ou vistas ortográficas ----------
     const persp = new THREE.PerspectiveCamera(35, 1, 0.1, 200);
     const orto = new THREE.OrthographicCamera(-2.5, 2.5, 2.5, -2.5, -100, 200);
-    let cam = persp, vistaNome = 'Perspectiva do usuário';
+    let cam = persp, vistaNome = 'User Perspective';
     persp.position.set(6.5, 4.5, 7.5);
     const controles = new OrbitControls(persp, canvas);
     controles.target.set(0, 1, 0); controles.enableDamping = false;
     controles.addEventListener('change', () => { if (cam !== persp) voltarPersp(); desenhar(); });
-    function voltarPersp() { cam = persp; vistaNome = 'Perspectiva do usuário'; eixoZ.visible = false; atualizarHud(); }
+    function voltarPersp() { cam = persp; vistaNome = 'User Perspective'; eixoZ.visible = false; atualizarHud(); }
     function vista(qual) {
         // câmera ortográfica centrada na origem com 5 m de altura de quadro: o blueprint enche a tela, como no Blender
         const d = 20;
         const pos = { frente: [0, 0, d], direita: [d, 0, 0], topo: [0, d, 0] }[qual];
         orto.position.set(...pos); orto.up.set(...(qual === 'topo' ? [0, 0, -1] : [0, 1, 0])); orto.lookAt(0, 0, 0);
         cam = orto; eixoZ.visible = qual !== 'topo';
-        vistaNome = { frente: 'Frente Ortográfica', direita: 'Direita Ortográfica', topo: 'Topo Ortográfica' }[qual];
+        vistaNome = { frente: 'Front Orthographic', direita: 'Right Orthographic', topo: 'Ortográfica do Topo' } /* como no Blender 5.2 em pt_BR */[qual];
         atualizarHud(); desenhar();
     }
     function alternarPerspOrto() {
         if (cam === orto) { voltarPersp(); desenhar(); return; }
         // ortográfica do usuário: mesmo ângulo da perspectiva atual
         orto.position.copy(persp.position); orto.up.set(0, 1, 0); orto.lookAt(controles.target);
-        cam = orto; vistaNome = 'Ortográfica do usuário'; atualizarHud(); desenhar();
+        cam = orto; vistaNome = 'User Orthographic'; atualizarHud(); desenhar();
     }
     function atualizarHud() {
-        el('.cena-hud').textContent = `${vistaNome}\n(1) Coleção | ${el('[data-etapa][aria-pressed="true"]')?.textContent.trim() || 'Casinha'}`;
+        el('.cena-hud').textContent = `${vistaNome}\n(1) Collection | ${el('[data-etapa][aria-pressed="true"]')?.textContent.trim() || 'Casinha'}`;
         raiz.querySelectorAll('[data-vista]').forEach((b) => b.setAttribute('aria-pressed', String(vistaNome.startsWith({ frente: 'Frente', direita: 'Direita', topo: 'Topo' }[b.dataset.vista]))));
     }
 

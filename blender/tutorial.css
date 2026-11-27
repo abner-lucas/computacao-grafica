@@ -232,7 +232,7 @@ kbd { display: inline-block; min-width: 1.7em; padding: .08em .45em; border: 1px
     .prefs-traduzir legend { float: none; }
     .prefs-traduzir label { grid-column: 1; }
     .lista-atalhos li { grid-template-columns: 1fr; }
-    .mapa-ui { aspect-ratio: 4 / 5; }
+
 }
 
 /* teclado: rótulos do tamanho da tecla (a fonte acompanha a largura do teclado) */
@@ -256,3 +256,244 @@ kbd { display: inline-block; min-width: 1.7em; padding: .08em .45em; border: 1px
 .teclado-flutuante .teclado-placa span { padding: 1px 3px; border-bottom-width: 2px; }
 @media (max-width: 640px) { .teclado-flutuante .teclado-placa span small { display: none; } .lista-atalhos li { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .teclado-flutuante { transition: none; } }
+
+/* =====================================================================
+   MINI BLENDER (.blx): réplica da tela inicial do Blender, espaço Layout.
+   Cores do tema padrão do Blender 4/5. A largura do próprio bloco decide
+   o arranjo (container queries), não a largura da janela.
+   ===================================================================== */
+
+.blx {
+    --x-topo: #181818; --x-cab: #303030; --x-area: #2b2b2b; --x-painel: #3a3a3a; --x-campo: #1d1d1d; --x-campo-h: #282828;
+    --x-texto: #e5e5e5; --x-texto-2: #9c9c9c; --x-azul: #4772b3; --x-sel: #334d80; --x-laranja: #ffaf29;
+    position: relative; overflow: hidden; border-radius: 10px; border: 1px solid #0c0c0c;
+    background: var(--x-topo); color: var(--x-texto); font: 500 12.5px/1.25 var(--f-texto); box-shadow: 0 30px 70px -40px rgba(10, 12, 30, .8);
+}
+.blx .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.blx-simbolos { position: absolute; width: 0; height: 0; }
+.blx svg { width: 16px; height: 16px; flex: none; }
+.blx i { font-style: normal; font-size: 9px; color: var(--x-texto-2); }
+.blx button { min-height: 0; padding: 0; border: 0; border-radius: 4px; background: transparent; color: var(--x-texto); font: inherit; cursor: pointer; }
+.blx button[aria-pressed="true"] { background: var(--x-azul); border: 0; }
+.blx button:focus-visible { outline: 1px solid #8fb2ff; outline-offset: 1px; }
+
+/* barra superior */
+.blx-barra { display: flex; align-items: center; gap: 10px; height: 30px; padding: 0 8px; background: var(--x-topo); white-space: nowrap; overflow: hidden; }
+.blx .blx-logo { width: 18px; height: 18px; }
+.blx-menus-topo, .blx-abas, .blx-cena { display: flex; align-items: center; gap: 2px; }
+.blx-menus-topo span, .blx-abas span { padding: 4px 8px; border-radius: 4px; }
+.blx-abas { margin-left: 8px; overflow: hidden; min-width: 0; }
+.blx-abas span { color: #bdbdbd; }
+.blx-abas .ativa { background: #303030; color: #fff; }
+.blx-cena { margin-left: auto; gap: 8px; }
+.blx-cena span { padding: 3px 10px; border-radius: 4px; background: #282828; color: #cfcfcf; min-width: 76px; }
+
+/* arranjo: vista 3D | Esquematizador + Propriedades */
+.blx-area { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 2px; background: var(--x-topo); padding: 0 2px; }
+.blx-v, .blx-outl, .blx-props { border-radius: 6px; overflow: hidden; background: var(--x-area); min-width: 0; }
+.blx-v { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.blx-lado { display: grid; grid-template-rows: 150px minmax(0, 1fr); gap: 2px; min-width: 0; }
+
+/* cabeçalhos de área */
+.blx-cab { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 6px; background: var(--x-cab); white-space: nowrap; overflow: hidden; }
+.blx-ed, .blx-falso { display: inline-flex; align-items: center; gap: 3px; padding: 3px 5px; border-radius: 4px; background: #282828; color: #d6d6d6; }
+.blx-ed { background: transparent; }
+.blx-falso.blx-largo { padding-right: 8px; gap: 6px; min-width: 100px; }
+.blx-falso.ligado { background: #4a4a4a; }
+.blx .blx-drop { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; background: #282828; }
+.blx .blx-drop:hover, .blx .blx-menus button:hover { background: #3d3d3d; }
+.blx-menus { display: flex; gap: 2px; }
+.blx .blx-menus button { height: 22px; padding: 0 8px; color: #dcdcdc; }
+.blx-meio { display: flex; gap: 6px; margin-left: auto; }
+.blx-dir-cab { display: flex; align-items: center; gap: 6px; margin-left: 14px; }
+.blx-selmodo { display: inline-flex; gap: 1px; }
+.blx .blx-selmodo button, .blx .blx-ico, .blx .blx-somb button { display: inline-grid; place-items: center; width: 26px; height: 22px; background: #282828; }
+.blx .blx-selmodo button[aria-pressed="true"], .blx .blx-ico[aria-pressed="true"], .blx .blx-somb button[aria-pressed="true"] { background: var(--x-azul); }
+.blx[data-modo="objeto"] .blx-selmodo { display: none; }
+.blx .blx-somb { display: inline-flex; gap: 1px; padding: 0; }
+.blx .blx-somb button { border-radius: 0; }
+.blx .blx-somb button:first-child { border-radius: 4px 0 0 4px; }
+.blx .blx-somb button:last-child { border-radius: 0 4px 4px 0; }
+.blx-busca { flex: 1; display: inline-flex; align-items: center; gap: 6px; height: 20px; padding: 0 8px; border-radius: 10px; background: #1d1d1d; color: #8a8a8a; min-width: 0; }
+.blx .blx-busca svg { width: 12px; height: 12px; }
+
+/* vista 3D */
+.blx .bl-vista { position: relative; min-height: 480px; outline: none; background: #393939; }
+.blx .bl-vista:focus-visible { box-shadow: inset 0 0 0 1px #8fb2ff; }
+.blx .bl-info { top: 40px; left: 60px; font: 500 12.5px/1.45 var(--f-texto); color: #f0f0f0; text-shadow: 0 1px 2px #000; }
+.blx-caixamodos { position: absolute; top: 8px; left: 8px; display: flex; gap: 1px; }
+.blx-caixamodos b, .blx-caixamodos i { width: 22px; height: 20px; border-radius: 3px; background: #2c2c2c; }
+.blx-caixamodos b { background: var(--x-azul); }
+.blx-caixamodos b::after, .blx-caixamodos i::after { content: ""; display: block; margin: 5px auto; width: 10px; height: 10px; border: 1.5px solid #ddd; border-radius: 1px; box-sizing: border-box; }
+.blx-caixamodos b::after { background: #ddd; }
+.blx-opcoes-v { position: absolute; top: 8px; right: 8px; padding: 3px 10px; border-radius: 4px; background: #2c2c2c; color: #dcdcdc; }
+.blx.com-n .blx-opcoes-v { right: 250px; }
+
+/* Barra de Ferramentas flutuante (T) */
+.blx .blx-ferr { position: absolute; left: 8px; top: 38px; z-index: 3; display: flex; flex-direction: column; gap: 6px; padding: 0; background: none; border: 0; }
+.blx-grupo { display: grid; gap: 1px; border-radius: 6px; overflow: hidden; background: #262626; box-shadow: 0 1px 3px rgba(0, 0, 0, .5); }
+.blx .blx-grupo button { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 0; color: #e0e0e0; background: #2e2e2e; }
+.blx .blx-grupo button svg { width: 24px; height: 24px; }
+.blx .blx-grupo button:hover { background: #404040; }
+.blx .blx-grupo button.ativo { background: var(--x-azul); }
+.blx.sem-t .blx-ferr { display: none; }
+
+/* apetrecho de navegação e botões ao lado */
+.blx-gizmo { position: absolute; top: 38px; right: 22px; width: 96px; height: 96px; border-radius: 50%; cursor: grab; touch-action: none; }
+.blx-gizmo:hover { background: rgba(255, 255, 255, .07); }
+.blx-navbtn { position: absolute; top: 144px; right: 54px; display: grid; gap: 6px; }
+.blx .blx-navbtn button { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: rgba(40, 40, 40, .75); color: #dcdcdc; }
+.blx .blx-navbtn button[data-nav] { cursor: grab; }
+.blx .blx-navbtn button:hover { background: rgba(80, 80, 80, .9); }
+.blx .blx-navbtn button svg { width: 18px; height: 18px; }
+.blx .blx-abre-n { position: absolute; top: 72px; right: 0; width: 14px; height: 30px; border-radius: 4px 0 0 4px; background: rgba(40, 40, 40, .85); color: #ccc; font-size: 14px; line-height: 1; }
+.blx.com-n .blx-gizmo { right: 252px; }
+.blx.com-n .blx-navbtn { right: 284px; }
+.blx.com-n .blx-abre-n { display: none; }
+
+/* Barra Lateral (N) */
+.blx-n { position: absolute; top: 34px; right: 4px; bottom: 6px; z-index: 4; display: none; grid-template-columns: minmax(0, 1fr) 22px; width: 238px; }
+.blx.com-n .blx-n { display: grid; }
+.blx .blx-n .bl-n { overflow: auto; background: rgba(48, 48, 48, .97); border-radius: 6px 0 0 6px; padding: 6px; }
+.blx-n-abas { display: flex; flex-direction: column; gap: 2px; padding-top: 4px; }
+.blx-n-abas b, .blx-n-abas span { writing-mode: vertical-rl; padding: 8px 3px; border-radius: 0 4px 4px 0; background: #262626; color: #a8a8a8; font-weight: 500; font-size: 11.5px; }
+.blx-n-abas b { background: #484848; color: #fff; }
+
+/* painéis com campos numéricos (Propriedades e Barra Lateral) */
+.blx-painel { margin: 0 0 4px; border-radius: 6px; background: var(--x-painel); overflow: hidden; }
+.blx .blx-painel > p { display: flex; align-items: center; gap: 6px; margin: 0; padding: 6px 8px; font: 600 12.5px var(--f-texto); color: #e8e8e8; background: none; }
+.blx-painel > p::before { content: "⌄"; font-size: 12px; color: #bdbdbd; transform: translateY(-3px); }
+.blx .blx-painel.fechado > p { font-weight: 500; }
+.blx-painel.fechado > p::before { content: "›"; transform: none; }
+.blx-painel.fechado > p::after { content: "::::"; margin-left: auto; letter-spacing: -1px; color: #5c5c5c; font-size: 9px; }
+.blx-campos { display: grid; grid-template-columns: minmax(0, 86px) minmax(0, 1fr); gap: 1px 6px; padding: 2px 8px 8px; align-items: center; }
+.blx-campos > span { text-align: right; color: #d2d2d2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.blx-campos .grupo-ini { margin-top: 6px; }
+.blx-campo { width: 100%; height: 21px; padding: 0 6px; border: 0; border-radius: 4px; background: var(--x-campo); color: #ececec; font: 500 12px var(--f-texto); text-align: center; font-variant-numeric: tabular-nums; box-sizing: border-box; }
+.blx-campo:hover { background: var(--x-campo-h); }
+.blx-campo:focus { outline: 1px solid var(--x-azul); background: #151515; text-align: left; }
+.blx-campo[readonly] { cursor: default; }
+.blx-campos .blx-lista { display: flex; justify-content: space-between; align-items: center; height: 21px; padding: 0 8px; border-radius: 4px; background: #545454; color: #eee; }
+.blx-nada { margin: 6px 8px; color: var(--x-texto-2); }
+
+/* Esquematizador */
+.blx-arvore { list-style: none; margin: 0; padding: 2px 0; overflow: auto; height: calc(100% - 30px); }
+.blx-arvore li { display: flex; align-items: center; gap: 4px; height: 22px; padding-right: 6px; }
+.blx-arvore li:nth-child(even) { background: #2e2e2e; }
+.blx .blx-arvore .nome { flex: 1; display: flex; align-items: center; gap: 5px; height: 100%; min-width: 0; text-align: left; border-radius: 0; color: #e0e0e0; overflow: hidden; white-space: nowrap; background: none; }
+.blx .blx-arvore .nome:hover { background: rgba(255, 255, 255, .05); }
+.blx-arvore li.sel { background: var(--x-sel) !important; }
+.blx .blx-arvore li.ativo .nome { color: var(--x-laranja); }
+.blx-arvore .seta { width: 10px; color: #9a9a9a; font-size: 10px; text-align: center; flex: none; }
+.blx .blx-arvore .olho { display: grid; place-items: center; width: 20px; height: 20px; color: #d6d6d6; background: none; }
+.blx .blx-arvore .olho.oculto { color: #6e6e6e; }
+.blx .blx-arvore .render { color: #d6d6d6; width: 14px; height: 14px; margin-left: 2px; }
+.blx .blx-arvore svg.dado { width: 14px; height: 14px; margin-left: 4px; }
+
+/* Propriedades */
+.blx-props { display: grid; grid-template-rows: 30px minmax(0, 1fr); }
+.blx-props-corpo { display: grid; grid-template-columns: 30px minmax(0, 1fr); min-height: 0; }
+.blx-abasv { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0; background: #232323; overflow: hidden; }
+.blx .blx-abasv svg { padding: 3px; width: 22px; height: 22px; border-radius: 4px; box-sizing: border-box; }
+.blx .blx-abasv svg.ativa { background: #484848; }
+.blx-abasv b { width: 16px; height: 1px; background: #3a3a3a; margin: 2px 0; }
+.blx-props-cont { overflow: auto; padding: 6px; background: #303030; }
+.blx-titulo-obj { display: flex; align-items: center; gap: 6px; padding: 2px 4px 8px; }
+.blx .blx-titulo-obj svg { width: 15px; height: 15px; }
+.blx-titulo-obj .blx-campo { text-align: left; background: #232323; }
+
+/* Barra de Status, dica e opções */
+.blx-status { display: flex; align-items: center; gap: 18px; height: 26px; padding: 0 10px; background: var(--x-topo); color: #cfcfcf; white-space: nowrap; overflow: hidden; }
+.blx-status span { display: inline-flex; align-items: center; gap: 5px; }
+.blx .blx-status svg { width: 11px; height: 15px; }
+.blx .bl-status { margin: 0; padding: 8px 12px; background: #20232b; border-top: 1px solid #0c0c0c; color: #e6e6e6; font: 500 .8rem var(--f-mono); min-height: 2.4em; }
+.blx .bl-opcoes { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; padding: 8px 10px; background: #20232b; border-top: 1px solid #0c0c0c; }
+.blx .bl-opcoes button { min-height: 30px; padding: 0 12px; border: 1px solid #3a3f4c; background: #2c313d; }
+.blx .bl-opcoes button[aria-pressed="true"] { background: var(--x-azul); border-color: #5680c2; }
+
+/* menus suspensos (Shift+A, cabeçalho) e F9 no estilo do Blender */
+.blx .bl-menu { min-width: 220px; padding: 4px; background: #181818; border: 1px solid #2c2c2c; border-radius: 6px; z-index: 6; }
+.blx .bl-menu p { margin: 0 0 3px; padding: 3px 8px 6px; font: 600 12px var(--f-texto); color: #9c9c9c; border-bottom: 1px solid #2c2c2c; }
+.blx .bl-menu button { display: flex; justify-content: space-between; align-items: center; gap: 18px; min-height: 24px; padding: 0 8px; border-radius: 4px; text-align: left; }
+.blx .bl-menu button:hover, .blx .bl-menu button:focus-visible { background: var(--x-azul); outline: none; }
+.blx .bl-menu button small { color: #8a8a8a; font: 500 11.5px var(--f-texto); }
+.blx .bl-menu hr { border: 0; border-top: 1px solid #2c2c2c; margin: 3px 0; }
+.blx .bl-f9 { left: 56px; background: rgba(40, 40, 40, .96); border: 1px solid #111; }
+
+/* arranjos menores (pela largura do próprio mini Blender) */
+@container (max-width: 1000px) {
+    .blx-abas span:nth-child(n+6) { display: none; }
+    .blx-meio { display: none; }
+    .blx-dir-cab { margin-left: auto; }
+}
+@container (max-width: 760px) {
+    .blx-area { grid-template-columns: minmax(0, 1fr); }
+    .blx-lado { grid-template-rows: auto; grid-template-columns: 1fr 1fr; }
+    .blx-arvore { height: auto; max-height: 240px; }
+    .blx-props-cont { max-height: 360px; }
+    .blx-abas, .blx-cena { display: none; }
+    .blx-opc { display: none !important; }
+}
+@container (max-width: 560px) {
+    .blx-lado { grid-template-columns: 1fr; }
+    .blx-menus-topo span:nth-child(n+3) { display: none; }
+    .blx .blx-menus button[data-menu="selecionar"], .blx-cab > .blx-ed:first-child { display: none; }
+    .blx .bl-vista { min-height: 400px; }
+    .blx-gizmo { width: 80px; height: 80px; right: 12px; }
+    .blx-navbtn { top: 126px; right: 36px; }
+    .blx-status span:nth-child(3) { display: none; }
+    .blx-n { width: 206px; }
+    .blx.com-n .blx-gizmo, .blx.com-n .blx-navbtn, .blx.com-n .blx-opcoes-v { display: none; }
+    .blx .blx-somb button, .blx .blx-ico, .blx .blx-selmodo button { width: 23px; }
+    .blx .bl-info { left: 52px; font-size: 11.5px; }
+}
+@container (max-width: 430px) {
+    .blx .blx-menus button[data-menu="objeto"], .blx .blx-menus button[data-menu="visualizar"] { display: none; }
+    .blx-dir-cab .blx-ico { display: none; }
+}
+
+/* teclado flutuante: botão de fechar e estado recolhido */
+.teclado-flutuante p { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.tf-fechar { flex: none; min-height: 30px; padding: 0 12px; border: 1px solid #3a3a3a; border-radius: 6px; background: #1d1d1d; color: #e6e6e6; font: 500 .76rem var(--f-mono); cursor: pointer; }
+.tf-fechar:hover { background: #2c2c2c; }
+.tf-fechar:focus-visible { outline: 2px solid #3ee6f0; outline-offset: 2px; }
+.teclado-flutuante.recolhido { width: auto; padding: 6px 8px; left: auto; right: 16px; transform: translateY(140%); }
+.teclado-flutuante.recolhido.visivel { transform: none; }
+.teclado-flutuante.recolhido .tf-placa, .teclado-flutuante.recolhido .tf-nome { display: none; }
+.teclado-flutuante.recolhido p { margin: 0; }
+.teclado-flutuante.visivel { pointer-events: auto; }
+.blx { container-type: inline-size; }
+
+/* ícones reais do Blender no meio do texto e mouse com o botão indicado */
+.ico-real { display: inline-block; height: 1.7em; width: auto; vertical-align: middle; border-radius: 5px; margin: 0 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .25); }
+img.ico-real[src*="apetrecho"] { height: 2.6em; border-radius: 50%; }
+img.ico-real[src*="sombreamento"] { height: 1.6em; border-radius: 4px; }
+.k-mouse { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.k-mouse svg { width: .72em; height: 1em; flex: none; }
+.ferr-fig { margin: 0 0 14px; }
+.ferr-fig img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid #0c0c0c; }
+.ferr-fig figcaption { margin-top: 6px; font-size: .82rem; color: var(--tinta-2, #666); }
+/* mini Blender: ícones reais */
+.blx .blx-grupo button img { width: 36px; height: 36px; object-fit: cover; display: block; }
+.blx .blx-grupo button { overflow: hidden; }
+.blx .blx-navbtn button { overflow: hidden; padding: 0; }
+.blx .blx-navbtn button img { width: 32px; height: 32px; object-fit: cover; border-radius: 50%; display: block; opacity: .9; }
+
+/* Barra Lateral (N) no arranjo do Blender: rótulo do grupo e linhas X, Y, Z */
+.blx-campos-n { grid-template-columns: 18px minmax(0, 1fr); gap: 1px 4px; }
+.blx-campos-n .blx-n-grupo { grid-column: 1 / -1; text-align: left; margin: 8px 0 3px; color: #e0e0e0; }
+.blx-campos-n .blx-n-grupo:first-child { margin-top: 2px; }
+.blx-campos-n .blx-n-eixo { text-align: left; color: #cfcfcf; }
+.blx-campos-n .blx-campo { text-align: right; }
+.blx-campos-n .blx-n-cheio { grid-column: 1 / -1; margin-top: 4px; }
+
+/* mapa da interface: captura real do Blender com as áreas por cima */
+.mapa-ui { display: block; position: relative; aspect-ratio: 1400 / 860; padding: 0; background: #000; overflow: hidden; border-radius: 10px; }
+.mapa-ui img { display: block; width: 100%; height: 100%; }
+.mapa-ui button { position: absolute; display: block; padding: 0; border: 2px solid transparent; border-radius: 6px; background: transparent !important; writing-mode: horizontal-tb; }
+.mapa-ui button span { position: absolute; left: 4px; top: 4px; padding: 2px 8px; border-radius: 4px; background: var(--bl-azul); color: #fff; font: 600 .72rem var(--f-texto); white-space: nowrap; opacity: 0; transition: opacity .2s; }
+.mapa-ui button { z-index: 2; }
+.mapa-ui button[data-area="vista"] { z-index: 1; } /* a vista fica embaixo: Barra de Ferramentas e Barra Lateral estão dentro dela */
+.mapa-ui button:hover, .mapa-ui button.ativa, .mapa-ui button:focus-visible { border-color: #ffd166; box-shadow: 0 0 0 9999px rgba(0, 0, 0, .35); outline: none; }
+.mapa-ui button.ativa span, .mapa-ui button:hover span, .mapa-ui button:focus-visible span { opacity: 1; }
+.mapa-ui button[data-area="status"] span, .mapa-ui button[data-area="tempo"] span { top: auto; bottom: calc(100% + 4px); }

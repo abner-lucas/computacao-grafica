@@ -23,8 +23,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Instrument+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../style.css?v=2026.11.27x">
-    <link rel="stylesheet" href="tutorial.css?v=2026.11.27w">
+    <link rel="stylesheet" href="../style.css?v=2026.11.27y">
+    <link rel="stylesheet" href="tutorial.css?v=2026.11.27z">
     <script type="importmap">
         { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
     </script>
@@ -78,12 +78,9 @@
 
             <!-- ============ ABERTURA ============ -->
             <section class="tut-abertura">
-                <a class="voltar" href="../">← portal da disciplina</a>
                 <p class="kicker"><span>Tutorial</span><span>Blender <span id="versao-blender">5.2.1 LTS</span></span><span>em português</span></p>
                 <h1>Blender, do primeiro <em>cubo</em> ao arquivo .glb</h1>
                 <p class="lede">Um caminho para quem nunca abriu o Blender: configurar, entender a tela, navegar, transformar, modelar, usar modificadores, dar material, iluminar, renderizar e exportar para a web.</p>
-                <p class="legenda-ui" aria-label="Como ler as instruções"><span><span class="ui">Assim</span> nomes de botões, menus e opções</span><span><code>assim</code> o que se digita e nomes de arquivo</span><span><kbd>G</kbd> teclas</span></p>
-                <p class="nota-fiel">Os nomes de menus, ferramentas e propriedades foram conferidos no próprio Blender 5.2.1 LTS com a interface em português do Brasil. Onde o Blender ainda mostra um termo em inglês, ele aparece em inglês aqui também, porque é isso que você verá na tela. Os modelos de "antes e depois" e as imagens renderizadas foram gerados no Blender.</p>
             </section>
 
             <!-- ============ MINI BLENDER ============ -->
@@ -92,59 +89,209 @@
                     <header class="cabecalho" data-n="▶">
                         <div>
                             <p class="objeto"><span>Laboratório</span></p>
-                            <h2 class="titulo" data-palavras>O Blender dentro da página</h2>
+                            <h2 class="titulo" data-palavras>O Blender</h2>
                         </div>
                         <p class="cabecalho-desc">Clique na vista 3D e use os atalhos de verdade. Os módulos abaixo dizem o que testar aqui.</p>
                     </header>
 
-                    <div class="bl" id="mini-blender" data-modo="objeto">
-                        <div class="bl-topo">
-                            <button type="button" class="bl-modo" data-acao="modo" title="Tab">Modo de objeto</button>
-                            <span class="bl-menus" aria-hidden="true"><span>Visualizar</span><span>Selecionar</span><span>Adicionar</span><span>Objeto</span></span>
-                            <span class="bl-selmodo" role="group" aria-label="Modo de seleção">
-                                <button type="button" data-selmodo="vertices" aria-pressed="true" title="1">Vértices</button>
-                                <button type="button" data-selmodo="arestas" aria-pressed="false" title="2">Arestas</button>
-                                <button type="button" data-selmodo="faces" aria-pressed="false" title="3">Faces</button>
-                            </span>
-                            <span class="bl-direita-topo">
-                                <button type="button" data-acao="raiox" aria-pressed="false" title="Alt+Z">Raio-X</button>
-                                <span class="bl-somb" role="group" aria-label="Sombreamento na janela de exibição">
-                                    <button type="button" data-somb="aramado" aria-pressed="false">Aramado</button>
-                                    <button type="button" data-somb="solido" aria-pressed="true">Sólidos</button>
-                                    <button type="button" data-somb="material" aria-pressed="false">Material Preview</button>
-                                    <button type="button" data-somb="renderizar" aria-pressed="false">Renderizar</button>
-                                </span>
-                            </span>
+                    <!-- Mini Blender: réplica simplificada da tela inicial do Blender (Layout), com rótulos conferidos no Blender real em pt_BR.
+                         Só a vista 3D, o Esquematizador, as Propriedades do objeto e a Barra Lateral (N) funcionam; o resto é cenário. -->
+                    <div class="bl blx" id="mini-blender" data-modo="objeto">
+                        <svg class="blx-simbolos" aria-hidden="true" focusable="false">
+                            <defs>
+                                <radialGradient id="bi-grad" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#9a9a9a"/><stop offset="1" stop-color="#2a2a2a"/></radialGradient>
+                                <symbol id="bi-logo" viewBox="0 0 16 16"><circle cx="9" cy="9" r="4.6" fill="none" stroke="#e87d0d" stroke-width="2.2"/><circle cx="9" cy="9" r="1.7" fill="#4b7bd1"/><path d="M1.5 6.5h5M3 3.8h4.5" stroke="#e87d0d" stroke-width="1.8" stroke-linecap="round"/></symbol>
+                                <symbol id="bi-vista3d" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.2"/><ellipse cx="8" cy="8" rx="5.5" ry="2" fill="none" stroke="currentColor"/><path d="M8 2.5v11" stroke="currentColor"/></symbol>
+                                <symbol id="bi-objeto" viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="5.5" y="5.5" width="5" height="5" fill="#f5a345"/></symbol>
+                                <symbol id="bi-edicao" viewBox="0 0 16 16"><path d="M3 12 8 3l5 9z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="3" r="1.6" fill="#f5a345"/><circle cx="3" cy="12" r="1.6" fill="currentColor"/><circle cx="13" cy="12" r="1.6" fill="currentColor"/></symbol>
+                                <symbol id="bi-vert" viewBox="0 0 16 16"><rect x="3" y="5" width="8" height="8" fill="none" stroke="currentColor"/><circle cx="11" cy="5" r="2.2" fill="currentColor"/></symbol>
+                                <symbol id="bi-aresta" viewBox="0 0 16 16"><rect x="3" y="5" width="8" height="8" fill="none" stroke="currentColor" stroke-opacity=".5"/><path d="M3 5h8" stroke="currentColor" stroke-width="2.4"/></symbol>
+                                <symbol id="bi-face" viewBox="0 0 16 16"><rect x="3" y="5" width="8" height="8" fill="currentColor" fill-opacity=".85"/></symbol>
+                                <symbol id="bi-orient" viewBox="0 0 16 16"><path d="M3 13V4M3 13h9M3 13l6-6" stroke="currentColor" stroke-width="1.3" fill="none"/></symbol>
+                                <symbol id="bi-pivo" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></symbol>
+                                <symbol id="bi-ima" viewBox="0 0 16 16"><path d="M4 3v5a4 4 0 0 0 8 0V3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4 3v2M12 3v2" stroke="#d94d4d" stroke-width="2.2"/></symbol>
+                                <symbol id="bi-grade-ima" viewBox="0 0 16 16"><path d="M2 5h12M2 8h12M2 11h12M5 2v12M8 2v12M11 2v12" stroke="currentColor" stroke-opacity=".7"/></symbol>
+                                <symbol id="bi-prop" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor"/><circle cx="8" cy="8" r="2" fill="currentColor"/></symbol>
+                                <symbol id="bi-olho" viewBox="0 0 16 16"><path d="M1.5 8S4 3.8 8 3.8 14.5 8 14.5 8 12 12.2 8 12.2 1.5 8 1.5 8z" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="2.2" fill="currentColor"/></symbol>
+                                <symbol id="bi-olho-f" viewBox="0 0 16 16"><path d="M2 7.5Q8 12 14 7.5M4 10l-1 1.6M8 11.3v1.8M12 10l1 1.6" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+                                <symbol id="bi-apetrecho" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12M8 2l-2 2M8 2l2 2M14 8l-2-2M14 8l-2 2" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+                                <symbol id="bi-sobrep" viewBox="0 0 16 16"><circle cx="6" cy="8" r="4" fill="none" stroke="currentColor"/><circle cx="10" cy="8" r="4" fill="currentColor" fill-opacity=".55"/></symbol>
+                                <symbol id="bi-raiox" viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="7" height="7" fill="none" stroke="currentColor"/><rect x="6.5" y="6.5" width="7" height="7" fill="currentColor" fill-opacity=".45" stroke="currentColor"/></symbol>
+                                <symbol id="bi-s-ara" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.1"/><ellipse cx="8" cy="8" rx="6" ry="2.3" fill="none" stroke="currentColor"/><ellipse cx="8" cy="8" rx="2.3" ry="6" fill="none" stroke="currentColor"/></symbol>
+                                <symbol id="bi-s-sol" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="currentColor"/></symbol>
+                                <symbol id="bi-s-mat" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/><path d="M2.6 5.5h5.4M2.2 8.5h5.8M3 11.5h5" stroke="currentColor" stroke-opacity=".6"/></symbol>
+                                <symbol id="bi-s-ren" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="url(#bi-grad)"/></symbol>
+                                <symbol id="bi-t-sel" viewBox="0 0 24 24"><rect x="3" y="3" width="13" height="13" fill="none" stroke="currentColor" stroke-dasharray="2 2"/><path d="M11 10l9 4-4 1.3L14.6 20z" fill="currentColor"/></symbol>
+                                <symbol id="bi-t-cursor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3.4 3.4"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#e04a4a" stroke-width="1.6" stroke-dasharray="3.4 3.4" stroke-dashoffset="3.4"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5" stroke="currentColor" stroke-width="1.4"/></symbol>
+                                <symbol id="bi-t-mover" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="1.7"/><path d="M12 2l-3 3.5h6zM12 22l-3-3.5h6zM2 12l3.5-3v6zM22 12l-3.5-3v6z" fill="currentColor"/></symbol>
+                                <symbol id="bi-t-rot" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.1-5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19.5 3.5v5h-5z" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></symbol>
+                                <symbol id="bi-t-esc" viewBox="0 0 24 24"><rect x="3.5" y="9.5" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14l9-9" stroke="currentColor" stroke-width="1.7"/><path d="M20.5 3.5v6l-6-6z" fill="currentColor"/></symbol>
+                                <symbol id="bi-t-transf" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 2v20M2 12h20" stroke="currentColor" stroke-width="1.4"/><rect x="17.5" y="2.5" width="4" height="4" fill="currentColor"/></symbol>
+                                <symbol id="bi-t-anotar" viewBox="0 0 24 24"><path d="M5 19l1-4L16 5l3 3L9 18z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14 7l3 3" stroke="currentColor" stroke-width="1.6"/><path d="M3 22c3-2 5 1 8-1" fill="none" stroke="#4fb4e8" stroke-width="1.6"/></symbol>
+                                <symbol id="bi-t-medir" viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2" stroke="currentColor" stroke-width="1.4"/></symbol>
+                                <symbol id="bi-t-cubo" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M19 15v6M16 18h6" stroke="#f5f5f5" stroke-width="1.8"/></symbol>
+                                <symbol id="bi-lupa" viewBox="0 0 16 16"><circle cx="6.8" cy="6.8" r="4.3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 10l4 4" stroke="currentColor" stroke-width="2"/></symbol>
+                                <symbol id="bi-mao" viewBox="0 0 16 16"><path d="M5 9V4.2a1 1 0 0 1 2 0V8m0-4.8V3a1 1 0 0 1 2 0v5m0-4a1 1 0 0 1 2 0v4.5m0-3a1 1 0 0 1 2 0V10c0 3-2 4.5-4.5 4.5S5.2 13.4 4 11.6L2.6 9.4a1 1 0 0 1 1.6-1.2L5 9" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></symbol>
+                                <symbol id="bi-camera" viewBox="0 0 16 16"><rect x="1.5" y="5" width="9" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 7.5l4-2v6l-4-2" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="4" cy="3.4" r="1.6" fill="none" stroke="currentColor"/><circle cx="8" cy="3.4" r="1.6" fill="none" stroke="currentColor"/></symbol>
+                                <symbol id="bi-grade" viewBox="0 0 16 16"><path d="M2 12l3-8h6l3 8z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M3.1 9h9.8M4.2 6.5h7.6M6.5 4l-1 8M9.5 4l1 8" stroke="currentColor" stroke-width=".9"/></symbol>
+                                <symbol id="bi-mouse-e" viewBox="0 0 12 16"><rect x="1" y="1" width="10" height="14" rx="5" fill="none" stroke="currentColor"/><path d="M6 1.2A4.8 4.8 0 0 0 1.2 6V7H6z" fill="currentColor"/></symbol>
+                                <symbol id="bi-mouse-m" viewBox="0 0 12 16"><rect x="1" y="1" width="10" height="14" rx="5" fill="none" stroke="currentColor"/><rect x="4.8" y="3" width="2.4" height="4" rx="1.2" fill="currentColor"/></symbol>
+                                <symbol id="bi-mouse-d" viewBox="0 0 12 16"><rect x="1" y="1" width="10" height="14" rx="5" fill="none" stroke="currentColor"/><path d="M6 1.2A4.8 4.8 0 0 1 10.8 6V7H6z" fill="currentColor"/></symbol>
+                                <symbol id="bi-colecao" viewBox="0 0 16 16"><rect x="2" y="4" width="12" height="9.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2 6.5h12M4.5 2.5h7" stroke="currentColor" stroke-width="1.3"/></symbol>
+                                <symbol id="bi-o-camera" viewBox="0 0 16 16"><rect x="1.5" y="5.5" width="8.5" height="6.5" rx="1" fill="#d9883a"/><path d="M10 8l4.5-2.3v7L10 10.5z" fill="#d9883a"/><circle cx="4" cy="3.6" r="1.7" fill="#d9883a"/><circle cx="7.6" cy="3.6" r="1.7" fill="#d9883a"/></symbol>
+                                <symbol id="bi-o-malha" viewBox="0 0 16 16"><path d="M2.5 3.5h11L8 13.5z" fill="none" stroke="#d9883a" stroke-width="1.6" stroke-linejoin="round"/><circle cx="2.5" cy="3.5" r="1.5" fill="#d9883a"/><circle cx="13.5" cy="3.5" r="1.5" fill="#d9883a"/><circle cx="8" cy="13.5" r="1.5" fill="#d9883a"/></symbol>
+                                <symbol id="bi-o-luz" viewBox="0 0 16 16"><circle cx="8" cy="6.5" r="4.3" fill="#d9883a"/><rect x="6" y="11" width="4" height="3" rx=".8" fill="#d9883a"/></symbol>
+                                <symbol id="bi-d-camera" viewBox="0 0 16 16"><rect x="2" y="4" width="12" height="8.5" rx="2" fill="#2a8d6a"/><circle cx="8" cy="8.2" r="2.4" fill="#151515"/></symbol>
+                                <symbol id="bi-d-malha" viewBox="0 0 16 16"><path d="M2.5 3.5h11L8 13.5z" fill="none" stroke="#45bf8c" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+                                <symbol id="bi-d-luz" viewBox="0 0 16 16"><circle cx="8" cy="7" r="4.3" fill="none" stroke="#45bf8c" stroke-width="1.5"/><path d="M6 13.5h4" stroke="#45bf8c" stroke-width="1.5"/></symbol>
+                                <symbol id="bi-render" viewBox="0 0 16 16"><rect x="1.5" y="5" width="10" height="7.5" rx="1" fill="currentColor"/><path d="M11.5 7.5l3-1.5v5l-3-1.5z" fill="currentColor"/><circle cx="4.2" cy="3" r="1.5" fill="currentColor"/><circle cx="8" cy="3" r="1.5" fill="currentColor"/></symbol>
+                                <symbol id="bi-marcado" viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="2.5" fill="#e6e6e6"/><path d="M4.6 8.2l2.3 2.3 4.6-4.8" fill="none" stroke="#1f1f1f" stroke-width="1.8"/></symbol>
+                                <symbol id="bi-filtro" viewBox="0 0 16 16"><path d="M2 3h12l-4.6 5.5V13l-2.8 1.3V8.5z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></symbol>
+                                <symbol id="bi-alfinete" viewBox="0 0 16 16"><path d="M9.5 2l4.5 4.5-2 .5-2.5 2.5.3 3-1.3 1.3L4.2 9.5l1.3-1.3 3 .3L11 6z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><path d="M5.5 10.5L2 14" stroke="currentColor" stroke-width="1.2"/></symbol>
+                                <symbol id="bi-cadeado" viewBox="0 0 16 16"><rect x="3.5" y="7.5" width="9" height="6.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M5.5 7.5V5a2.5 2.5 0 0 1 5 0" fill="none" stroke="currentColor" stroke-width="1.1"/></symbol>
+                                <symbol id="bi-p-ferr" viewBox="0 0 16 16"><path d="M10.5 2a3.5 3.5 0 0 0-3.3 4.6L2.5 11.3a1.5 1.5 0 0 0 2.2 2.2l4.7-4.7A3.5 3.5 0 0 0 14 5.5l-2 2-2-.5-.5-2 2-2a3.5 3.5 0 0 0-1-.1z" fill="#c7c7c7"/></symbol>
+                                <symbol id="bi-p-render" viewBox="0 0 16 16"><path d="M2 4h9v7H2z" fill="#c7c7c7"/><path d="M11 6.5l3.5-2v6l-3.5-2z" fill="#c7c7c7"/><path d="M4 13h5" stroke="#c7c7c7" stroke-width="1.6"/></symbol>
+                                <symbol id="bi-p-saida" viewBox="0 0 16 16"><rect x="2" y="6" width="12" height="6" rx="1" fill="#c7c7c7"/><rect x="4.5" y="2.5" width="7" height="4" fill="none" stroke="#c7c7c7" stroke-width="1.2"/><rect x="4.5" y="10" width="7" height="4" fill="#5c5c5c" stroke="#c7c7c7"/></symbol>
+                                <symbol id="bi-p-camada" viewBox="0 0 16 16"><rect x="4" y="2" width="10" height="8" fill="none" stroke="#c7c7c7" stroke-width="1.2"/><rect x="2" y="5" width="10" height="9" fill="#c7c7c7"/></symbol>
+                                <symbol id="bi-p-cena" viewBox="0 0 16 16"><path d="M2 13l3.5-9L9 13z" fill="#c7c7c7"/><circle cx="11.5" cy="10" r="3" fill="#c7c7c7"/></symbol>
+                                <symbol id="bi-p-mundo" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="#d44c4c"/><path d="M3 6c3 1 5-2 7 0s3 3 3 3M5 12c1-2 4-1 4-3" fill="none" stroke="#7a1f1f" stroke-width="1.2"/></symbol>
+                                <symbol id="bi-p-col" viewBox="0 0 16 16"><rect x="2" y="4" width="12" height="9.5" rx="1" fill="#e6e6e6"/><path d="M2 6.6h12" stroke="#2b2b2b" stroke-width="1.2"/></symbol>
+                                <symbol id="bi-p-obj" viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="11" height="11" rx="1" fill="#f0a040"/><rect x="5.5" y="5.5" width="5" height="5" fill="#7a4a10"/></symbol>
+                                <symbol id="bi-p-mod" viewBox="0 0 16 16"><path d="M10.5 2a3.5 3.5 0 0 0-3.3 4.6L2.5 11.3a1.5 1.5 0 0 0 2.2 2.2l4.7-4.7A3.5 3.5 0 0 0 14 5.5l-2 2-2-.5-.5-2 2-2a3.5 3.5 0 0 0-1-.1z" fill="#5aa1e8"/></symbol>
+                                <symbol id="bi-p-part" viewBox="0 0 16 16"><circle cx="4" cy="11" r="2" fill="#5aa1e8"/><circle cx="9" cy="5" r="2" fill="#5aa1e8"/><circle cx="12.5" cy="11.5" r="1.5" fill="#5aa1e8"/><path d="M4 11l5-6 3.5 6.5" fill="none" stroke="#5aa1e8"/></symbol>
+                                <symbol id="bi-p-fis" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.5" fill="#5aa1e8"/><ellipse cx="8" cy="8" rx="6.5" ry="3" fill="none" stroke="#5aa1e8" stroke-width="1.2" transform="rotate(-30 8 8)"/></symbol>
+                                <symbol id="bi-p-rest" viewBox="0 0 16 16"><rect x="1.5" y="6" width="7" height="4" rx="2" fill="none" stroke="#5aa1e8" stroke-width="1.6"/><rect x="7.5" y="6" width="7" height="4" rx="2" fill="none" stroke="#5aa1e8" stroke-width="1.6"/></symbol>
+                                <symbol id="bi-p-dados" viewBox="0 0 16 16"><path d="M2.5 3.5h11L8 13.5z" fill="none" stroke="#45bf8c" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+                                <symbol id="bi-p-mat" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="#d44c4c"/><circle cx="6" cy="6" r="2" fill="#f2a1a1"/></symbol>
+                            </defs>
+                        </svg>
+
+                        <!-- barra superior: menus e espaços de trabalho (cenário) -->
+                        <div class="blx-barra" aria-hidden="true">
+                            <svg class="blx-logo"><use href="#bi-logo"/></svg>
+                            <span class="blx-menus-topo"><span>Arquivo</span><span>Editar</span><span>Renderizar</span><span>Janela</span><span>Ajuda</span></span>
+                            <span class="blx-abas"><span class="ativa">Layout</span><span>Modeling</span><span>Sculpting</span><span>UV Editing</span><span>Texture Paint</span><span>Shading</span><span>Animation</span><span>Rendering</span><span>Compositing</span><span>Geometry Nodes</span><span>Scripting</span><span>+</span></span>
+                            <span class="blx-cena"><span>Scene</span><span>ViewLayer</span></span>
                         </div>
-                        <div class="bl-corpo">
-                            <div class="bl-ferr" role="toolbar" aria-label="Barra de Ferramentas">
-                                <button type="button" data-ferr="G" title="Mover (G)">Mover</button>
-                                <button type="button" data-ferr="R" title="Rotacionar (R)">Rotacionar</button>
-                                <button type="button" data-ferr="S" title="Redimensionar (S)">Redimensionar</button>
-                            </div>
-                            <div class="bl-vista" tabindex="0" role="application" aria-label="Janela de exibição 3D. Clique e use os atalhos do Blender: G, R, S, X, Y, Z, Tab, Shift+A, Ctrl+A, teclado numérico.">
-                                <canvas class="bl-canvas"></canvas>
-                                <pre class="bl-info" aria-hidden="true"></pre>
-                                <div class="bl-nav" aria-label="Navegação">
-                                    <button type="button" data-nav="orbita" title="Arraste para orbitar">órbita</button>
-                                    <button type="button" data-nav="zoom" title="Arraste para ampliar">ampliar</button>
-                                    <button type="button" data-nav="pan" title="Arraste para deslocar">panorama</button>
-                                    <button type="button" data-acao="orto" title="Num 5">persp/orto</button>
+
+                        <div class="blx-area">
+                            <!-- área da Janela de exibição 3D -->
+                            <div class="blx-v">
+                                <div class="blx-cab">
+                                    <span class="blx-ed" aria-hidden="true"><svg><use href="#bi-vista3d"/></svg><i>▾</i></span>
+                                    <button type="button" class="bl-modo blx-drop" data-acao="modo" title="Modo de interação (Tab alterna Modo de objeto e Modo de edição)"><svg aria-hidden="true"><use href="#bi-objeto"/></svg><span>Modo de objeto</span><i aria-hidden="true">▾</i></button>
+                                    <span class="bl-selmodo blx-selmodo" role="group" aria-label="Modo de seleção">
+                                        <button type="button" data-selmodo="vertices" aria-pressed="true" title="Vértices (1)"><svg aria-hidden="true"><use href="#bi-vert"/></svg><span class="sr">Vértices</span></button>
+                                        <button type="button" data-selmodo="arestas" aria-pressed="false" title="Arestas (2)"><svg aria-hidden="true"><use href="#bi-aresta"/></svg><span class="sr">Arestas</span></button>
+                                        <button type="button" data-selmodo="faces" aria-pressed="false" title="Faces (3)"><svg aria-hidden="true"><use href="#bi-face"/></svg><span class="sr">Faces</span></button>
+                                    </span>
+                                    <span class="blx-menus">
+                                        <button type="button" data-menu="visualizar">Visualizar</button>
+                                        <button type="button" data-menu="selecionar">Selecionar</button>
+                                        <button type="button" data-menu="adicionar">Adicionar</button>
+                                        <button type="button" data-menu="objeto">Objeto</button>
+                                    </span>
+                                    <span class="blx-meio" aria-hidden="true">
+                                        <span class="blx-falso blx-largo"><svg><use href="#bi-orient"/></svg>Global<i>▾</i></span>
+                                        <span class="blx-falso"><svg><use href="#bi-pivo"/></svg><i>▾</i></span>
+                                        <span class="blx-falso"><svg><use href="#bi-ima"/></svg><svg><use href="#bi-grade-ima"/></svg><i>▾</i></span>
+                                        <span class="blx-falso"><svg><use href="#bi-prop"/></svg></span>
+                                    </span>
+                                    <span class="blx-dir-cab">
+                                        <span class="blx-falso blx-opc" aria-hidden="true"><svg><use href="#bi-olho"/></svg><i>▾</i></span>
+                                        <span class="blx-falso blx-opc ligado" aria-hidden="true"><svg><use href="#bi-apetrecho"/></svg><i>▾</i></span>
+                                        <span class="blx-falso blx-opc ligado" aria-hidden="true"><svg><use href="#bi-sobrep"/></svg><i>▾</i></span>
+                                        <button type="button" class="blx-ico" data-acao="raiox" aria-pressed="false" title="Ligar Raio-X (Alt+Z)"><svg aria-hidden="true"><use href="#bi-raiox"/></svg><span class="sr">Raio-X</span></button>
+                                        <span class="bl-somb blx-somb" role="group" aria-label="Sombreamento na janela de exibição">
+                                            <button type="button" data-somb="aramado" aria-pressed="false" title="Aramado"><svg aria-hidden="true"><use href="#bi-s-ara"/></svg><span class="sr">Aramado</span></button>
+                                            <button type="button" data-somb="solido" aria-pressed="true" title="Sólidos"><svg aria-hidden="true"><use href="#bi-s-sol"/></svg><span class="sr">Sólidos</span></button>
+                                            <button type="button" data-somb="material" aria-pressed="false" title="Material Preview"><svg aria-hidden="true"><use href="#bi-s-mat"/></svg><span class="sr">Material Preview</span></button>
+                                            <button type="button" data-somb="renderizar" aria-pressed="false" title="Renderizar"><svg aria-hidden="true"><use href="#bi-s-ren"/></svg><span class="sr">Renderizar</span></button>
+                                        </span>
+                                        <i class="blx-seta" aria-hidden="true">▾</i>
+                                    </span>
                                 </div>
-                                <div class="bl-vistas" aria-label="Pontos de vista">
-                                    <button type="button" data-vista="frente" title="Num 1">Frente</button>
-                                    <button type="button" data-vista="direita" title="Num 3">Direita</button>
-                                    <button type="button" data-vista="topo" title="Num 7">Topo</button>
+
+                                <div class="bl-vista" tabindex="0" role="application" aria-label="Janela de exibição 3D. Clique e use os atalhos do Blender: G, R, S, X, Y, Z, Tab, Shift+A, Ctrl+A, N, teclado numérico.">
+                                    <canvas class="bl-canvas"></canvas>
+                                    <pre class="bl-info" aria-hidden="true"></pre>
+                                    <span class="blx-caixamodos" aria-hidden="true"><b></b><i></i><i></i><i></i><i></i></span>
+                                    <span class="blx-opcoes-v" aria-hidden="true">Opções <i>▾</i></span>
+
+                                    <div class="bl-ferr blx-ferr" role="toolbar" aria-label="Barra de Ferramentas">
+                                        <span class="blx-grupo"><button type="button" class="ativo" data-ferr="sel" title="Caixa de Seleção (W)"><img src="renders/ui/f-selecionar-ativa.png" alt="" data-ico="selecionar" width="48" height="42"><span class="sr">Caixa de Seleção</span></button></span>
+                                        <span class="blx-grupo"><button type="button" data-ferr-falsa="Cursor" title="Cursor (no mini Blender: Shift + botão direito no chão)"><img src="renders/ui/f-cursor.png" alt="" data-ico="cursor" width="48" height="42"><span class="sr">Cursor</span></button></span>
+                                        <span class="blx-grupo">
+                                            <button type="button" data-ferr="G" title="Mover (G)"><img src="renders/ui/f-mover.png" alt="" data-ico="mover" width="48" height="42"><span class="sr">Mover</span></button>
+                                            <button type="button" data-ferr="R" title="Rotacionar (R)"><img src="renders/ui/f-rotacionar.png" alt="" data-ico="rotacionar" width="48" height="42"><span class="sr">Rotacionar</span></button>
+                                            <button type="button" data-ferr="S" title="Redimensionar (S)"><img src="renders/ui/f-redimensionar.png" alt="" data-ico="redimensionar" width="48" height="42"><span class="sr">Redimensionar</span></button>
+                                            <button type="button" data-ferr="T" title="Transformações"><img src="renders/ui/f-transformar.png" alt="" data-ico="transformar" width="48" height="42"><span class="sr">Transformações</span></button>
+                                        </span>
+                                        <span class="blx-grupo">
+                                            <button type="button" data-ferr-falsa="Anotar" title="Anotar"><img src="renders/ui/f-anotar.png" alt="" data-ico="anotar" width="48" height="42"><span class="sr">Anotar</span></button>
+                                            <button type="button" data-ferr-falsa="Medida" title="Medida"><img src="renders/ui/f-medida.png" alt="" data-ico="medida" width="48" height="42"><span class="sr">Medida</span></button>
+                                        </span>
+                                        <span class="blx-grupo"><button type="button" data-ferr-falsa="Adicionar cubo" title="Adicionar cubo (no mini Blender: Shift+A)"><img src="renders/ui/f-cubo.png" alt="" data-ico="cubo" width="48" height="42"><span class="sr">Adicionar cubo</span></button></span>
+                                    </div>
+
+                                    <canvas class="blx-gizmo" title="Arraste para orbitar · clique num eixo para olhar daquele lado" aria-label="Apetrecho de navegação"></canvas>
+                                    <div class="blx-navbtn">
+                                        <button type="button" data-nav="zoom" title="Ampliar: arraste para cima ou para baixo"><img src="renders/ui/nav-lupa.png" alt="" width="36" height="36"><span class="sr">Ampliar</span></button>
+                                        <button type="button" data-nav="pan" title="Panorama: arraste para deslocar a vista"><img src="renders/ui/nav-mao.png" alt="" width="36" height="36"><span class="sr">Panorama</span></button>
+                                        <button type="button" data-acao="camera" title="Alterna a vista da câmera (Num 0)"><img src="renders/ui/nav-camera.png" alt="" width="36" height="36"><span class="sr">Câmera</span></button>
+                                        <button type="button" data-acao="orto" title="Perspectiva/Ortográfico (Num 5)"><img src="renders/ui/nav-grade.png" alt="" width="36" height="36"><span class="sr">Perspectiva/Ortográfico</span></button>
+                                    </div>
+                                    <button type="button" class="blx-abre-n" data-acao="lateral" title="Barra Lateral (N)">‹<span class="sr">Barra Lateral</span></button>
+
+                                    <!-- Barra Lateral (N): aba Item -->
+                                    <aside class="blx-n" aria-label="Barra Lateral">
+                                        <div class="bl-n"></div>
+                                        <span class="blx-n-abas" aria-hidden="true"><b>Item</b><span>Ferramentas</span><span>Visualizar</span><span>Animação</span></span>
+                                    </aside>
+
+                                    <div class="bl-menu" hidden></div>
+                                    <div class="bl-f9" hidden></div>
                                 </div>
-                                <div class="bl-menu" hidden></div>
-                                <div class="bl-f9" hidden></div>
                             </div>
-                            <div class="bl-lado">
-                                <div class="bl-n" aria-live="off"></div>
-                                <div class="bl-outliner"><p>Esquematizador · Coleção</p><ul></ul></div>
+
+                            <!-- coluna da direita: Esquematizador em cima, Propriedades embaixo -->
+                            <div class="blx-lado">
+                                <div class="blx-outl bl-outliner">
+                                    <div class="blx-cab blx-cab2" aria-hidden="true">
+                                        <span class="blx-ed"><svg><use href="#bi-colecao"/></svg><i>▾</i></span>
+                                        <span class="blx-ed"><svg><use href="#bi-p-camada"/></svg><i>▾</i></span>
+                                        <span class="blx-busca"><svg><use href="#bi-lupa"/></svg>Search</span>
+                                        <span class="blx-ed"><svg><use href="#bi-filtro"/></svg><i>▾</i></span>
+                                    </div>
+                                    <ul class="blx-arvore" aria-label="Esquematizador"></ul>
+                                </div>
+                                <div class="blx-props">
+                                    <div class="blx-cab blx-cab2" aria-hidden="true">
+                                        <span class="blx-ed"><svg><use href="#bi-p-ferr"/></svg><i>▾</i></span>
+                                        <span class="blx-busca"><svg><use href="#bi-lupa"/></svg>Search</span>
+                                        <i class="blx-seta">▾</i>
+                                    </div>
+                                    <div class="blx-props-corpo">
+                                        <span class="blx-abasv" aria-hidden="true">
+                                            <svg><use href="#bi-p-ferr"/></svg><b></b>
+                                            <svg><use href="#bi-p-render"/></svg><svg><use href="#bi-p-saida"/></svg><svg><use href="#bi-p-camada"/></svg><svg><use href="#bi-p-cena"/></svg><svg><use href="#bi-p-mundo"/></svg><b></b>
+                                            <svg><use href="#bi-p-col"/></svg><b></b>
+                                            <svg class="ativa"><use href="#bi-p-obj"/></svg><svg><use href="#bi-p-mod"/></svg><svg><use href="#bi-p-part"/></svg><svg><use href="#bi-p-fis"/></svg><svg><use href="#bi-p-rest"/></svg><svg><use href="#bi-p-dados"/></svg><svg><use href="#bi-p-mat"/></svg>
+                                        </span>
+                                        <div class="blx-props-cont" aria-label="Propriedades do objeto"></div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <p class="bl-status" aria-live="polite">Clique na vista 3D para começar. Arraste com o botão do meio (ou use os botões órbita, ampliar e panorama).</p>
+
+                        <!-- Barra de Status -->
+                        <div class="blx-status" aria-hidden="true">
+                            <span><svg><use href="#bi-mouse-e"/></svg>Selecionar</span>
+                            <span><svg><use href="#bi-mouse-m"/></svg>Rotacionar visualização</span>
+                            <span><svg><use href="#bi-mouse-d"/></svg>Opções</span>
+                        </div>
+
+                        <p class="bl-status" aria-live="polite">Clique na vista 3D para começar. Para girar a vista: aperte a roda do mouse e arraste, ou arraste as bolinhas X, Y, Z no canto superior direito (a lupa amplia e a mão desloca).</p>
                         <div class="bl-opcoes">
                             <button type="button" data-acao="numpad" aria-pressed="false">Emular teclado numérico</button>
                             <button type="button" data-acao="emular3" aria-pressed="false">Emular mouse de 3 botões</button>
@@ -173,7 +320,7 @@
                             <li>Na coluna da esquerda, fique em <span class="ui">Interface</span> e role até o painel <span class="ui">Language</span> (ele continua com esse nome mesmo em português).</li>
                             <li>Em <span class="ui">Language</span>, escolha <span class="ui">Portuguese (Brazil) - Português brasileiro</span>.</li>
                             <li>Em <span class="ui">Translate</span>, deixe marcados <span class="ui">Interface</span> e <span class="ui">Tooltips</span> (dicas). <span class="ui">New Data</span> traduz o nome de objetos novos (um cubo novo se chama <code>Cubo</code>): é opcional.</li>
-                            <li>Feche a janela. As preferências são salvas sozinhas; se não forem, use o menu de três linhas no canto de baixo da janela de Preferências → <span class="ui">Save Preferences</span>.</li>
+                            <li>Feche a janela. As preferências são salvas sozinhas; se não forem, use o botão de três linhas (<b>☰</b>) no canto de baixo, à esquerda, da janela de Preferências → <span class="ui">Save Preferences</span>.</li>
                         </ol>
                         <!-- Réplica interativa do painel de Preferências -->
                         <div class="prefs" id="prefs" aria-label="Simulação do painel de Preferências">
@@ -204,7 +351,7 @@
                     <h3 class="sub">Notebook sem teclado numérico ou sem botão do meio?</h3>
                     <div class="tabela-limpa">
                         <div><b>Emular teclado numérico</b><span><span class="ui">Preferências</span> → <span class="ui">Entrada</span> → <span class="ui">Teclado</span>. As teclas 1 a 0 de cima passam a agir como as do teclado numérico (vistas Frente, Direita, Topo…). Atenção: com isso ligado, 1, 2 e 3 deixam de trocar Vértices/Arestas/Faces no Modo de edição; use os botões do cabeçalho.</span></div>
-                        <div><b>Emular mouse de 3 botões</b><span><span class="ui">Preferências</span> → <span class="ui">Entrada</span> → <span class="ui">Mouse</span>. Alt + botão esquerdo passa a fazer o papel do botão do meio (órbita); com Shift junto, desloca a vista.</span></div>
+                        <div><b>Emular mouse de 3 botões</b><span><span class="ui">Preferências</span> → <span class="ui">Entrada</span> → <span class="ui">Mouse</span>. <kbd>Alt</kbd>+<kbd class="k-mouse"><svg aria-hidden="true"><use href="#bi-mouse-e"/></svg>botão esquerdo</kbd> passa a fazer o papel do botão do meio do mouse (apertar a roda): gira a vista. Com <kbd>Shift</kbd> junto, desloca.</span></div>
                         <div><b>Teste agora</b><span>Os dois botões aparecem embaixo do <a href="#mini">mini Blender</a>. Ligue e use os números de cima para mudar a vista.</span></div>
                     </div>
                     <button type="button" class="concluir" data-concluir="m0">Marcar como concluído</button>
@@ -224,21 +371,22 @@
                         <p class="cabecalho-desc">Passe o ponteiro (ou toque) em cada parte do mapa para ver o nome que o Blender usa e para que serve.</p>
                     </header>
                     <div class="dupla">
-                        <div class="mapa-ui" id="mapa-ui" role="group" aria-label="Mapa da interface do Blender">
-                            <button type="button" class="r-topo" data-area="topo">Barra superior · menus e espaços de trabalho</button>
-                            <button type="button" class="r-ferr" data-area="ferr">Barra de Ferramentas</button>
-                            <button type="button" class="r-vista" data-area="vista">Janela de Exibição 3D</button>
-                            <button type="button" class="r-lateral" data-area="lateral">Barra Lateral</button>
-                            <button type="button" class="r-outliner" data-area="outliner">Esquematizador</button>
-                            <button type="button" class="r-props" data-area="props">Propriedades</button>
-                            <button type="button" class="r-tempo" data-area="tempo">Linha do tempo</button>
-                            <button type="button" class="r-status" data-area="status">Barra de Status</button>
+                        <div class="mapa-ui" id="mapa-ui" role="group" aria-label="Mapa da interface do Blender sobre uma captura real do Blender 5.2">
+                            <img src="renders/interface-blender.webp?v=1" alt="Janela do Blender 5.2 em português, espaço Layout, com o cubo selecionado e a Barra Lateral aberta" width="1400" height="860">
+                            <button type="button" data-area="vista" style="left:0.14%;top:3.84%;width:81.93%;height:85.81%"><span>Janela de Exibição 3D</span></button>
+                            <button type="button" data-area="ferr" style="left:0.29%;top:7.67%;width:4.29%;height:54.65%"><span>Barra de Ferramentas</span></button>
+                            <button type="button" data-area="lateral" style="left:57.57%;top:7.67%;width:24.50%;height:56.51%"><span>Barra Lateral</span></button>
+                            <button type="button" data-area="topo" style="left:0.00%;top:0.00%;width:100.00%;height:3.84%"><span>Barra superior</span></button>
+                            <button type="button" data-area="outliner" style="left:82.29%;top:3.84%;width:17.57%;height:16.98%"><span>Esquematizador</span></button>
+                            <button type="button" data-area="props" style="left:82.29%;top:21.16%;width:17.57%;height:75.47%"><span>Propriedades</span></button>
+                            <button type="button" data-area="tempo" style="left:0.14%;top:90.00%;width:81.93%;height:6.63%"><span>Linha do tempo</span></button>
+                            <button type="button" data-area="status" style="left:0.00%;top:96.63%;width:100.00%;height:3.37%"><span>Barra de Status</span></button>
                         </div>
                         <div class="mapa-texto" id="mapa-texto" aria-live="polite"></div>
                     </div>
                     <h3 class="sub">Áreas e espaços de trabalho</h3>
                     <div class="tabela-limpa">
-                        <div><b>Trocar o que uma área mostra</b><span>Todo pedaço da tela é uma área com um <span class="ui">Tipo de editor</span> (o primeiro botão do cabeçalho dela). Troque para transformar a Linha do tempo em outro editor, por exemplo.</span></div>
+                        <div><b>Trocar o que uma área mostra</b><span>Todo pedaço da tela é uma área com um <span class="ui">Tipo de editor</span> (o primeiro botão à esquerda do cabeçalho dela: um desenho pequeno do editor e uma setinha ▾). Troque para transformar a Linha do tempo em outro editor, por exemplo.</span></div>
                         <div><b>Dividir e juntar áreas</b><span>Arraste a partir de um canto da área para dentro dela para dividir (<span class="ui">Split Area</span>); arraste para a área vizinha para juntar (<span class="ui">Join Areas</span>). Esses dois nomes ainda aparecem em inglês.</span></div>
                         <div><b>Espaços de trabalho</b><span>As abas no topo (<span class="ui">Layout</span>, <span class="ui">Modeling</span>, <span class="ui">Sculpting</span>, <span class="ui">Shading</span>, <span class="ui">Rendering</span>…) são arranjos prontos de áreas para cada tarefa. Os nomes das abas podem continuar em inglês, porque vêm do arquivo inicial.</span></div>
                         <div><b>Os atalhos valem onde está o ponteiro</b><span>Com o mouse sobre o Esquematizador, G não move o objeto. Esse é o motivo número um de "a tecla não funciona".</span></div>
@@ -260,16 +408,16 @@
                         <p class="cabecalho-desc">Navegar não muda a cena, só o seu ponto de vista. Pratique no <a href="#mini">mini Blender</a>.</p>
                     </header>
                     <div class="tabela-limpa">
-                        <div><b>Órbita <kbd>botão do meio</kbd></b><span>Arraste com a roda pressionada para girar em volta da cena. Sem botão do meio: o botão "órbita" do gizmo, ou Emular mouse de 3 botões (Alt + esquerdo).</span></div>
-                        <div><b>Panorama <kbd>Shift</kbd>+<kbd>botão do meio</kbd></b><span>Desloca a vista para os lados, sem girar.</span></div>
-                        <div><b>Ampliar <kbd>roda</kbd></b><span>Aproxima e afasta. Se o zoom "travar", enquadre a seleção com <kbd>Num .</kbd>.</span></div>
-                        <div><b>Quadro Selecionado <kbd>Num .</kbd></b><span>Centraliza a vista no que está selecionado. <kbd>Home</kbd> (Frame All) enquadra a cena toda.</span></div>
-                        <div><b>Frente <kbd>Num 1</kbd> · Direita <kbd>Num 3</kbd> · Topo <kbd>Num 7</kbd></b><span>Vistas ortográficas, sem perspectiva: as medidas não se deformam. Com <kbd>Ctrl</kbd>, o lado oposto (Trás, Esquerda, Base). São as vistas usadas para modelar sobre uma planta (blueprint).</span></div>
-                        <div><b>Perspectiva/Ortográfica <kbd>Num 5</kbd></b><span>Alterna entre a vista com profundidade (como o olho vê) e a vista "plana" de desenho técnico.</span></div>
-                        <div><b>Sombreamento <kbd>Z</kbd></b><span><span class="ui">Aramado</span> mostra só as arestas; <span class="ui">Sólidos</span> é o modo de trabalho; <span class="ui">Material Preview</span> mostra os materiais com uma luz pronta; <span class="ui">Renderizar</span> mostra o resultado com as luzes da cena.</span></div>
-                        <div><b>Raio-X <kbd>Alt</kbd>+<kbd>Z</kbd></b><span>Deixa tudo transparente. No Modo de edição, é o que permite selecionar vértices de trás com uma caixa de seleção.</span></div>
+                        <div><b>Órbita <kbd class="k-mouse"><svg aria-hidden="true"><use href="#bi-mouse-m"/></svg>botão do meio</kbd></b><span>O botão do meio é a <b>roda do mouse apertada</b>: aperte a roda, segure e arraste para girar em volta da cena. Sem mouse com roda (touchpad), arraste o <span class="ui">apetrecho de navegação</span> <img class="ico-real" src="renders/ui/apetrecho.png" alt="apetrecho de navegação: bolinhas X vermelha, Y verde e Z azul">, no canto superior direito da vista, ou ligue <span class="ui">Emular mouse de 3 botões</span> e use <kbd>Alt</kbd>+<kbd class="k-mouse"><svg aria-hidden="true"><use href="#bi-mouse-e"/></svg>botão esquerdo</kbd>.</span></div>
+                        <div><b>Panorama <kbd>Shift</kbd>+<kbd class="k-mouse"><svg aria-hidden="true"><use href="#bi-mouse-m"/></svg>botão do meio</kbd></b><span>Segure <kbd>Shift</kbd>, aperte a roda e arraste: a vista desliza para os lados, sem girar. Pelo mouse comum: arraste a mãozinha <img class="ico-real" src="renders/ui/nav-mao.png" alt="botão Panorama, uma mão"> abaixo do apetrecho.</span></div>
+                        <div><b>Ampliar <kbd class="k-mouse"><svg aria-hidden="true"><use href="#bi-mouse-m"/></svg>girar a roda</kbd></b><span>Gire a roda do mouse (sem apertar) para aproximar e afastar, ou arraste a lupa <img class="ico-real" src="renders/ui/nav-lupa.png" alt="botão Ampliar, uma lupa"> para cima e para baixo. Se o zoom "travar", enquadre a seleção com <kbd>Num .</kbd>.</span></div>
+                        <div><b>Quadro Selecionado <kbd>Num .</kbd></b><span>Centraliza a vista no que está selecionado. <kbd>Home</kbd> (<span class="ui">Enquadrar Tudo</span>, no menu <span class="ui">Visualizar</span>) enquadra a cena toda.</span></div>
+                        <div><b>Frente <kbd>Num 1</kbd> · Direita <kbd>Num 3</kbd> · Topo <kbd>Num 7</kbd></b><span>Vistas ortográficas, sem perspectiva: as medidas não se deformam. Com <kbd>Ctrl</kbd>, o lado oposto (Trás, Esquerda, Base). São as vistas usadas para modelar sobre uma planta (blueprint). Sem teclado numérico, clique nas bolinhas do apetrecho <img class="ico-real" src="renders/ui/apetrecho.png" alt="apetrecho de navegação">: <b>Z</b> dá o Topo, <b>X</b> a Direita e a bolinha verde <b>sem letra</b> (o lado −Y) a Frente.</span></div>
+                        <div><b>Perspectiva/Ortográfica <kbd>Num 5</kbd></b><span>Alterna entre a vista com profundidade (como o olho vê) e a vista "plana" de desenho técnico. Também pelo botão da grade <img class="ico-real" src="renders/ui/nav-grade.png" alt="botão Perspectiva/Ortográfico, uma grade">, abaixo do apetrecho.</span></div>
+                        <div><b>Sombreamento <kbd>Z</kbd></b><span><span class="ui">Aramado</span> mostra só as arestas; <span class="ui">Sólidos</span> é o modo de trabalho; <span class="ui">Material Preview</span> mostra os materiais com uma luz pronta; <span class="ui">Renderizar</span> mostra o resultado com as luzes da cena. Os quatro são as bolinhas no canto direito do cabeçalho da vista <img class="ico-real" src="renders/ui/sombreamento.png" alt="botões de Raio-X e de sombreamento: Aramado, Sólidos (ativo), Material Preview"> (a ativa fica azul).</span></div>
+                        <div><b>Raio-X <kbd>Alt</kbd>+<kbd>Z</kbd></b><span>Deixa tudo transparente. No Modo de edição, é o que permite selecionar vértices de trás com uma caixa de seleção. O botão é o de dois quadradinhos sobrepostos, logo à esquerda das bolinhas de sombreamento.</span></div>
                     </div>
-                    <p class="experimente"><b>Experimente:</b> no mini Blender, aperte <kbd>Num 1</kbd>, <kbd>Num 3</kbd> e <kbd>Num 7</kbd> (ou ligue "Emular teclado numérico" e use 1, 3 e 7), depois <kbd>Num 5</kbd>. Troque o sombreamento para Aramado e ligue o Raio-X.</p>
+                    <p class="experimente"><b>Experimente:</b> no mini Blender, aperte <kbd>Num 1</kbd>, <kbd>Num 3</kbd> e <kbd>Num 7</kbd> (ou ligue "Emular teclado numérico" e use 1, 3 e 7), depois <kbd>Num 5</kbd>. Sem teclado numérico, clique nas bolinhas do apetrecho <img class="ico-real" src="renders/ui/apetrecho.png" alt="apetrecho de navegação">. Troque o sombreamento para <span class="ui">Aramado</span> e ligue o <span class="ui">Raio-X</span>.</p>
                     <button type="button" class="concluir" data-concluir="m2">Marcar como concluído</button>
                 </div>
             </section>
@@ -290,33 +438,36 @@
 
                     <article class="ferramenta" id="t-mover">
                         <header><h3>Mover</h3><p class="teclas"><kbd>G</kbd></p></header>
+                        <figure class="ferr-fig"><img src="renders/ferramenta-mover.webp?v=1" alt="Setas: vermelha (X), verde (Y) e azul (Z) movem só naquele eixo; os quadradinhos movem num plano; o círculo branco do centro move livre." width="860" height="420" loading="lazy"><figcaption>Blender 5.2, ferramenta ativa (azul) na Barra de Ferramentas e as alças dela sobre o cubo. Setas: vermelha (X), verde (Y) e azul (Z) movem só naquele eixo; os quadradinhos movem num plano; o círculo branco do centro move livre.</figcaption></figure>
                         <dl class="anatomia">
-                            <div><dt>Como se apresenta</dt><dd>Ferramenta "Mover" na Barra de Ferramentas (setas em cruz) e atalho <kbd>G</kbd>. Enquanto move, o cabeçalho da vista mostra a distância em metros; com um eixo travado aparece uma linha colorida: vermelha para X, verde para Y, azul para Z.</dd></div>
+                            <div><dt>Como se apresenta</dt><dd>Ícone <img class="ico-real" src="renders/ui/f-mover.png" alt="ícone Mover"> na Barra de Ferramentas (quatro setas em cruz) e atalho <kbd>G</kbd>. Com a ferramenta ativa, o objeto ganha as alças da imagem acima; com <kbd>G</kbd> não aparecem alças, o objeto segue o mouse. Enquanto move, o cabeçalho da vista mostra a distância em metros; com um eixo travado aparece uma linha colorida: vermelha para X, verde para Y, azul para Z.</dd></div>
                             <div><dt>Como usar</dt><dd><kbd>G</kbd> e mova o mouse. Para travar: <kbd>G</kbd> <kbd>X</kbd> (só no eixo X). Para excluir um eixo: <kbd>G</kbd> <kbd>Shift</kbd>+<kbd>Z</kbd> (move no chão, sem subir). Para precisão: <kbd>G</kbd> <kbd>X</kbd> <kbd>2</kbd> anda 2 m. Clique ou <kbd>Enter</kbd> confirma; <kbd>Esc</kbd> ou botão direito cancela. Depois, <kbd>F9</kbd> reabre o painel <span class="ui">Ajustar Última Operação</span> para corrigir o valor.</dd></div>
                             <div><dt>O que acontece</dt><dd>Muda a <span class="ui">Localização</span> do objeto (Barra Lateral, <kbd>N</kbd>). A malha não muda: o objeto inteiro é deslocado.</dd></div>
-                            <div><dt>Resultado</dt><dd>No mini Blender, aperte <kbd>G</kbd> <kbd>Z</kbd> <kbd>1</kbd> <kbd>Enter</kbd>: o cubo sobe 1 m e a Localização Z vira 1,00 m.</dd></div>
+                            <div><dt>Resultado</dt><dd>No mini Blender, aperte <kbd>G</kbd> <kbd>Z</kbd> <kbd>1</kbd> <kbd>Enter</kbd>: o cubo sobe 1 m e, nas Propriedades e na Barra Lateral, <span class="ui">Localização</span> Z vira <code>1 m</code>.</dd></div>
                             <div><dt>Onde se usa</dt><dd>Encaixar a tampa num pote, empilhar caixas, posicionar móveis num cômodo, alinhar peças. <b>Erro comum:</b> mover em perspectiva livre e achar que está alinhado; confira numa vista ortográfica (<kbd>Num 1</kbd>).</dd></div>
                         </dl>
                     </article>
 
                     <article class="ferramenta" id="t-rotacionar">
                         <header><h3>Rotacionar</h3><p class="teclas"><kbd>R</kbd></p></header>
+                        <figure class="ferr-fig"><img src="renders/ferramenta-rotacionar.webp?v=1" alt="Anéis coloridos giram em volta de X, Y ou Z; o anel branco de fora gira em volta da vista." width="860" height="420" loading="lazy"><figcaption>Blender 5.2, ferramenta ativa (azul) na Barra de Ferramentas e as alças dela sobre o cubo. Anéis coloridos giram em volta de X, Y ou Z; o anel branco de fora gira em volta da vista.</figcaption></figure>
                         <dl class="anatomia">
-                            <div><dt>Como se apresenta</dt><dd>Ferramenta "Rotacionar" (setas em arco) e <kbd>R</kbd>. O cursor vira uma seta circular que gira em volta do <span class="ui">Ponto de pivô</span>.</dd></div>
+                            <div><dt>Como se apresenta</dt><dd>Ícone <img class="ico-real" src="renders/ui/f-rotacionar.png" alt="ícone Rotacionar"> (setas em arco) e <kbd>R</kbd>. A ferramenta mostra os anéis da imagem acima. O cursor vira uma seta circular que gira em volta do <span class="ui">Ponto de pivô</span>.</dd></div>
                             <div><dt>Como usar</dt><dd><kbd>R</kbd> <kbd>Z</kbd> <kbd>90</kbd> <kbd>Enter</kbd> gira 90° em torno do eixo vertical. Valores negativos giram para o outro lado. <kbd>R</kbd> <kbd>R</kbd> ativa a rotação livre (trackball) no Blender.</dd></div>
                             <div><dt>O que acontece</dt><dd>Muda a <span class="ui">Rotação</span> (em graus, na Barra Lateral). Com vários objetos, cada um gira em volta do Ponto de pivô escolhido: <span class="ui">Ponto mediano</span> (padrão), <span class="ui">Origens individuais</span>, <span class="ui">Cursor 3D</span>, <span class="ui">Elemento ativo</span> ou <span class="ui">Centro da caixa circundante</span> (menu com a tecla <kbd>.</kbd> do teclado comum).</dd></div>
-                            <div><dt>Resultado</dt><dd>No mini Blender: <kbd>R</kbd> <kbd>Z</kbd> <kbd>45</kbd> <kbd>Enter</kbd> e veja Rotação Z = 45,0°.</dd></div>
+                            <div><dt>Resultado</dt><dd>No mini Blender: <kbd>R</kbd> <kbd>Z</kbd> <kbd>45</kbd> <kbd>Enter</kbd> e veja <span class="ui">Rotação</span> Z = <code>45°</code>.</dd></div>
                             <div><dt>Onde se usa</dt><dd>Abrir uma porta (girando em volta da dobradiça com o Cursor 3D como pivô), inclinar um telhado, virar rodas. <b>Erro comum:</b> girar com a origem fora do lugar; a peça "orbita" em vez de girar. Veja <a href="#m8">Erros comuns</a>.</dd></div>
                         </dl>
                     </article>
 
                     <article class="ferramenta" id="t-escalar">
                         <header><h3>Redimensionar</h3><p class="teclas"><kbd>S</kbd></p></header>
+                        <figure class="ferr-fig"><img src="renders/ferramenta-redimensionar.webp?v=1" alt="Bolinhas nas pontas esticam só naquele eixo; o anel branco de fora escala por igual." width="860" height="420" loading="lazy"><figcaption>Blender 5.2, ferramenta ativa (azul) na Barra de Ferramentas e as alças dela sobre o cubo. Bolinhas nas pontas esticam só naquele eixo; o anel branco de fora escala por igual.</figcaption></figure>
                         <dl class="anatomia">
-                            <div><dt>Como se apresenta</dt><dd>Ferramenta de escala (quadrado com setas) e <kbd>S</kbd>; no Blender 5.2 o comando aparece como <span class="ui">Redimensionar</span>, e a propriedade, como <span class="ui">Escala</span>. Afaste o mouse do centro para aumentar e aproxime para diminuir.</dd></div>
+                            <div><dt>Como se apresenta</dt><dd>Ícone <img class="ico-real" src="renders/ui/f-redimensionar.png" alt="ícone Redimensionar"> (quadrado com seta) e <kbd>S</kbd>; no Blender 5.2 o comando aparece como <span class="ui">Redimensionar</span>, e a propriedade, como <span class="ui">Escala</span>. Afaste o mouse do centro para aumentar e aproxime para diminuir.</dd></div>
                             <div><dt>Como usar</dt><dd><kbd>S</kbd> <kbd>2</kbd> dobra; <kbd>S</kbd> <kbd>0.5</kbd> reduz pela metade; <kbd>S</kbd> <kbd>Z</kbd> <kbd>3</kbd> estica só na altura; <kbd>S</kbd> <kbd>Shift</kbd>+<kbd>Z</kbd> aumenta largura e profundidade, mantendo a altura.</dd></div>
-                            <div><dt>O que acontece</dt><dd>No Modo de objeto, muda a <span class="ui">Escala</span> do objeto, não a malha. As <span class="ui">Dimensões</span> (tamanho real em metros) mudam junto.</dd></div>
-                            <div><dt>Resultado</dt><dd>No mini Blender: <kbd>S</kbd> <kbd>Z</kbd> <kbd>2</kbd> <kbd>Enter</kbd> → Escala Z 2,000 e Dimensão Z 4,00 m.</dd></div>
+                            <div><dt>O que acontece</dt><dd>No Modo de objeto, muda a <span class="ui">Escala</span> do objeto, não a malha. As <span class="ui">Dimensions</span> (Barra Lateral, ainda em inglês no 5.2) (tamanho real em metros) mudam junto.</dd></div>
+                            <div><dt>Resultado</dt><dd>No mini Blender: <kbd>S</kbd> <kbd>Z</kbd> <kbd>2</kbd> <kbd>Enter</kbd> → <span class="ui">Escala</span> Z <code>2.000</code> e, na Barra Lateral (<kbd>N</kbd>), <span class="ui">Dimensions</span> Z <code>4 m</code>.</dd></div>
                             <div><dt>Onde se usa</dt><dd>Transformar um cubo em tábua, parede ou pé de mesa. <b>Erro comum:</b> deixar a escala sem aplicar; o Chanfro e outros modificadores ficam desiguais. Solução logo abaixo.</dd></div>
                         </dl>
                     </article>
@@ -326,8 +477,8 @@
                         <dl class="anatomia">
                             <div><dt>Como se apresenta</dt><dd>Menu <span class="ui">Aplicar</span> (no Modo de objeto: <span class="ui">Objeto</span> → <span class="ui">Aplicar</span>, ou <kbd>Ctrl</kbd>+<kbd>A</kbd>) com <span class="ui">Localização</span>, <span class="ui">Rotação</span>, <span class="ui">Escala</span>, <span class="ui">Rotação e escala</span> e <span class="ui">Todas as transformações</span>.</dd></div>
                             <div><dt>Como usar</dt><dd>Depois de redimensionar, <kbd>Ctrl</kbd>+<kbd>A</kbd> → <span class="ui">Escala</span>. Faça isso antes de chanfrar, usar modificadores ou exportar.</dd></div>
-                            <div><dt>O que acontece</dt><dd>A escala é "gravada" nos vértices da malha e o objeto volta a ter Escala 1. A aparência e as Dimensões não mudam.</dd></div>
-                            <div><dt>Resultado</dt><dd>No mini Blender: estique com <kbd>S</kbd> <kbd>Z</kbd> <kbd>2</kbd>, depois <kbd>Ctrl</kbd>+<kbd>A</kbd> → <span class="ui">Escala</span>. Na Barra Lateral, Escala volta a 1,000 e Dimensão Z continua 4,00 m.</dd></div>
+                            <div><dt>O que acontece</dt><dd>A escala é "gravada" nos vértices da malha e o objeto volta a ter Escala 1. A aparência e as Dimensions (Barra Lateral) não mudam.</dd></div>
+                            <div><dt>Resultado</dt><dd>No mini Blender: estique com <kbd>S</kbd> <kbd>Z</kbd> <kbd>2</kbd>, depois <kbd>Ctrl</kbd>+<kbd>A</kbd> → <span class="ui">Escala</span>. Na Barra Lateral, <span class="ui">Escala</span> volta a <code>1.000</code> e <span class="ui">Dimensions</span> Z continua <code>4 m</code>.</dd></div>
                             <div><dt>Onde se usa</dt><dd>Antes de exportar <code>.glb</code> para o site, antes do Chanfro, antes de física e simulação. <b>Erro comum:</b> aplicar <span class="ui">Localização</span> sem querer e a origem ir para o centro do mundo.</dd></div>
                         </dl>
                     </article>
@@ -335,7 +486,7 @@
                     <h3 class="sub">Origem, Ponto de pivô e Cursor 3D</h3>
                     <div class="tabela-limpa">
                         <div><b>Origem</b><span>O pontinho laranja do objeto: é dele que saem Localização, Rotação e Escala. Para corrigir: <span class="ui">Objeto</span> → <span class="ui">Definir origem</span> → <span class="ui">Origem para a geometria</span>.</span></div>
-                        <div><b>Cursor 3D</b><span>O alvo vermelho e branco. Objetos novos nascem nele. Coloque com <kbd>Shift</kbd>+<kbd>botão direito</kbd>; mande para a seleção com <kbd>Shift</kbd>+<kbd>S</kbd> → <span class="ui">Cursor para a seleção</span>.</span></div>
+                        <div><b>Cursor 3D</b><span>O alvo vermelho e branco. Objetos novos nascem nele. Coloque com <kbd>Shift</kbd>+<kbd class="k-mouse"><svg aria-hidden="true"><use href="#bi-mouse-d"/></svg>botão direito do mouse</kbd>; mande para a seleção com <kbd>Shift</kbd>+<kbd>S</kbd> → <span class="ui">Cursor para a seleção</span>.</span></div>
                         <div><b>Pontos de pivô</b><span>Define em volta de quê a rotação e a escala acontecem. Para a dobradiça de uma porta: Cursor 3D na dobradiça e <span class="ui">Pontos de pivô</span> = <span class="ui">Cursor 3D</span>.</span></div>
                     </div>
                     <button type="button" class="concluir" data-concluir="m3">Marcar como concluído</button>
@@ -361,7 +512,7 @@
                             <div><dt>Como se apresenta</dt><dd>Menu <span class="ui">Adicionar</span> no cabeçalho da vista ou <kbd>Shift</kbd>+<kbd>A</kbd> onde está o mouse. Em <span class="ui">Malha</span>: <span class="ui">Plano</span>, <span class="ui">Cubo</span>, <span class="ui">Círculo</span>, <span class="ui">Esfera UV</span>, <span class="ui">Ico Sphere</span>, <span class="ui">Cilindro</span>, <span class="ui">Cone</span>, <span class="ui">Toróide</span>, <span class="ui">Grade</span> e <span class="ui">Monkey</span> (alguns nomes seguem em inglês no 5.2).</dd></div>
                             <div><dt>Como usar</dt><dd>Posicione o Cursor 3D, aperte <kbd>Shift</kbd>+<kbd>A</kbd> → <span class="ui">Malha</span> → <span class="ui">Cilindro</span>. Logo depois, abra o painel da última operação (canto inferior esquerdo ou <kbd>F9</kbd>) para escolher número de vértices, raio e profundidade <b>antes</b> de editar qualquer coisa.</dd></div>
                             <div><dt>O que acontece</dt><dd>Um objeto novo nasce no Cursor 3D, entra na <span class="ui">Coleção</span> ativa e aparece no <span class="ui">Esquematizador</span>, já selecionado.</dd></div>
-                            <div><dt>Resultado</dt><dd>No mini Blender: <kbd>Shift</kbd>+<kbd>botão direito</kbd> no chão, depois <kbd>Shift</kbd>+<kbd>A</kbd> → <span class="ui">Toróide</span>. Veja <span class="ui">Toróide</span> no Esquematizador.</dd></div>
+                            <div><dt>Resultado</dt><dd>No mini Blender: <kbd>Shift</kbd>+<kbd class="k-mouse"><svg aria-hidden="true"><use href="#bi-mouse-d"/></svg>botão direito do mouse</kbd> no chão, depois <kbd>Shift</kbd>+<kbd>A</kbd> → <span class="ui">Toróide</span>. Veja <code>Torus</code> no Esquematizador (com <span class="ui">New Data</span> ligado nas Preferências, o nome seria <code>Toróide</code>).</dd></div>
                             <div><dt>Onde se usa</dt><dd>Cilindro para canecas, latas e rodas; Esfera UV para bolas e cabeças; Plano para chão, folhas e tecidos; Toróide para pneus e anéis. <b>Erro comum:</b> esquecer onde estava o Cursor 3D e o objeto nascer longe ou dentro de outro.</dd></div>
                         </dl>
                     </article>
@@ -379,7 +530,7 @@
                         <li><kbd>Shift</kbd>+<kbd>A</kbd> → <span class="ui">Imagem</span> → <span class="ui">Reference...</span> (ainda em inglês no 5.2) e escolha o arquivo. Ela entra com <span class="ui">Tamanho</span> 5 m. Passo a passo completo no <a href="../laboratorio-blueprints/">laboratório de blueprints</a>. A imagem fica de frente para a vista atual.</li>
                         <li>Nas Propriedades do objeto imagem (aba de dados do Vazio), ajuste <span class="ui">Opacidade</span> para ver através dela e <span class="ui">Profundidade</span>: <span class="ui">Trás</span> deixa a imagem sempre atrás da malha.</li>
                         <li>Desligue <span class="ui">Display in Perspective Mode</span> (ainda em inglês) para a imagem só aparecer nas vistas ortográficas e não atrapalhar quando você orbitar.</li>
-                        <li>Para não selecionar a imagem sem querer, no menu de filtro do Esquematizador, mostre a coluna de seleção (ícone de seta) e desligue a seta na linha da imagem (<span class="ui">Disable Selection</span>).</li>
+                        <li>Para não selecionar a imagem sem querer, no menu de filtro do Esquematizador (o funil no canto superior direito dele), mostre a coluna de seleção (ícone de seta de mouse) e desligue a seta na linha da imagem (<span class="ui">Disable Selection</span>).</li>
                         <li>Modele em cima: frente com <kbd>Num 1</kbd>, lado com <kbd>Num 3</kbd>, conferindo as proporções nas duas.</li>
                     </ol>
                     <button type="button" class="concluir" data-concluir="m4b">Marcar como concluído</button>
@@ -456,7 +607,7 @@
                         <div class="ficha-corpo">
                             <dl class="anatomia">
                                 <div><dt>Como se apresenta</dt><dd>Ferramenta de corte de anel (Loop Cut) e <kbd>Ctrl</kbd>+<kbd>R</kbd>. Ao passar o mouse sobre uma aresta, uma linha colorida mostra onde o anel vai passar.</dd></div>
-                                <div><dt>Como usar</dt><dd><kbd>Ctrl</kbd>+<kbd>R</kbd>, passe o mouse na aresta, gire a roda para mais cortes, clique uma vez para criar e mova para deslizar; clique de novo para fixar (botão direito deixa no meio). Painel: <span class="ui">Número de cortes</span> e <span class="ui">Suavidade</span>.</dd></div>
+                                <div><dt>Como usar</dt><dd><kbd>Ctrl</kbd>+<kbd>R</kbd>, passe o mouse na aresta, gire a roda para mais cortes, clique uma vez para criar e mova para deslizar; clique de novo para fixar (o botão direito do mouse deixa o corte bem no meio). Painel: <span class="ui">Número de cortes</span> e <span class="ui">Suavidade</span>.</dd></div>
                                 <div><dt>O que acontece</dt><dd>Um anel de arestas atravessa todas as faces em volta, como um elástico em volta da peça.</dd></div>
                                 <div><dt>Resultado</dt><dd>2 cortes no cubo: 8 → 16 vértices, 6 → 14 faces.</dd></div>
                                 <div><dt>Onde se usa</dt><dd>Segurar a forma antes da Subdivisão de superfície, dividir uma parede para abrir janela, dobras de braços e pernas. <b>Erro comum:</b> o anel "para" em triângulos e faces com muitos lados (n-gonos); mantenha a malha em quadriláteros.</dd></div>
@@ -661,7 +812,7 @@
                             <figcaption><span>Sombreamento achatado</span><span>Sombreamento suavizado</span></figcaption>
                         </figure>
                         <div class="tabela-limpa">
-                            <div><b>Onde fica</b><span>Modo de objeto → menu <span class="ui">Objeto</span> → <span class="ui">Sombreamento suavizado</span> ou <span class="ui">Sombreamento achatado</span> (também no botão direito).</span></div>
+                            <div><b>Onde fica</b><span>Modo de objeto → menu <span class="ui">Objeto</span> → <span class="ui">Sombreamento suavizado</span> ou <span class="ui">Sombreamento achatado</span> (também no menu do botão direito do mouse).</span></div>
                             <div><b>O que muda</b><span>Só a forma de calcular a luz entre as faces; a malha continua a mesma. Para manter quinas vivas em peças suavizadas, use <span class="ui">Shade Auto Smooth</span> (ainda em inglês).</span></div>
                         </div>
                     </div>
@@ -742,7 +893,7 @@
                         <details class="erro"><summary>"O objeto gira em volta de um ponto esquisito"</summary><p>A origem está fora da peça. <span class="ui">Objeto</span> → <span class="ui">Definir origem</span> → <span class="ui">Origem para a geometria</span>. Ou confira o <span class="ui">Ponto de pivô</span>.</p></details>
                         <details class="erro"><summary>"Sumiu tudo / não acho meu objeto"</summary><p><kbd>Home</kbd> enquadra a cena toda e <kbd>Num .</kbd> a seleção. Se ainda não aparecer, ele pode estar oculto: <kbd>Alt</kbd>+<kbd>H</kbd> mostra os ocultos. Clique no nome dele no Esquematizador.</p></details>
                         <details class="erro"><summary>"A Subdivisão transformou meu cubo numa bolha"</summary><p>Faltam arestas de apoio. Adicione cortes de anel (<kbd>Ctrl</kbd>+<kbd>R</kbd>) perto das bordas ou um Chanfro <b>antes</b> da Subdivisão na pilha.</p></details>
-                        <details class="erro"><summary>"Exportei e o modelo veio gigante, deitado ou sem os modificadores"</summary><p>Aplique a escala, exporte com <span class="ui">+Y Para cima</span> e <span class="ui">Aplicar modificadores</span> ligados. Confira as medidas na Barra Lateral (Dimensões) antes.</p></details>
+                        <details class="erro"><summary>"Exportei e o modelo veio gigante, deitado ou sem os modificadores"</summary><p>Aplique a escala, exporte com <span class="ui">+Y Para cima</span> e <span class="ui">Aplicar modificadores</span> ligados. Confira as medidas na Barra Lateral (<span class="ui">Dimensions</span>) antes.</p></details>
                         <details class="erro"><summary>"O Blender fechou e perdi o trabalho"</summary><p>Salve sempre com <kbd>Ctrl</kbd>+<kbd>S</kbd>. Se fechar sozinho, tente <span class="ui">Arquivo</span> → <span class="ui">Recuperar</span> → <span class="ui">Auto Save</span> ou <span class="ui">Last Session</span>.</p></details>
                     </div>
 
@@ -811,7 +962,7 @@
 
     <script src="../script.js?v=2026.11.27q"></script>
     <script src="dados.js?v=2026.11.27r"></script>
-    <script src="tutorial.js?v=2026.11.27w"></script>
-    <script type="module" src="viewport.js?v=2026.11.27r"></script>
+    <script src="tutorial.js?v=2026.11.27z"></script>
+    <script type="module" src="viewport.js?v=2026.11.27z"></script>
 </body>
 </html>

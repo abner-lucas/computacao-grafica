@@ -23,8 +23,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Instrument+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../style.css?v=2026.11.27x">
-    <link rel="stylesheet" href="../blender/tutorial.css?v=2026.11.27w">
+    <link rel="stylesheet" href="../style.css?v=2026.11.27y">
+    <link rel="stylesheet" href="../blender/tutorial.css?v=2026.11.27z">
     <link rel="stylesheet" href="lab.css?v=2026.11.27c">
     <script type="importmap">
         { "imports": {
@@ -45,9 +45,11 @@
             </a>
             <nav class="menu" id="menu" aria-label="Seções do laboratório">
                 <a href="#passo0">Passo 0</a>
+                <a href="#vistas">Vistas</a>
                 <a href="#momento1">Momento 1</a>
+                <a href="#checklist">Checklist</a>
                 <a href="#momento2">Momento 2</a>
-                <a href="../blender/">Tutorial de Blender</a>
+                <a href="../blender/">Tutorial</a>
                 <a href="../">Portal</a>
             </nav>
             <div class="topo-acoes">
@@ -59,28 +61,11 @@
         </div>
     </header>
 
-    <div class="tut">
-        <aside class="trilha-lateral" aria-label="Roteiro do laboratório">
-            <ol class="trilha-mods">
-                <li><a href="#passo0"><i>0</i>Blender em português</a></li>
-                <li><a href="#vistas"><i>A</i>O que é uma vista ortográfica</a></li>
-                <li><a href="#momento1"><i>1</i>Momento 1 · prática guiada</a></li>
-                <li><a href="#kit"><i>·</i>Kit para baixar</a></li>
-                <li><a href="#cena"><i>·</i>Cena com os blueprints</a></li>
-                <li><a href="#inserir"><i>·</i>Inserir e ajustar</a></li>
-                <li><a href="#modelar"><i>·</i>Modelar pelas vistas</a></li>
-                <li><a href="#checklist"><i>✓</i>Checklist de bancada</a></li>
-                <li><a href="#momento2"><i>2</i>Momento 2 · seu blueprint</a></li>
-                <li><a href="#conferidor"><i>·</i>Conferidor de alinhamento</a></li>
-            </ol>
-        </aside>
-
-        <main id="conteudo" class="tut-conteudo">
+    <main id="conteudo">
 
             <!-- ============ ABERTURA ============ -->
-            <section class="tut-abertura">
+            <section class="sub-abertura">
                 <a class="voltar" href="../">← portal da disciplina</a>
-                <p class="kicker"><span>Aula prática</span><span>Blender 5.2</span><span>laboratório</span></p>
                 <h1>Das vistas <em>ortográficas</em> ao modelo 3D</h1>
                 <p class="lede">Um objeto visto de frente, de lado e de cima, desenhado na mesma escala, vira o mapa da modelagem. Primeiro você modela uma casinha de passarinho sobre blueprints prontos; depois desenha os seus e confere se as vistas batem.</p>
                 <p class="legenda-ui" aria-label="Como ler as instruções"><span><span class="ui">Assim</span> nomes de botões, menus e opções do Blender</span><span><code>assim</code> o que se digita e nomes de arquivo</span><span><kbd>Num 1</kbd> teclas</span></p>
@@ -89,11 +74,11 @@
             <!-- =================================================================
                  MÓDULO passo0 · reaproveitável em qualquer laboratório de Blender
                  ================================================================= -->
-            <section id="passo0" class="secao modulo" data-modulo="passo0">
+            <section id="passo0" class="secao modulo" data-modulo="passo0" data-cena>
                 <div class="moldura">
                     <header class="cabecalho" data-n="0">
                         <div>
-                            <p class="objeto"><span>Passo 0 · antes de tudo</span></p>
+                            <p class="objeto"><span>Laboratório › <b>passo 0</b> · idioma</span></p>
                             <h2 class="titulo" data-palavras>Blender em português</h2>
                         </div>
                         <p class="cabecalho-desc">Na primeira vez, o Blender abre em inglês. Siga os nomes em inglês só até trocar o idioma; daqui para a frente, tudo está como aparece em português.</p>
@@ -136,16 +121,16 @@
                 </div>
             </section>
 
-            <div class="divisor" data-para="#vistas" aria-hidden="true"></div>
+            <div class="divisor" data-para="#vistas" data-n="A" data-nome="Vistas" aria-hidden="true"></div>
 
             <!-- =================================================================
                  MÓDULO vistas · conceito + prancha projetiva
                  ================================================================= -->
-            <section id="vistas" class="secao modulo" data-modulo="vistas">
+            <section id="vistas" class="secao modulo" data-modulo="vistas" data-cena>
                 <div class="moldura">
                     <header class="cabecalho" data-n="A">
                         <div>
-                            <p class="objeto"><span>Conceito</span></p>
+                            <p class="objeto"><span>Laboratório › <b>conceito</b> · vistas</span></p>
                             <h2 class="titulo" data-palavras>Uma vista, duas medidas</h2>
                         </div>
                         <p class="cabecalho-desc">Na vista ortográfica não há perspectiva: o que é longe tem o mesmo tamanho do que é perto. Por isso dá para medir em cima dela.</p>
@@ -166,16 +151,16 @@
                 </div>
             </section>
 
-            <div class="divisor" data-para="#momento1" aria-hidden="true"></div>
+            <div class="divisor" data-para="#momento1" data-n="1" data-nome="Momento 1" aria-hidden="true"></div>
 
             <!-- =================================================================
                  MÓDULO momento1 · prática guiada com blueprint real
                  ================================================================= -->
-            <section id="momento1" class="secao modulo" data-modulo="momento1">
+            <section id="momento1" class="secao modulo" data-modulo="momento1" data-cena>
                 <div class="moldura">
                     <header class="cabecalho" data-n="1">
                         <div>
-                            <p class="objeto"><span>Momento 1 · prática guiada</span></p>
+                            <p class="objeto"><span>Laboratório › <b>momento 1</b> · prática guiada</span></p>
                             <h2 class="titulo" data-palavras>Casinha de passarinho sobre blueprints</h2>
                         </div>
                         <p class="cabecalho-desc">Tudo nesta parte foi feito no Blender 5.2: o modelo, as quatro etapas e as três imagens.</p>
@@ -240,7 +225,7 @@
                         <div class="ficha-corpo">
                             <ol class="passos">
                                 <li>Apague o cubo inicial (<kbd>X</kbd> → <span class="ui">Apagar</span>) e deixe o Cursor 3D na origem: <kbd>Shift</kbd>+<kbd>C</kbd> (<span class="ui">Center Cursor and Frame All</span>) leva o cursor para o centro e enquadra a cena.</li>
-                                <li>Aperte <kbd>Num 1</kbd>: o canto da vista deve mostrar <span class="ui">Frente Ortográfica</span>.</li>
+                                <li>Aperte <kbd>Num 1</kbd>: o canto superior esquerdo da vista deve mostrar <code>Front Orthographic</code> (esse texto continua em inglês no Blender 5.2).</li>
                                 <li><kbd>Shift</kbd>+<kbd>A</kbd> → <span class="ui">Imagem</span> → <span class="ui">Reference...</span> (no Blender 5.2 esse item continua em inglês) e escolha <code>vista_frontal.png</code>. A imagem entra no Cursor 3D, de frente para você, com o nome <code>Vazio</code>.</li>
                                 <li>Repita com <kbd>Num 3</kbd> para <code>vista_lateral_direita.png</code> e com <kbd>Num 7</kbd> para <code>vista_superior.png</code>.</li>
                                 <li>Renomeie cada imagem com <kbd>F2</kbd>: <code>Ref_frontal</code>, <code>Ref_lateral_direita</code>, <code>Ref_superior</code>. Assim fica fácil achar no <span class="ui">Esquematizador</span>.</li>
@@ -255,7 +240,7 @@
                                     <button type="button" data-v="topo" aria-pressed="false">Num 7</button>
                                 </div>
                                 <div class="bp-menu-vista" id="bp-menu-res" data-estado="">
-                                    <pre id="bp-menu-hud">Perspectiva do usuário</pre>
+                                    <pre id="bp-menu-hud">User Perspective</pre>
                                     <button type="button" class="bp-shifta" id="bp-shifta">Shift + A</button>
                                     <div class="bp-lista" id="bp-menu-lista" hidden>
                                         <p>Adicionar</p>
@@ -391,16 +376,16 @@
                 </div>
             </section>
 
-            <div class="divisor" data-para="#momento2" aria-hidden="true"></div>
+            <div class="divisor" data-para="#momento2" data-n="2" data-nome="Momento 2" aria-hidden="true"></div>
 
             <!-- =================================================================
                  MÓDULO momento2 · desafio autoral
                  ================================================================= -->
-            <section id="momento2" class="secao modulo" data-modulo="momento2">
+            <section id="momento2" class="secao modulo" data-modulo="momento2" data-cena>
                 <div class="moldura">
                     <header class="cabecalho" data-n="2">
                         <div>
-                            <p class="objeto"><span>Momento 2 · desafio autoral</span></p>
+                            <p class="objeto"><span>Laboratório › <b>momento 2</b> · desafio autoral</span></p>
                             <h2 class="titulo" data-palavras>Crie o seu próprio blueprint</h2>
                         </div>
                         <p class="cabecalho-desc">Agora as vistas são suas: escolha um objeto, desenhe Frente, Lado e Topo e confira se elas conversam entre si antes de levar ao Blender.</p>
@@ -460,7 +445,6 @@
                 </div>
             </section>
         </main>
-    </div>
 
     <footer class="rodape">
         <div class="moldura">
@@ -472,7 +456,7 @@
     </footer>
 
     <script src="../script.js?v=2026.11.27v"></script>
-    <script src="lab.js?v=2026.11.27b"></script>
-    <script type="module" src="cena.js?v=2026.11.27a"></script>
+    <script src="lab.js?v=2026.11.27c"></script>
+    <script type="module" src="cena.js?v=2026.11.27b"></script>
 </body>
 </html>

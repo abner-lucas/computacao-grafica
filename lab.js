@@ -603,7 +603,7 @@
     const fb = $('#fb-tela');
     if (fb) {
         const fps = $('#fb-fps'), HZ = 60, VEL = 0.9; // a barra cruza a tela em ~1,1 s
-        let vsync = false, tocando = !reduzir, visivel = false, atualizacao = 0;
+        let vsync = false, tocando = !reduzir, visivel = false, atualizacao = 1;
         const W = 320, H = 200;
         function desenharFB() {
             const f = +fps.value, inicio = atualizacao / HZ;
@@ -639,15 +639,21 @@
                     ? `<span class="aviso-c">Screen tearing:</span> enquanto o monitor desenhava de cima para baixo, a placa trocou o buffer <b>${faixas.length - 1}</b> vez(es). A tela mostra pedaços de quadros diferentes, e as barras aparecem cortadas nas linhas amarelas.`
                     : 'Nesta atualização a troca de buffer caiu entre duas varreduras, sem rasgo. Avance mais atualizações e veja que isso muda.';
         }
-        function laco() {
-            if (tocando && visivel) { atualizacao++; desenharFB(); }
-            if (tocando) requestAnimationFrame(laco);
+        // Câmera lenta: uma atualização do monitor a cada PASSO ms. Antes avançava 60 por segundo, junto com a
+        // taxa de quadros da página: a imagem e os textos trocavam rápido demais para ler e cansavam a vista.
+        // Um único temporizador (nunca dois laços ao mesmo tempo, mesmo trocando de aba várias vezes).
+        const PASSO = 1100;
+        let timer = 0;
+        function agendar() {
+            clearTimeout(timer); timer = 0;
+            if (tocando && visivel) timer = setTimeout(() => { atualizacao++; desenharFB(); agendar(); }, PASSO);
         }
         function tocar(sim) {
             tocando = sim;
             const b = $('#fb-play');
-            b.setAttribute('aria-pressed', String(sim)); b.textContent = sim ? '❚❚ pausar' : '▶ continuar';
-            if (sim) requestAnimationFrame(laco);
+            b.setAttribute('aria-pressed', String(sim)); b.textContent = sim ? '❚❚ pausar' : '▶ continuar (câmera lenta)';
+            $('#fb-console').setAttribute('aria-live', sim ? 'off' : 'polite'); // leitor de tela só fala no passo a passo
+            agendar();
         }
         $('#fb-play').addEventListener('click', () => tocar(!tocando));
         $('#fb-passo').addEventListener('click', () => { tocar(false); atualizacao++; desenharFB(); });
@@ -660,11 +666,10 @@
         addEventListener('resize', desenharFB);
         // só anima com a bancada aberta e visível na tela
         const painel = $('#lab-fb');
-        new IntersectionObserver(([e]) => { visivel = e.isIntersecting && !painel.hidden; }).observe(fb);
-        document.addEventListener('cg:bancada', (e) => {
-            visivel = e.detail === 'lab-fb';
-            if (visivel) { desenharFB(); if (tocando) requestAnimationFrame(laco); }
-        });
+        let naTela = false;
+        const atualizarVisivel = () => { visivel = naTela && !painel.hidden; agendar(); };
+        new IntersectionObserver(([e]) => { naTela = e.isIntersecting; atualizarVisivel(); }).observe(fb);
+        document.addEventListener('cg:bancada', (e) => { if (e.detail === 'lab-fb') desenharFB(); requestAnimationFrame(atualizarVisivel); });
         tocar(tocando);
         desenharFB();
     }

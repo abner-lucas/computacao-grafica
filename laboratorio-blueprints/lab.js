@@ -43,7 +43,7 @@
     const menuSim = $('#bp-menu');
     if (menuSim) {
         let vistaAtual = 'perspectiva';
-        const NOMES = { perspectiva: 'Perspectiva do usuário', frente: 'Frente Ortográfica', direita: 'Direita Ortográfica', topo: 'Topo Ortográfica' };
+        const NOMES = { perspectiva: 'User Perspective', frente: 'Front Orthographic', direita: 'Right Orthographic', topo: 'Ortográfica do Topo' }; // texto real do canto da vista no Blender 5.2
         const ARQ = { frente: 'vista_frontal.png', direita: 'vista_lateral_direita.png', topo: 'vista_superior.png' };
         const msg = $('#bp-menu-msg');
         $$('[data-v]', menuSim).forEach((b) => b.addEventListener('click', () => {

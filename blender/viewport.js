@@ -6,11 +6,19 @@
 import * as THREE from 'three';
 
 const COR = {
-    fundo: 0x3d3d3d, grade: 0x4a4a4a, gradeForte: 0x555555, eixoX: 0xff3352, eixoY: 0x8bdc00, eixoZ: 0x2890ff,
+    fundo: 0x393939, grade: 0x444444, gradeForte: 0x4c4c4c, eixoX: 0xff3352, eixoY: 0x8bdc00, eixoZ: 0x2890ff,
     solido: 0xb3b3b3, ativo: 0xffaa40, selecionado: 0xf15800, aresta: 0x111111, vert: 0x101010,
 };
-const fmt = (n, c = 2) => { const v = Math.abs(n) < 0.5 * 10 ** -c ? 0 : Number(n); return v.toLocaleString('pt-BR', { minimumFractionDigits: c, maximumFractionDigits: c }); }; // sem "-0,0"
-const fmtM = (n) => fmt(n, 2) + ' m';
+// números como o Blender mostra (ponto decimal, mesmo em português): "1 m", "0.5 m", "45°", "1.000"
+const fmt = (n, c = 2) => (Math.abs(n) < 0.5 * 10 ** -c ? 0 : Number(n)).toFixed(c); // sem "-0.00"
+const curto = (n, c) => String(Number(fmt(n, c)));
+const fmtM = (n) => curto(n, 4) + ' m';
+const fmtG = (n) => curto(n, 2) + '°';
+// nomes que o Blender dá aos objetos novos (com "New Data" desligado, o padrão)
+const NOME_NOVO = { Plano: 'Plane', Cubo: 'Cube', 'Círculo': 'Circle', 'Esfera UV': 'Sphere', 'Ico Sphere': 'Icosphere', Cilindro: 'Cylinder', Cone: 'Cone', 'Toróide': 'Torus' };
+const ICONE = { malha: ['bi-o-malha', 'bi-d-malha'], camera: ['bi-o-camera', 'bi-d-camera'], luz: ['bi-o-luz', 'bi-d-luz'] };
+const usar = (id, cls = '') => `<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
+const visivel = (o) => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
 const GRAU = Math.PI / 180;
 
 /* ---------- câmera de vista no estilo do Blender (órbita em torno de Z) ---------- */
@@ -18,12 +26,12 @@ class Vista {
     constructor(canvas) {
         this.canvas = canvas;
         this.alvo = new THREE.Vector3(0, 0, 0);
-        this.yaw = 46 * GRAU; this.pitch = 26 * GRAU; this.dist = 15;
+        this.yaw = -27 * GRAU; this.pitch = 24 * GRAU; this.dist = 17; // mesmo ângulo da vista inicial do Blender
         this.orto = false;
-        this.persp = new THREE.PerspectiveCamera(40, 1, 0.05, 500);
+        this.persp = new THREE.PerspectiveCamera(46, 1, 0.05, 500); // lente da vista do Blender (50 mm em sensor de 72 mm)
         this.ortho = new THREE.OrthographicCamera(-5, 5, 5, -5, -200, 500);
         for (const c of [this.persp, this.ortho]) c.up.set(0, 0, 1);
-        this.nome = 'Perspectiva do usuário';
+        this.nome = 'User Perspective';
     }
     get cam() { return this.orto ? this.ortho : this.persp; }
     atualizar(w, h) {
@@ -36,7 +44,8 @@ class Vista {
     eixo(nome) {
         const v = { frente: [-90, 0], tras: [90, 0], direita: [0, 0], esquerda: [180, 0], topo: [-90, 89.9], base: [-90, -89.9] }[nome];
         this.yaw = v[0] * GRAU; this.pitch = v[1] * GRAU; this.orto = true;
-        this.nome = { frente: 'Frente', tras: 'Trás', direita: 'Direita', esquerda: 'Esquerda', topo: 'Topo', base: 'Base' }[nome] + ' Ortográfica';
+        // texto do canto da vista, como no Blender 5.2 em pt_BR (só "Topo" tem tradução)
+        this.nome = { frente: 'Front Orthographic', tras: 'Back Orthographic', direita: 'Right Orthographic', esquerda: 'Left Orthographic', topo: 'Ortográfica do Topo', base: 'Bottom Orthographic' }[nome];
     }
 }
 
@@ -65,9 +74,11 @@ export class MiniBlender {
         this.el = (s) => raiz.querySelector(s);
         this.canvas = this.el('.bl-canvas');
         this.areaVista = this.el('.bl-vista');
+        this.gizmo = this.el('.blx-gizmo');
         this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: true });
         this.renderer.setPixelRatio(Math.min(2, devicePixelRatio));
         this.renderer.shadowMap.enabled = true;
+        this.renderer.localClippingEnabled = true; // anéis de rotação: só a metade virada para a vista, como no Blender
         this.cena = new THREE.Scene();
         this.vista = new Vista(this.canvas);
         this.objetos = [];
@@ -83,6 +94,7 @@ export class MiniBlender {
         this.historico = [];
         this.mouse = { x: 0, y: 0 };
         this.montarCena();
+        this.montarAlcas();
         this.ligarEventos();
         this.redimensionar();
         new ResizeObserver(() => this.redimensionar()).observe(this.areaVista);
@@ -101,7 +113,7 @@ export class MiniBlender {
         this.cena.add(this.dirLuz);
         this.chao = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.35 }));
         this.chao.receiveShadow = true; this.chao.visible = false; this.cena.add(this.chao);
-        this.adicionarMalha('Cubo', primitiva('Cubo'), new THREE.Vector3(0, 0, 0));
+        this.adicionarMalha('Cube', primitiva('Cubo'), new THREE.Vector3(0, 0, 0));
         // câmera e luz desenhadas como no Blender (só contorno)
         const camG = new THREE.BufferGeometry();
         const p = [[0, 0, 0], [-0.6, -0.4, -1], [0, 0, 0], [0.6, -0.4, -1], [0, 0, 0], [0.6, 0.4, -1], [0, 0, 0], [-0.6, 0.4, -1],
@@ -110,14 +122,14 @@ export class MiniBlender {
         camG.setAttribute('position', new THREE.Float32BufferAttribute(p, 3));
         const cam = new THREE.LineSegments(camG, new THREE.LineBasicMaterial({ color: 0x111111 }));
         cam.position.set(7.36, -6.93, 4.96); cam.lookAt(0, 0, 0); cam.scale.setScalar(1.4);
-        this.registrar('Câmera', cam, 'camera');
+        this.registrar('Camera', cam, 'camera');
         const luz = new THREE.Group();
         const anel = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([...Array(24)].map((_, i) => new THREE.Vector3(Math.cos(i / 24 * 6.283) * 0.25, Math.sin(i / 24 * 6.283) * 0.25, 0))), new THREE.LineBasicMaterial({ color: 0x111111 }));
         anel.lookAt(0, 1, 0); luz.add(anel);
         luz.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, 0, -5.9)]), new THREE.LineDashedMaterial({ color: 0x111111, dashSize: 0.2, gapSize: 0.15 })));
         luz.children[1].computeLineDistances();
         luz.position.set(4.08, 1.0, 5.9);
-        this.registrar('Luz', luz, 'luz');
+        this.registrar('Light', luz, 'luz');
         this.selecionar([this.objetos[0]]);
         // cursor 3D
         const cg = new THREE.Group();
@@ -170,7 +182,9 @@ export class MiniBlender {
             this.cursorObj.quaternion.copy(this.vista.cam.quaternion);
             const s = this.vista.orto ? this.vista.dist * 0.06 : this.vista.cam.position.distanceTo(this.cursor3D) * 0.06;
             this.cursorObj.scale.setScalar(s);
+            this.atualizarAlcas();
             this.renderer.render(this.cena, this.vista.cam);
+            this.desenharGizmo();
             this.atualizarPaineis();
         });
     }
@@ -178,7 +192,7 @@ export class MiniBlender {
     /* ---------- sombreamento: Aramado, Sólidos, Material Preview, Renderizar ---------- */
     aplicarSombreamento() {
         const s = this.sombreamento;
-        this.cena.background = new THREE.Color(s === 'renderizar' ? 0x0d1129 : COR.fundo);
+        this.cena.background = new THREE.Color(s === 'renderizar' ? 0x404040 : COR.fundo);
         this.dirLuz.castShadow = s === 'renderizar';
         this.chao.visible = s === 'renderizar';
         this.hemi.intensity = s === 'renderizar' ? 0.5 : 1.6;
@@ -223,7 +237,7 @@ export class MiniBlender {
     }
     pegar(ev) {
         const rc = this.raio(ev);
-        const hits = rc.intersectObjects(this.objetos, true).filter((h) => h.object.visible && !(h.object.parent && h.object.parent.userData.contorno === h.object));
+        const hits = rc.intersectObjects(this.objetos, true).filter((h) => visivel(h.object) && !(h.object.parent && h.object.parent.userData.contorno === h.object));
         if (!hits.length) return null;
         let o = hits[0].object; while (o && !this.objetos.includes(o)) o = o.parent; return o;
     }
@@ -453,81 +467,298 @@ export class MiniBlender {
         }));
     }
 
-    /* ---------- menus: Shift+A, Ctrl+A, X ---------- */
-    abrirMenu(tipo) {
-        const menu = this.el('.bl-menu');
-        const itens = {
-            adicionar: ['Plano', 'Cubo', 'Círculo', 'Esfera UV', 'Ico Sphere', 'Cilindro', 'Cone', 'Toróide'],
-            aplicar: ['Localização', 'Rotação', 'Escala', 'Todas as transformações'],
-            apagar: ['Apagar'],
+    /* ---------- menus: Shift+A, Ctrl+A, X e os do cabeçalho (Visualizar, Selecionar, Adicionar, Objeto) ---------- */
+    definicaoMenu(tipo) {
+        const v = (nome) => () => { this.vista.eixo(nome); this.status(`Vista: ${this.vista.nome}.`); this.desenhar(); };
+        return {
+            adicionar: ['Adicionar › Malha', ['Plano', 'Cubo', 'Círculo', 'Esfera UV', 'Ico Sphere', 'Cilindro', 'Cone', 'Toróide'].map((t) => [t, '', () => this.adicionar(t)])],
+            aplicar: ['Aplicar', ['Localização', 'Rotação', 'Escala', 'Todas as transformações'].map((t) => [t, '', () => this.aplicar(t)])],
+            apagar: ['Apagar', [['Apagar', '', () => this.apagar()]]],
+            visualizar: ['Visualizar', [
+                ['Barra de Ferramentas', 'T', () => this.alternarPainel('t')], ['Barra Lateral', 'N', () => this.alternarPainel('n')], '-',
+                ['Câmera', 'Num 0', () => this.vistaCamera()], ['Frente', 'Num 1', v('frente')], ['Direita', 'Num 3', v('direita')], ['Topo', 'Num 7', v('topo')],
+                ['Perspectiva/Ortográfico', 'Num 5', () => this.alternarOrto()], '-',
+                ['Quadro Selecionado', 'Num .', () => this.enquadrar(false)], ['Enquadrar Tudo', 'Home', () => this.enquadrar(true)]]],
+            selecionar: ['Selecionar', [['Todos', 'A', () => this.selecionarTudo(true)], ['Nenhum', 'Alt A', () => this.selecionarTudo(false)], ['Inverter', 'Ctrl I', () => this.inverterSelecao()]]],
+            objeto: ['Objeto', [['Aplicar', 'Ctrl A', () => setTimeout(() => this.abrirMenu('aplicar', this.el('[data-menu="objeto"]')))], '-',
+                ['Ocultar selecionados', 'H', () => this.ocultar(true)], ['Mostrar ocultos', 'Alt H', () => this.ocultar(false)], '-',
+                ['Apagar', 'X', () => (this.sel.length ? this.apagar() : this.status('Nada selecionado.'))]]],
         }[tipo];
-        const titulo = { adicionar: 'Adicionar › Malha', aplicar: 'Aplicar', apagar: 'Apagar' }[tipo];
-        menu.innerHTML = `<p>${titulo}</p>` + itens.map((t) => `<button type="button" data-item="${t}">${t}</button>`).join('');
-        const r = this.areaVista.getBoundingClientRect();
-        menu.style.left = Math.min(r.width - 190, Math.max(8, this.mouse.x - r.left)) + 'px';
-        menu.style.top = Math.min(r.height - 40 - itens.length * 30, Math.max(8, this.mouse.y - r.top)) + 'px';
-        menu.hidden = false; menu.dataset.tipo = tipo;
-        menu.querySelector('button').focus();
     }
-    fecharMenu() { this.el('.bl-menu').hidden = true; this.areaVista.focus({ preventScroll: true }); }
-    escolherMenu(tipo, item) {
-        this.fecharMenu();
-        if (tipo === 'adicionar') {
-            this.salvarEstado();
-            const o = this.adicionarMalha(item, primitiva(item), this.cursor3D.clone());
-            o.userData.cor = [0xff3d5e, 0x3ee6f0, 0xffd166, 0x9b8cff, 0x5fd06b][this.objetos.length % 5];
-            this.aplicarSombreamento();
-            if (this.modo === 'edicao') this.alternarModo('objeto');
-            this.selecionar([o]);
-            this.status(`Adicionado: ${o.userData.nome}, no Cursor 3D. Ele entra na Coleção e aparece no Esquematizador.`);
-        } else if (tipo === 'aplicar') {
-            this.salvarEstado();
-            for (const o of this.sel.filter((x) => x.userData.tipo === 'malha')) {
-                const g = o.geometry, mat = new THREE.Matrix4();
-                if (item === 'Escala' || item === 'Todas as transformações') { mat.makeScale(o.scale.x, o.scale.y, o.scale.z); g.applyMatrix4(mat); o.scale.set(1, 1, 1); }
-                if (item === 'Rotação' || item === 'Todas as transformações') { mat.makeRotationFromQuaternion(o.quaternion); g.applyMatrix4(mat); o.quaternion.identity(); }
-                if (item === 'Localização' || item === 'Todas as transformações') { mat.makeTranslation(o.position.x, o.position.y, o.position.z); g.applyMatrix4(mat); o.position.set(0, 0, 0); }
-                g.computeVertexNormals(); g.computeBoundingSphere(); this.refazerContorno(o);
-            }
-            this.status(`Aplicar › ${item}: os valores foram gravados na malha. Veja a Barra Lateral: ${item === 'Escala' ? 'Escala voltou a 1, mas as Dimensões continuam iguais' : 'os valores voltaram ao padrão'}.`);
-        } else {
-            this.salvarEstado();
-            for (const o of this.sel) { this.cena.remove(o); this.objetos = this.objetos.filter((x) => x !== o); }
-            this.selecionar([]);
-            this.status('Apagado.');
+    abrirMenu(tipo, botao) {
+        const menu = this.el('.bl-menu');
+        const [titulo, itens] = this.definicaoMenu(tipo);
+        this.acoesMenu = itens.filter((x) => x !== '-').map((x) => x[2]);
+        let k = 0;
+        menu.innerHTML = `<p>${titulo}</p>` + itens.map((x) => (x === '-' ? '<hr>' : `<button type="button" data-mi="${k++}"><span>${x[0]}</span><small>${x[1]}</small></button>`)).join('');
+        const r = this.areaVista.getBoundingClientRect();
+        menu.hidden = false; menu.dataset.tipo = tipo;
+        const h = menu.offsetHeight, w = menu.offsetWidth;
+        let x = this.mouse.x - r.left, y = this.mouse.y - r.top;
+        if (botao) { x = botao.getBoundingClientRect().left - r.left; y = 2; }
+        menu.style.left = Math.max(4, Math.min(r.width - w - 4, x)) + 'px';
+        menu.style.top = Math.max(4, Math.min(r.height - h - 4, y)) + 'px';
+        menu.querySelector('button').focus({ preventScroll: true });
+    }
+    fecharMenu(foco = true) { this.el('.bl-menu').hidden = true; if (foco) this.areaVista.focus({ preventScroll: true }); }
+    adicionar(item) {
+        this.salvarEstado();
+        const o = this.adicionarMalha(NOME_NOVO[item] || item, primitiva(item), this.cursor3D.clone());
+        o.userData.cor = [0xff3d5e, 0x3ee6f0, 0xffd166, 0x9b8cff, 0x5fd06b][this.objetos.length % 5];
+        this.aplicarSombreamento();
+        if (this.modo === 'edicao') this.alternarModo('objeto');
+        this.selecionar([o]);
+        this.status(`Adicionado: ${o.userData.nome}, no Cursor 3D. Ele entra na coleção Collection e aparece no Esquematizador (canto superior direito).`);
+    }
+    aplicar(item) {
+        this.salvarEstado();
+        for (const o of this.sel.filter((x) => x.userData.tipo === 'malha')) {
+            const g = o.geometry, mat = new THREE.Matrix4();
+            if (item === 'Escala' || item === 'Todas as transformações') { mat.makeScale(o.scale.x, o.scale.y, o.scale.z); g.applyMatrix4(mat); o.scale.set(1, 1, 1); }
+            if (item === 'Rotação' || item === 'Todas as transformações') { mat.makeRotationFromQuaternion(o.quaternion); g.applyMatrix4(mat); o.quaternion.identity(); }
+            if (item === 'Localização' || item === 'Todas as transformações') { mat.makeTranslation(o.position.x, o.position.y, o.position.z); g.applyMatrix4(mat); o.position.set(0, 0, 0); }
+            g.computeVertexNormals(); g.computeBoundingSphere(); this.refazerContorno(o);
         }
+        this.status(`Aplicar › ${item}: os valores foram gravados na malha. ${item === 'Escala' ? 'Escala voltou a 1.000, mas as Dimensions (Barra Lateral, N) continuam iguais.' : 'Os valores voltaram ao padrão nas Propriedades.'}`);
+        this.desenhar();
+    }
+    apagar() {
+        this.salvarEstado();
+        if (this.modo === 'edicao') this.alternarModo('objeto');
+        for (const o of this.sel) { this.cena.remove(o); this.objetos = this.objetos.filter((x) => x !== o); }
+        this.selecionar([]);
+        this.status('Apagado. Ctrl+Z desfaz.');
+    }
+    selecionarTudo(sim) {
+        if (this.edicao) { if (sim) this.edicao.unicos.forEach((_, i) => this.edicao.sel.add(i)); else this.edicao.sel.clear(); this.atualizarEdicao(); return; }
+        this.selecionar(sim ? this.objetos.filter((o) => o.visible) : []);
+    }
+    inverterSelecao() {
+        if (this.edicao) { const e = this.edicao; e.unicos.forEach((_, i) => (e.sel.has(i) ? e.sel.delete(i) : e.sel.add(i))); this.atualizarEdicao(); return; }
+        this.selecionar(this.objetos.filter((o) => o.visible && !this.sel.includes(o)));
+    }
+    ocultar(sim) {
+        if (this.modo === 'edicao') return this.status('No mini Blender, Ocultar funciona só no Modo de objeto.');
+        if (sim) {
+            if (!this.sel.length) return this.status('Nada selecionado para ocultar.');
+            this.sel.forEach((o) => { o.visible = false; }); this.selecionar([]);
+            this.status('Ocultado (H). O olho dele no Esquematizador ficou fechado; Alt+H mostra de novo.');
+        } else {
+            const ocultos = this.objetos.filter((o) => !o.visible); ocultos.forEach((o) => { o.visible = true; }); this.selecionar(ocultos);
+            this.status(ocultos.length ? 'Alt+H: os ocultos voltaram, já selecionados.' : 'Nada estava oculto.');
+        }
+    }
+    alternarPainel(qual) {
+        if (qual === 'n') { this.raiz.classList.toggle('com-n'); this.status(this.raiz.classList.contains('com-n') ? 'Barra Lateral (N) aberta na aba Item: Localização, Rotação, Escala e Dimensions (em inglês no Blender 5.2).' : 'Barra Lateral fechada. N, ou a setinha ‹ na borda direita da vista, abre de novo.'); }
+        else { this.raiz.classList.toggle('sem-t'); this.status(this.raiz.classList.contains('sem-t') ? 'Barra de Ferramentas oculta (T mostra de novo).' : 'Barra de Ferramentas visível.'); }
+        this.redimensionar();
+    }
+    alternarOrto() {
+        this.vista.orto = !this.vista.orto;
+        this.vista.nome = this.vista.orto ? 'User Orthographic' : 'User Perspective';
+        this.status(`Vista: ${this.vista.nome} (Num 5).`); this.desenhar();
+    }
+    vistaCamera() {
+        const c = this.objetos.find((o) => o.userData.tipo === 'camera');
+        if (!c) return this.status('Não há câmera na cena.');
+        const d = c.position.clone();
+        this.vista.alvo.set(0, 0, 0); this.vista.dist = d.length(); this.vista.yaw = Math.atan2(d.y, d.x); this.vista.pitch = Math.asin(d.z / d.length());
+        this.vista.orto = false; this.vista.nome = 'Camera Perspective';
+        this.status('Vista da câmera (Num 0): é o enquadramento que sai no render.'); this.desenhar();
+    }
+
+    /* ---------- apetrecho de navegação: as bolinhas X, Y, Z no canto da vista ---------- */
+    desenharGizmo() {
+        const cv = this.gizmo; if (!cv) return;
+        const w = cv.clientWidth; if (!w) return;
+        const dpr = Math.min(2, devicePixelRatio);
+        if (cv.width !== Math.round(w * dpr)) { cv.width = cv.height = Math.round(w * dpr); }
+        const ctx = cv.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, w);
+        const inv = this.vista.cam.quaternion.clone().invert();
+        const R = w / 2, raio = w * 0.36, br = w * 0.095;
+        const itens = [];
+        for (const [nome, cor, x, y, z] of [['X', '#ff3352', 1, 0, 0], ['Y', '#8bdc00', 0, 1, 0], ['Z', '#2890ff', 0, 0, 1]]) {
+            for (const s of [1, -1]) {
+                const v = new THREE.Vector3(x * s, y * s, z * s).applyQuaternion(inv); // espaço da câmera: z positivo = mais perto
+                itens.push({ nome, s, cor, x: R + v.x * raio, y: R - v.y * raio, z: v.z });
+            }
+        }
+        itens.sort((a, b) => a.z - b.z);
+        ctx.font = `700 ${Math.round(br * 1.25)}px Inter, system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        for (const it of itens) {
+            if (it.s > 0) { ctx.strokeStyle = it.cor; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(R, R); ctx.lineTo(it.x, it.y); ctx.stroke(); }
+            ctx.beginPath(); ctx.arc(it.x, it.y, br, 0, Math.PI * 2);
+            if (it.s > 0) { ctx.fillStyle = it.cor; ctx.fill(); ctx.fillStyle = '#111'; ctx.fillText(it.nome, it.x, it.y + 0.5); }
+            else { ctx.globalAlpha = 0.35; ctx.fillStyle = it.cor; ctx.fill(); ctx.globalAlpha = 1; ctx.strokeStyle = it.cor; ctx.lineWidth = 1.2; ctx.stroke(); }
+        }
+        this.gizmoItens = itens.map((it) => ({ ...it, br }));
+    }
+    clicarGizmo(ev) {
+        const r = this.gizmo.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
+        const alvo = (this.gizmoItens || []).filter((it) => Math.hypot(it.x - x, it.y - y) <= it.br + 3).sort((a, b) => b.z - a.z)[0];
+        if (!alvo) return;
+        const vista = { X1: 'direita', 'X-1': 'esquerda', Y1: 'tras', 'Y-1': 'frente', Z1: 'topo', 'Z-1': 'base' }[alvo.nome + alvo.s];
+        this.vista.eixo(vista);
+        this.status(`Vista: ${this.vista.nome}. Você clicou na bolinha ${alvo.s > 0 ? alvo.nome : 'sem letra do lado −' + alvo.nome}: a vista passa a olhar daquele lado.`);
+        this.desenhar();
+    }
+
+    /* ---------- ferramentas ativas (Barra de Ferramentas) e suas alças sobre o objeto ---------- */
+    montarAlcas() {
+        const g = new THREE.Group();
+        this.planoFrente = new THREE.Plane();
+        const mat = (cor) => new THREE.MeshBasicMaterial({ color: cor, depthTest: false, depthWrite: false, transparent: true });
+        const invisivel = new THREE.MeshBasicMaterial({ visible: false });
+        const cores = { X: COR.eixoX, Y: COR.eixoY, Z: COR.eixoZ };
+        const partes = [];
+        const add = (m, ferr, eixo, extra = {}) => { m.userData = { ferr, eixo, cor: m.material.visible ? m.material.color.getHex() : null, ...extra }; m.renderOrder = 30; g.add(m); partes.push(m); };
+        for (const e of 'XYZ') {
+            const giro = { X: [0, 0, -Math.PI / 2], Y: [0, 0, 0], Z: [Math.PI / 2, 0, 0] }[e]; // cilindro nasce em pé (Y)
+            const linha = (c) => new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, c, 6).translate(0, c / 2 + 0.2, 0), mat(cores[e]));
+            const pega = () => new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 1.0, 6).translate(0, 0.7, 0), invisivel);
+            // Mover: seta com ponta de cone
+            const ponta = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.24, 14).translate(0, 1.08, 0), mat(cores[e]));
+            for (const m of [linha(0.78), ponta, pega()]) { m.rotation.set(...giro); add(m, 'G', e); }
+            // Redimensionar: haste com cubinho na ponta
+            const cubo = new THREE.Mesh(new THREE.SphereGeometry(0.075, 16, 10).translate(0, 1.0, 0), mat(cores[e]));
+            for (const m of [linha(0.72), cubo, pega()]) { m.rotation.set(...giro); add(m, 'S', e); }
+            // Rotacionar: anel em volta do eixo
+            const roda = { X: [0, Math.PI / 2, 0], Y: [Math.PI / 2, 0, 0], Z: [0, 0, 0] }[e];
+            const anel = new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.016, 6, 96), mat(cores[e]));
+            anel.material.clippingPlanes = [this.planoFrente];
+            for (const m of [anel, new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.09, 6, 48), invisivel)]) { m.rotation.set(...roda); add(m, 'R', e); }
+            // quadradinho de plano (Mover e Redimensionar): move ou escala nos outros dois eixos, sem mexer neste
+            const pos = { X: [0, 0.38, 0.38], Y: [0.38, 0, 0.38], Z: [0.38, 0.38, 0] }[e];
+            const vira = { X: [0, Math.PI / 2, 0], Y: [Math.PI / 2, 0, 0], Z: [0, 0, 0] }[e];
+            for (const ferr of ['G', 'S']) {
+                const q = new THREE.Mesh(new THREE.PlaneGeometry(0.12, 0.12), mat(cores[e])); q.material.opacity = 0.75; q.material.side = THREE.DoubleSide;
+                q.position.set(...pos); q.rotation.set(...vira); add(q, ferr, e, { plano: true });
+            }
+        }
+        // círculos brancos voltados para a vista: Mover livre (no centro), girar em volta da vista e escalar por igual (por fora)
+        for (const [raio, ferr] of [[0.17, 'G'], [1.08, 'R'], [1.2, 'S'], [0.17, 'S']]) {
+            add(new THREE.Mesh(new THREE.TorusGeometry(raio, 0.012, 4, 64), mat(0xffffff)), ferr, null, { tela: true });
+            add(new THREE.Mesh(new THREE.TorusGeometry(raio, 0.08, 4, 40), invisivel), ferr, null, { tela: true });
+        }
+        g.visible = false; this.cena.add(g);
+        this.alcas = { grupo: g, partes };
+        this.ferramenta = 'sel';
+    }
+    atualizarAlcas() {
+        const { grupo, partes } = this.alcas, f = this.ferramenta, m = this.modal;
+        const centro = f === 'sel' ? null : this.centroSelecao();
+        const temSel = this.modo === 'edicao' ? this.edicao && this.edicao.sel.size : this.sel.length;
+        grupo.visible = !!(centro && temSel && (!m || m.alca));
+        if (!grupo.visible) return;
+        grupo.position.copy(centro);
+        const cam = this.vista.cam;
+        grupo.scale.setScalar(this.vista.orto ? (cam.top - cam.bottom) * 0.15 : cam.position.distanceTo(centro) * 0.11);
+        const paraCam = this.vista.orto ? new THREE.Vector3(0, 0, 1).applyQuaternion(cam.quaternion) : cam.position.clone().sub(centro).normalize();
+        this.planoFrente.setFromNormalAndCoplanarPoint(paraCam, centro.clone().addScaledVector(paraCam, -0.02 * grupo.scale.x));
+        for (const p of partes) {
+            const u = p.userData;
+            let ver = f === 'T' ? (u.ferr === 'G' || (u.ferr === 'R' && !u.tela)) : u.ferr === f;
+            if (f === 'T' && u.plano) ver = false;
+            if (m && m.alca) ver = ver && u.ferr === m.tipo && u.eixo === m.eixo && !!u.plano === !!m.excluir; // arrastando: só a alça em uso
+            p.visible = ver;
+            if (u.tela) p.quaternion.copy(cam.quaternion);
+            if (u.cor !== null) p.material.color.set(this.alcaSobre && this.alcaSobre.userData.ferr === u.ferr && this.alcaSobre.userData.eixo === u.eixo ? new THREE.Color(u.cor).lerp(new THREE.Color(0xffffff), 0.5) : u.cor);
+        }
+    }
+    pegarAlca(ev) {
+        if (!this.alcas.grupo.visible) return null;
+        const hits = this.raio(ev).intersectObjects(this.alcas.partes.filter((p) => p.visible), false);
+        return hits.length ? hits[0].object : null;
+    }
+    definirFerramenta(f) {
+        this.ferramenta = f;
+        this.raiz.querySelectorAll('.blx-ferr [data-ferr]').forEach((b) => {
+            const ativo = b.dataset.ferr === f, img = b.querySelector('img[data-ico]');
+            b.classList.toggle('ativo', ativo);
+            if (img) img.src = `renders/ui/f-${img.dataset.ico}${ativo ? '-ativa' : ''}.png`; // ícone real, azul quando ativo
+        });
+        const msg = {
+            sel: 'Caixa de Seleção (ferramenta padrão): clique seleciona; Shift+clique soma à seleção.',
+            G: 'Ferramenta Mover: arraste uma seta colorida para mover só naquele eixo, um quadradinho colorido para mover no plano (sem sair dele) ou o círculo branco do centro para mover livre. O atalho G faz o mesmo sem trocar de ferramenta.',
+            R: 'Ferramenta Rotacionar: arraste um anel colorido para girar em volta daquele eixo, ou o anel branco de fora para girar em volta da vista. Atalho: R.',
+            S: 'Ferramenta Redimensionar: arraste a bolinha de um eixo para esticar só nele, um quadradinho para escalar nos outros dois eixos, ou o anel branco de fora para escalar por igual. Atalho: S.',
+            T: 'Ferramenta Transformações: setas para mover e anéis para girar, juntos.',
+        }[f];
+        this.status(msg + (f !== 'sel' && !this.sel.length ? ' Selecione um objeto para ver as alças.' : ''));
         this.desenhar();
     }
 
     /* ---------- vista: teclado numérico e enquadrar ---------- */
     enquadrar(todos) {
-        const lista = todos ? this.objetos : this.sel;
+        const lista = (todos ? this.objetos : this.sel).filter((o) => o.visible);
         if (!lista.length) return;
         const caixa = new THREE.Box3(); lista.forEach((o) => caixa.expandByObject(o));
         caixa.getCenter(this.vista.alvo);
         this.vista.dist = Math.max(4, caixa.getSize(new THREE.Vector3()).length() * 1.6);
-        this.status(todos ? 'Frame All (Home): todos os objetos na tela.' : 'Quadro Selecionado (Num .): a vista centraliza na seleção.');
+        this.status(todos ? 'Enquadrar Tudo (Home): todos os objetos na tela.' : 'Quadro Selecionado (Num .): a vista centraliza na seleção.');
         this.desenhar();
     }
 
     /* ---------- painéis: Barra Lateral (N), Esquematizador, cabeçalho da vista ---------- */
+    camposTransf(o, comDim) {
+        const rot = new THREE.Euler().setFromQuaternion(o.quaternion, 'XYZ');
+        let dim = null;
+        if (o.geometry) { o.geometry.computeBoundingBox(); dim = o.geometry.boundingBox.getSize(new THREE.Vector3()).multiply(o.scale); }
+        const vals = {
+            loc: [0, 1, 2].map((i) => fmtM(o.position.getComponent(i))),
+            rot: [rot.x, rot.y, rot.z].map((x) => fmtG(x / GRAU)),
+            esc: [0, 1, 2].map((i) => fmt(o.scale.getComponent(i), 3)),
+            dim: dim ? [dim.x, dim.y, dim.z].map(fmtM) : ['0 m', '0 m', '0 m'],
+        };
+        const campo = (c, rotulo, i, extra = '') => `<input class="blx-campo" data-campo="${c}" data-i="${i}" value="${vals[c][i]}" aria-label="${rotulo} ${'XYZ'[i]}" inputmode="decimal" spellcheck="false"${extra}>`;
+        if (comDim) {
+            // Barra Lateral: "Localização:" em cima e as linhas X, Y, Z embaixo (Dimensions continua em inglês no 5.2)
+            const grupo = (c, rotulo, extra = '') => `<span class="blx-n-grupo">${rotulo}:</span>` + [0, 1, 2].map((i) => `<span class="blx-n-eixo">${'XYZ'[i]}</span>${campo(c, rotulo, i, extra)}`).join('');
+            return `<div class="blx-campos blx-campos-n">${grupo('loc', 'Localização')}${grupo('rot', 'Rotação')}<span class="blx-lista blx-n-cheio">Euler XYZ <i>▾</i></span>${grupo('esc', 'Escala')}${grupo('dim', 'Dimensions', dim ? '' : ' readonly')}</div>`;
+        }
+        // Propriedades: "Localização X" na primeira linha, depois só Y e Z
+        const bloco = (c, rotulo) => [0, 1, 2].map((i) => `<span class="${i === 0 ? 'grupo-ini' : ''}">${i === 0 ? rotulo + ' X' : 'XYZ'[i]}</span>${campo(c, rotulo, i).replace('class="blx-campo"', `class="blx-campo${i === 0 ? ' grupo-ini' : ''}"`)}`).join('');
+        return `<div class="blx-campos">${bloco('loc', 'Localização')}${bloco('rot', 'Rotação')}<span class="grupo-ini">Modo</span><span class="blx-lista grupo-ini">Euler XYZ <i>▾</i></span>${bloco('esc', 'Escala')}</div>`;
+    }
     atualizarPaineis() {
         const o = this.ativo;
-        const n = this.el('.bl-n');
-        if (o) {
-            const rot = new THREE.Euler().setFromQuaternion(o.quaternion, 'XYZ');
-            let dim = ['–', '–', '–'];
-            if (o.geometry) { o.geometry.computeBoundingBox(); const s = o.geometry.boundingBox.getSize(new THREE.Vector3()).multiply(o.scale); dim = [s.x, s.y, s.z].map(fmtM); }
-            const linha = (r, v) => `<div><dt>${r}</dt><dd>${v}</dd></div>`;
-            n.innerHTML = `<p>Transformações · ${o.userData.nome}</p><dl>` +
-                ['X', 'Y', 'Z'].map((k, i) => linha('Localização ' + k, fmtM(o.position.getComponent(i)))).join('') +
-                ['X', 'Y', 'Z'].map((k, i) => linha('Rotação ' + k, fmt([rot.x, rot.y, rot.z][i] / GRAU, 1) + '°')).join('') +
-                ['X', 'Y', 'Z'].map((k, i) => linha('Escala ' + k, fmt(o.scale.getComponent(i), 3))).join('') +
-                ['X', 'Y', 'Z'].map((k, i) => linha('Dimensões ' + k, dim[i])).join('') + '</dl>';
-        } else n.innerHTML = '<p>Transformações</p><dl><div><dt>nada selecionado</dt><dd></dd></div></dl>';
-        const lista = this.el('.bl-outliner ul');
-        lista.innerHTML = this.objetos.map((x, i) => `<li><button type="button" data-i="${i}" class="${x === this.ativo ? 'ativo' : this.sel.includes(x) ? 'sel' : ''}">${x.userData.nome}</button></li>`).join('');
-        this.el('.bl-info').textContent = `${this.vista.orto && this.vista.nome.includes('Ortográfica') ? this.vista.nome : this.vista.orto ? 'Ortográfica do usuário' : this.vista.nome}\n(1) Coleção | ${this.ativo ? this.ativo.userData.nome : '—'}`;
+        // não redesenha o painel em que a pessoa está digitando
+        const livre = (el) => !el.contains(document.activeElement);
+        const props = this.el('.blx-props-cont'), n = this.el('.bl-n');
+        if (props && livre(props)) {
+            props.innerHTML = o ? `<div class="blx-titulo-obj">${usar(ICONE[o.userData.tipo][0])}<input class="blx-campo" value="${o.userData.nome}" readonly aria-label="Nome do objeto">${usar('bi-alfinete')}</div>
+                <div class="blx-painel"><p>Transformações</p>${this.camposTransf(o, false)}</div>` +
+                ['Transformações delta', 'Relações', 'Collections', 'Instancing', 'Caminhos de movimento', 'Visibilidade', 'Viewport Display'].map((t) => `<div class="blx-painel fechado"><p>${t}</p></div>`).join('')
+                : '<p class="blx-nada">Nenhum objeto ativo. Clique num objeto na vista ou no Esquematizador.</p>';
+        }
+        if (n && livre(n)) {
+            n.innerHTML = `<div class="blx-painel"><p>Transformações</p>${o ? this.camposTransf(o, true) : '<div class="blx-nada">Nada selecionado.</div>'}</div>`;
+        }
+        const ordem = [...this.objetos].sort((a, b) => a.userData.nome.localeCompare(b.userData.nome));
+        this.el('.blx-arvore').innerHTML =
+            `<li><span class="seta">⌄</span><span class="nome">${usar('bi-colecao')}Coleção da Cena</span></li>` +
+            `<li style="padding-left:12px"><span class="seta">⌄</span>${usar('bi-marcado')}<span class="nome">${usar('bi-colecao')}Collection</span><span class="olho">${usar('bi-olho')}</span>${usar('bi-render', 'render')}</li>` +
+            ordem.map((x) => {
+                const i = this.objetos.indexOf(x), ic = ICONE[x.userData.tipo];
+                return `<li class="${this.sel.includes(x) ? 'sel' : ''} ${x === this.ativo ? 'ativo' : ''}" style="padding-left:34px"><span class="seta">›</span>` +
+                    `<button type="button" class="nome" data-i="${i}">${usar(ic[0])}${x.userData.nome}${usar(ic[1], 'dado')}</button>` +
+                    `<button type="button" class="olho ${x.visible ? '' : 'oculto'}" data-olho="${i}" title="Ocultar ou mostrar na janela de exibição (H / Alt+H)">${usar(x.visible ? 'bi-olho' : 'bi-olho-f')}<span class="sr">${x.visible ? 'Ocultar' : 'Mostrar'} ${x.userData.nome}</span></button>${usar('bi-render', 'render')}</li>`;
+            }).join('');
+        this.el('.bl-info').textContent = `${this.vista.nome}\n(1) Collection | ${this.ativo ? this.ativo.userData.nome : ''}`;
+    }
+    editarCampo(inp) {
+        const o = this.ativo; if (!o) return;
+        const v = parseFloat(inp.value.replace(',', '.').replace(/[^0-9.eE+-]/g, ''));
+        if (!Number.isFinite(v)) return this.status('Valor inválido: digite só o número (ex.: 1.5).');
+        this.salvarEstado();
+        const i = +inp.dataset.i, campo = inp.dataset.campo;
+        if (campo === 'loc') o.position.setComponent(i, v);
+        else if (campo === 'esc') o.scale.setComponent(i, v);
+        else if (campo === 'rot') { const e = new THREE.Euler().setFromQuaternion(o.quaternion, 'XYZ'); e[['x', 'y', 'z'][i]] = v * GRAU; o.quaternion.setFromEuler(e); }
+        else if (campo === 'dim' && o.geometry) { o.geometry.computeBoundingBox(); const base = o.geometry.boundingBox.getSize(new THREE.Vector3()).getComponent(i); if (base > 1e-6) o.scale.setComponent(i, v / base); }
+        if (this.edicao) this.atualizarEdicao();
+        this.status(`${inp.getAttribute('aria-label')} = ${v}. Digitar o valor exato é o jeito mais preciso de posicionar.`);
     }
     status(t) { const s = this.el('.bl-status'); if (s) s.textContent = t; }
 
@@ -539,11 +770,15 @@ export class MiniBlender {
         vista.addEventListener('pointermove', (e) => {
             this.mouse = { x: e.clientX, y: e.clientY };
             if (this.modal) return this.aplicarModal();
-            if (!arrasto) return;
+            if (!arrasto) {
+                if (this.ferramenta !== 'sel' && e.target === this.canvas) { const a = this.pegarAlca(e); if (a !== this.alcaSobre) { this.alcaSobre = a; this.canvas.style.cursor = a ? 'pointer' : ''; this.desenhar(); } }
+                return;
+            }
             const dx = e.clientX - arrasto.x, dy = e.clientY - arrasto.y; arrasto.x = e.clientX; arrasto.y = e.clientY;
+            arrasto.moveu = (arrasto.moveu || 0) + Math.abs(dx) + Math.abs(dy);
             if (arrasto.tipo === 'orbita') {
                 this.vista.yaw -= dx * 0.008; this.vista.pitch = Math.max(-1.55, Math.min(1.55, this.vista.pitch + dy * 0.008));
-                if (this.vista.orto && this.vista.nome !== 'Perspectiva do usuário') { this.vista.orto = false; this.vista.nome = 'Perspectiva do usuário'; }
+                if (!/^User/.test(this.vista.nome)) { this.vista.orto = false; this.vista.nome = 'User Perspective'; } // sair de uma vista de eixo volta à perspectiva
             } else if (arrasto.tipo === 'pan') {
                 const c = this.vista.cam, k = this.vista.dist * 0.0016;
                 const dir = new THREE.Vector3(); c.getWorldDirection(dir);
@@ -555,9 +790,21 @@ export class MiniBlender {
         vista.addEventListener('pointerdown', (e) => {
             vista.focus({ preventScroll: true });
             this.mouse = { x: e.clientX, y: e.clientY };
+            if (e.target === this.gizmo) { arrasto = { tipo: 'orbita', gizmo: true, x: e.clientX, y: e.clientY }; vista.setPointerCapture(e.pointerId); return; }
+            if (e.target.closest('.blx-n, .bl-menu, .bl-f9, .blx-ferr, .blx-navbtn, .blx-abre-n')) { if (!e.target.closest('[data-nav]')) return; }
             const botaoNav = e.target.closest('[data-nav]');
             if (botaoNav) { arrasto = { tipo: botaoNav.dataset.nav, x: e.clientX, y: e.clientY }; vista.setPointerCapture(e.pointerId); return; }
             if (this.modal) { e.preventDefault(); return e.button === 2 ? this.cancelarModal() : this.confirmarModal(); }
+            // ferramenta ativa: arrastar uma alça (seta, anel ou cubinho)
+            if (e.button === 0 && this.ferramenta !== 'sel' && e.target === this.canvas) {
+                const a = this.pegarAlca(e);
+                if (a) {
+                    e.preventDefault();
+                    this.iniciarModal(a.userData.ferr);
+                    if (this.modal) { Object.assign(this.modal, { eixo: a.userData.eixo, excluir: !!a.userData.plano, alca: true }); this.aplicarModal(); vista.setPointerCapture(e.pointerId); }
+                    return;
+                }
+            }
             const orbita = e.button === 1 || (this.emular3 && e.button === 0 && e.altKey);
             if (orbita) { e.preventDefault(); arrasto = { tipo: e.shiftKey ? 'pan' : (e.ctrlKey ? 'zoom' : 'orbita'), x: e.clientX, y: e.clientY }; vista.setPointerCapture(e.pointerId); return; }
             if (e.button === 2 && e.shiftKey) {
@@ -575,7 +822,22 @@ export class MiniBlender {
             const o = this.pegar(e);
             this.selecionar(o ? [o] : [], e.shiftKey);
         });
-        vista.addEventListener('pointerup', () => { arrasto = null; });
+        vista.addEventListener('pointerup', (e) => {
+            if (this.modal && this.modal.alca) this.confirmarModal();
+            if (arrasto && arrasto.gizmo && (arrasto.moveu || 0) < 4) this.clicarGizmo(e);
+            arrasto = null;
+        });
+        // campos numéricos das Propriedades e da Barra Lateral
+        this.raiz.addEventListener('focusin', (e) => { const c = e.target.closest('.blx-campo[data-campo]'); if (c && !c.readOnly) { c.value = c.value.replace(/[^0-9.eE+-]/g, ''); c.select(); } });
+        this.raiz.addEventListener('change', (e) => { const c = e.target.closest('.blx-campo[data-campo]'); if (c) this.editarCampo(c); });
+        this.raiz.addEventListener('keydown', (e) => {
+            const c = e.target.closest('.blx-campo[data-campo]'); if (!c) return;
+            e.stopPropagation();
+            if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); if (e.key === 'Escape') c.dataset.cancelar = '1'; c.blur(); }
+        });
+        this.raiz.addEventListener('focusout', (e) => { if (e.target.closest('.blx-campo[data-campo]')) setTimeout(() => this.desenhar()); });
+        // clicar fora fecha o menu aberto
+        document.addEventListener('pointerdown', (e) => { const m = this.el('.bl-menu'); if (!m.hidden && !m.contains(e.target) && !e.target.closest('[data-menu]')) this.fecharMenu(false); });
         vista.addEventListener('wheel', (e) => { e.preventDefault(); this.vista.dist = Math.max(1.5, this.vista.dist * (e.deltaY > 0 ? 1.12 : 0.89)); this.desenhar(); }, { passive: false });
         vista.addEventListener('keydown', (e) => this.tecla(e));
 
@@ -588,11 +850,20 @@ export class MiniBlender {
             else if (b.dataset.acao === 'numpad') { this.emularNumpad = !this.emularNumpad; b.setAttribute('aria-pressed', String(this.emularNumpad)); this.status(this.emularNumpad ? 'Emular teclado numérico: as teclas 1 a 0 do teclado comum agem como as do numérico.' : 'Teclado numérico normal.'); }
             else if (b.dataset.acao === 'emular3') { this.emular3 = !this.emular3; b.setAttribute('aria-pressed', String(this.emular3)); this.status(this.emular3 ? 'Emular mouse de 3 botões: Alt + botão esquerdo faz a órbita (Alt+Shift desloca).' : 'Mouse de 3 botões.'); }
             else if (b.dataset.selmodo && this.edicao) { this.selModo = b.dataset.selmodo; this.atualizarEdicao(); }
-            else if (b.dataset.ferr) { vista.focus({ preventScroll: true }); this.iniciarModal(b.dataset.ferr); }
-            else if (b.dataset.vista) { this.vista.eixo(b.dataset.vista); this.desenhar(); }
-            else if (b.dataset.acao === 'orto') { this.vista.orto = !this.vista.orto; this.vista.nome = this.vista.orto ? 'Ortográfica do usuário' : 'Perspectiva do usuário'; this.desenhar(); }
-            else if (b.dataset.item) this.escolherMenu(this.el('.bl-menu').dataset.tipo, b.dataset.item);
-            else if (b.closest('.bl-outliner') && b.dataset.i) { if (this.modo === 'edicao') this.alternarModo('objeto'); this.selecionar([this.objetos[+b.dataset.i]], e.shiftKey); }
+            else if (b.dataset.ferr) this.definirFerramenta(b.dataset.ferr);
+            else if (b.dataset.ferrFalsa) this.status({
+                Cursor: 'Cursor: no Blender, com esta ferramenta um clique põe o Cursor 3D. Aqui, use Shift + botão direito do mouse no chão.',
+                Anotar: 'Anotar: desenha à mão livre sobre a cena, para lembretes. Não foi incluída no mini Blender.',
+                Medida: 'Medida: arraste entre dois pontos para medir a distância. Não foi incluída no mini Blender.',
+                'Adicionar cubo': 'Adicionar cubo: arraste na cena para desenhar um cubo. Aqui, use Shift+A → Cubo.',
+            }[b.dataset.ferrFalsa]);
+            else if (b.dataset.acao === 'orto') this.alternarOrto();
+            else if (b.dataset.acao === 'camera') this.vistaCamera();
+            else if (b.dataset.acao === 'lateral') this.alternarPainel('n');
+            else if (b.dataset.menu) { const m = this.el('.bl-menu'); if (!m.hidden && m.dataset.tipo === b.dataset.menu) this.fecharMenu(); else this.abrirMenu(b.dataset.menu, b); }
+            else if (b.dataset.mi !== undefined) { const f = this.acoesMenu[+b.dataset.mi]; this.fecharMenu(); f(); }
+            else if (b.dataset.olho) { const o = this.objetos[+b.dataset.olho]; o.visible = !o.visible; if (!o.visible) this.selecionar(this.sel.filter((x) => x !== o)); this.status(o.visible ? `${o.userData.nome} visível de novo.` : `${o.userData.nome} oculto na vista (o olho fechou). Clique no olho de novo, ou Alt+H, para mostrar.`); this.desenhar(); }
+            else if (b.closest('.bl-outliner') && b.dataset.i) { if (this.modo === 'edicao') this.alternarModo('objeto'); const o = this.objetos[+b.dataset.i]; if (!o.visible) return this.status('Objeto oculto: abra o olho dele para selecionar.'); this.selecionar([o], e.shiftKey); }
         });
         this.el('.bl-menu').addEventListener('keydown', (e) => {
             const bs = [...this.el('.bl-menu').querySelectorAll('button')], i = bs.indexOf(document.activeElement);
@@ -623,8 +894,8 @@ export class MiniBlender {
             if (num === '1') this.vista.eixo(e.ctrlKey ? 'tras' : 'frente');
             else if (num === '3') this.vista.eixo(e.ctrlKey ? 'esquerda' : 'direita');
             else if (num === '7') this.vista.eixo(e.ctrlKey ? 'base' : 'topo');
-            else if (num === '5') { this.vista.orto = !this.vista.orto; this.vista.nome = this.vista.orto ? 'Ortográfica do usuário' : 'Perspectiva do usuário'; }
-            else if (num === '0') { const c = this.objetos.find((o) => o.userData.tipo === 'camera'); if (c) { const d = c.position.clone(); this.vista.alvo.set(0, 0, 0); this.vista.dist = d.length(); this.vista.yaw = Math.atan2(d.y, d.x); this.vista.pitch = Math.asin(d.z / d.length()); this.vista.orto = false; this.vista.nome = 'Perspectiva da câmera'; } }
+            else if (num === '5') return this.alternarOrto();
+            else if (num === '0') return this.vistaCamera();
             else if (num === 'Decimal' || num === '.') return this.enquadrar(false);
             this.status(`Vista: ${this.vista.nome}.`);
             return this.desenhar();
@@ -635,17 +906,19 @@ export class MiniBlender {
         if (e.ctrlKey && (k === 'a' || k === 'A')) { usar(); if (this.modo === 'objeto') this.abrirMenu('aplicar'); return; }
         if (e.shiftKey && (k === 'A' || k === 'a')) { usar(); return this.abrirMenu('adicionar'); }
         if (e.altKey && (k === 'z' || k === 'Z')) { usar(); this.raioX = !this.raioX; this.aplicarSombreamento(); return this.status(this.raioX ? 'Raio-X ligado (Alt+Z).' : 'Raio-X desligado.'); }
-        if (e.altKey && (k === 'a' || k === 'A')) { usar(); if (this.edicao) { this.edicao.sel.clear(); this.atualizarEdicao(); } else this.selecionar([]); return; }
+        if (e.altKey && (k === 'a' || k === 'A')) { usar(); return this.selecionarTudo(false); }
+        if (e.ctrlKey && (k === 'i' || k === 'I')) { usar(); return this.inverterSelecao(); }
+        if (k === 'h' || k === 'H') { usar(); return this.ocultar(!e.altKey); }
         if (k === 'Tab') { usar(); return this.alternarModo(this.modo === 'objeto' ? 'edicao' : 'objeto'); }
         if (k === 'F9') { usar(); return this.mostrarF9(true); }
         if (/^[gG]$/.test(k)) { usar(); return this.iniciarModal('G'); }
         if (/^[rR]$/.test(k)) { usar(); return this.iniciarModal('R'); }
         if (/^[sS]$/.test(k)) { usar(); return this.iniciarModal('S'); }
-        if (/^[aA]$/.test(k)) { usar(); if (this.edicao) { this.edicao.unicos.forEach((_, i) => this.edicao.sel.add(i)); this.atualizarEdicao(); } else this.selecionar(this.objetos.slice()); return; }
+        if (/^[aA]$/.test(k)) { usar(); return this.selecionarTudo(true); }
         if ((k === 'x' || k === 'X' || k === 'Delete') && this.modo === 'objeto') { usar(); if (this.sel.length) this.abrirMenu('apagar'); return; }
         if (this.modo === 'edicao' && /^[123]$/.test(k)) { usar(); this.selModo = ['vertices', 'arestas', 'faces'][+k - 1]; this.atualizarEdicao(); return this.status(['Vértices', 'Arestas', 'Faces'][+k - 1] + ' (tecla ' + k + ').'); }
-        if (k === 'n' || k === 'N') { usar(); this.raiz.classList.toggle('sem-n'); return this.redimensionar(); }
-        if (k === 't' || k === 'T') { usar(); this.raiz.classList.toggle('sem-t'); return this.redimensionar(); }
+        if (k === 'n' || k === 'N') { usar(); return this.alternarPainel('n'); }
+        if (k === 't' || k === 'T') { usar(); return this.alternarPainel('t'); }
     }
 }
 

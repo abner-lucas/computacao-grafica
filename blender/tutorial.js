@@ -68,8 +68,8 @@
     const AREAS = {
         topo: ['Barra superior', 'Menus <span class="ui">Arquivo</span>, <span class="ui">Editar</span>, <span class="ui">Renderizar</span>, Janela e Ajuda, e as abas dos espaços de trabalho (Layout, Modeling, Shading…). Em Arquivo ficam Salvar, Recuperar e Exportar.'],
         ferr: ['Barra de Ferramentas', 'Ferramentas da esquerda: selecionar, Cursor 3D, Mover, Rotacionar, Redimensionar e, no Modo de edição, Extrusão, Insertar faces, Chanfro, Faca… <kbd>T</kbd> mostra ou esconde. Segure o clique num botão com triângulo para ver variações.'],
-        vista: ['Janela de Exibição 3D', 'Onde você vê e edita a cena. No cabeçalho: o seletor <span class="ui">Modo de objeto / Modo de edição</span>, os menus Visualizar, Selecionar, Adicionar e Objeto, e à direita o Raio-X e os quatro botões de <span class="ui">Sombreamento</span>. No canto, o gizmo de eixos: clique num eixo para olhar dali.'],
-        lateral: ['Barra Lateral', '<kbd>N</kbd> abre e fecha. A aba Item mostra <span class="ui">Transformações</span>: Localização, Rotação, Escala e Dimensões, que você pode digitar. A aba Visualizar tem "Bloquear a câmera para a visualização".'],
+        vista: ['Janela de Exibição 3D', 'Onde você vê e edita a cena. No cabeçalho: o seletor <span class="ui">Modo de objeto / Modo de edição</span>, os menus Visualizar, Selecionar, Adicionar e Objeto, e à direita o Raio-X e os quatro botões de <span class="ui">Sombreamento</span>. No canto superior direito, o <span class="ui">apetrecho de navegação</span> (bolinhas X, Y, Z): arraste para girar a vista ou clique numa bolinha para olhar daquele lado.'],
+        lateral: ['Barra Lateral', '<kbd>N</kbd> abre e fecha. A aba <span class="ui">Item</span> mostra <span class="ui">Transformações</span>: Localização, Rotação, Escala e <span class="ui">Dimensions</span> (em inglês no 5.2), que você pode digitar. A aba Visualizar tem "Bloquear a câmera para a visualização".'],
         outliner: ['Esquematizador', 'A lista de tudo que existe na cena, organizado em <span class="ui">Coleções</span>. Clique para selecionar, dois cliques para renomear, o olho para esconder.'],
         props: ['Propriedades', 'Coluna de abas (ícones) com os ajustes do que está selecionado: Render, Saída, Cena, Mundo, Objeto, <span class="ui">Modificadores</span>, Dados do objeto e <span class="ui">Materiais</span>.'],
         tempo: ['Linha do tempo', 'Quadros de animação, play e chaves. Num projeto só de modelagem, dá para trocar o <span class="ui">Tipo de editor</span> dessa área por outro.'],
@@ -175,13 +175,33 @@
             '<i class="led" style="--x:19.2">Num</i><i class="led" style="--x:20.4">Caps</i><i class="led" style="--x:21.6">Scroll</i></div>';
         // teclado flutuante: cópia menor que aparece no rodapé quando o teclado grande sai da tela
         const flut = document.createElement('div');
-        flut.className = 'teclado-flutuante'; flut.setAttribute('aria-hidden', 'true');
-        flut.innerHTML = '<p><span class="tf-nome">Aponte ou toque num atalho da lista</span></p>' + $('#teclado').innerHTML;
+        flut.className = 'teclado-flutuante';
+        flut.innerHTML = '<p><span class="tf-nome" aria-hidden="true">Aponte ou toque num atalho da lista</span>' +
+            '<button type="button" class="tf-fechar" aria-expanded="true">Fechar teclado <span aria-hidden="true">×</span></button></p>' +
+            '<div class="tf-placa" aria-hidden="true">' + $('#teclado').innerHTML + '</div>';
         document.body.appendChild(flut);
+        // fechar: o teclado recolhe numa barrinha (lembrado neste navegador); o mesmo botão abre de novo
+        const fecharBtn = $('.tf-fechar', flut);
+        const recolher = (sim) => {
+            flut.classList.toggle('recolhido', sim);
+            fecharBtn.setAttribute('aria-expanded', String(!sim));
+            fecharBtn.innerHTML = sim ? 'Mostrar teclado <span aria-hidden="true">⌃</span>' : 'Fechar teclado <span aria-hidden="true">×</span>';
+            try { localStorage.setItem('blender-teclado-recolhido', sim ? '1' : ''); } catch (e) { /* sem armazenamento */ }
+        };
+        let jaRecolhido = false; try { jaRecolhido = localStorage.getItem('blender-teclado-recolhido') === '1'; } catch (e) { /* sem armazenamento */ }
+        recolher(jaRecolhido);
+        fecharBtn.addEventListener('click', () => recolher(!flut.classList.contains('recolhido')));
         let tecladoVisivel = true, listaVisivel = false;
-        const mostrarFlut = () => flut.classList.toggle('visivel', !tecladoVisivel && listaVisivel);
+        // aparece só enquanto a lista ainda ocupa a faixa de cima da tela; some antes de cobrir o que vem depois dela
+        const mostrarFlut = () => {
+            const r = lista.getBoundingClientRect(), alto = flut.offsetHeight + 24;
+            listaVisivel = r.top < innerHeight - alto && r.bottom > innerHeight - alto;
+            flut.classList.toggle('visivel', !tecladoVisivel && listaVisivel);
+        };
+        let pedidoFlut = 0;
+        addEventListener('scroll', () => { if (!pedidoFlut) pedidoFlut = requestAnimationFrame(() => { pedidoFlut = 0; mostrarFlut(); }); }, { passive: true });
+        addEventListener('resize', mostrarFlut);
         new IntersectionObserver(([e]) => { tecladoVisivel = e.isIntersecting; mostrarFlut(); }).observe($('#teclado'));
-        new IntersectionObserver(([e]) => { listaVisivel = e.isIntersecting; mostrarFlut(); }).observe(lista);
         const acender = (teclas) => $$('.teclado-placa [data-tecla]').forEach((k) => k.classList.toggle('acesa', teclas.has(k.dataset.tecla)));
         const avisoMouse = document.createElement('p');
         avisoMouse.className = 'teclado-mouse'; $('#teclado').after(avisoMouse);
