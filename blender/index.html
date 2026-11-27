@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Instrument+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../style.css?v=2026.11.27y">
-    <link rel="stylesheet" href="tutorial.css?v=2026.11.27z">
+    <link rel="stylesheet" href="tutorial.css?v=2026.11.28a">
     <script type="importmap">
         { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
     </script>
@@ -317,11 +317,12 @@
                     <div class="dupla">
                         <ol class="passos">
                             <li>No menu do topo, clique em <span class="ui">Edit</span> → <span class="ui">Preferences…</span> (depois de traduzido, o mesmo caminho fica <span class="ui">Editar</span> → <span class="ui">Preferências</span>).</li>
-                            <li>Na coluna da esquerda, fique em <span class="ui">Interface</span> e role até o painel <span class="ui">Language</span> (ele continua com esse nome mesmo em português).</li>
+                            <li>Na coluna da esquerda, fique em <span class="ui">Interface</span> e role até o fim e abra o painel <span class="ui">Language</span>: ele vem <b>fechado</b>, clique na setinha <span class="ui">›</span> (o painel continua com esse nome mesmo em português).</li>
                             <li>Em <span class="ui">Language</span>, escolha <span class="ui">Portuguese (Brazil) - Português brasileiro</span>.</li>
                             <li>Em <span class="ui">Translate</span>, deixe marcados <span class="ui">Interface</span> e <span class="ui">Tooltips</span> (dicas). <span class="ui">New Data</span> traduz o nome de objetos novos (um cubo novo se chama <code>Cubo</code>): é opcional.</li>
                             <li>Feche a janela. As preferências são salvas sozinhas; se não forem, use o botão de três linhas (<b>☰</b>) no canto de baixo, à esquerda, da janela de Preferências → <span class="ui">Save Preferences</span>.</li>
                         </ol>
+                        <figure class="ferr-fig estreita"><img src="renders/prefs-language.webp?v=1" alt="Painel Language aberto: Linguagem Portuguese (Brazil), Translate com Dicas, Interface, Reports e Novos dados marcados" loading="lazy"><figcaption>No Blender 5.2: o painel <span class="ui">Language</span> aberto, já em português. Ele vem <b>fechado</b>, no fim da página <span class="ui">Interface</span>: role até o fim e clique em <span class="ui">› Language</span>.</figcaption></figure>
                         <!-- Réplica interativa do painel de Preferências -->
                         <div class="prefs" id="prefs" aria-label="Simulação do painel de Preferências">
                             <p class="prefs-titulo" id="prefs-titulo">Blender Preferences</p>
@@ -349,6 +350,7 @@
                     </div>
 
                     <h3 class="sub">Notebook sem teclado numérico ou sem botão do meio?</h3>
+                    <figure class="ferr-fig estreita"><img src="renders/prefs-entrada.webp?v=1" alt="Página Entrada das Preferências: Teclado com Emular teclado numérico e Mouse com Emular mouse de 3 botões" loading="lazy"><figcaption>No Blender 5.2: página <span class="ui">Entrada</span>, grupos <span class="ui">Teclado</span> e <span class="ui">Mouse</span>.</figcaption></figure>
                     <div class="tabela-limpa">
                         <div><b>Emular teclado numérico</b><span><span class="ui">Preferências</span> → <span class="ui">Entrada</span> → <span class="ui">Teclado</span>. As teclas 1 a 0 de cima passam a agir como as do teclado numérico (vistas Frente, Direita, Topo…). Atenção: com isso ligado, 1, 2 e 3 deixam de trocar Vértices/Arestas/Faces no Modo de edição; use os botões do cabeçalho.</span></div>
                         <div><b>Emular mouse de 3 botões</b><span><span class="ui">Preferências</span> → <span class="ui">Entrada</span> → <span class="ui">Mouse</span>. <kbd>Alt</kbd>+<kbd class="k-mouse"><svg aria-hidden="true"><use href="#bi-mouse-e"/></svg>botão esquerdo</kbd> passa a fazer o papel do botão do meio do mouse (apertar a roda): gira a vista. Com <kbd>Shift</kbd> junto, desloca.</span></div>
@@ -474,6 +476,7 @@
 
                     <article class="ferramenta" id="t-aplicar">
                         <header><h3>Aplicar transformações</h3><p class="teclas"><kbd>Ctrl</kbd>+<kbd>A</kbd></p></header>
+                        <figure class="ferr-fig estreita"><img src="renders/menu-aplicar.webp?v=1" alt="Menu Aplicar: Localização, Rotação, Escala, Todas as transformações, Rotação e escala" loading="lazy"><figcaption>No Blender 5.2: o menu <span class="ui">Aplicar</span> (<kbd>Ctrl</kbd>+<kbd>A</kbd>), primeiro bloco.</figcaption></figure>
                         <dl class="anatomia">
                             <div><dt>Como se apresenta</dt><dd>Menu <span class="ui">Aplicar</span> (no Modo de objeto: <span class="ui">Objeto</span> → <span class="ui">Aplicar</span>, ou <kbd>Ctrl</kbd>+<kbd>A</kbd>) com <span class="ui">Localização</span>, <span class="ui">Rotação</span>, <span class="ui">Escala</span>, <span class="ui">Rotação e escala</span> e <span class="ui">Todas as transformações</span>.</dd></div>
                             <div><dt>Como usar</dt><dd>Depois de redimensionar, <kbd>Ctrl</kbd>+<kbd>A</kbd> → <span class="ui">Escala</span>. Faça isso antes de chanfrar, usar modificadores ou exportar.</dd></div>
@@ -485,9 +488,9 @@
 
                     <h3 class="sub">Origem, Ponto de pivô e Cursor 3D</h3>
                     <div class="tabela-limpa">
-                        <div><b>Origem</b><span>O pontinho laranja do objeto: é dele que saem Localização, Rotação e Escala. Para corrigir: <span class="ui">Objeto</span> → <span class="ui">Definir origem</span> → <span class="ui">Origem para a geometria</span>.</span></div>
-                        <div><b>Cursor 3D</b><span>O alvo vermelho e branco. Objetos novos nascem nele. Coloque com <kbd>Shift</kbd>+<kbd class="k-mouse"><svg aria-hidden="true"><use href="#bi-mouse-d"/></svg>botão direito do mouse</kbd>; mande para a seleção com <kbd>Shift</kbd>+<kbd>S</kbd> → <span class="ui">Cursor para a seleção</span>.</span></div>
-                        <div><b>Pontos de pivô</b><span>Define em volta de quê a rotação e a escala acontecem. Para a dobradiça de uma porta: Cursor 3D na dobradiça e <span class="ui">Pontos de pivô</span> = <span class="ui">Cursor 3D</span>.</span></div>
+                        <div><b>Origem</b><span>O pontinho laranja do objeto: é dele que saem Localização, Rotação e Escala. Para corrigir: <span class="ui">Objeto</span> → <span class="ui">Definir origem</span> → <span class="ui">Origem para a geometria</span>.<figure class="ferr-fig estreita"><img src="renders/menu-origem.webp?v=1" alt="Menu Objeto com o submenu Definir origem aberto" loading="lazy"><figcaption>No Blender 5.2: <span class="ui">Objeto</span> → <span class="ui">Definir origem</span>.</figcaption></figure></span></div>
+                        <div><b>Cursor 3D</b><span>O alvo vermelho e branco (a ferramenta <img class="ico-real" src="renders/ui/f-cursor.png" alt="ícone da ferramenta Cursor"> na Barra de Ferramentas põe ele com um clique). Objetos novos nascem nele. Coloque com <kbd>Shift</kbd>+<kbd class="k-mouse"><svg aria-hidden="true"><use href="#bi-mouse-d"/></svg>botão direito do mouse</kbd>; mande para a seleção com <kbd>Shift</kbd>+<kbd>S</kbd> → <span class="ui">Cursor para a seleção</span>.</span></div>
+                        <div><b>Pontos de pivô</b><span>Define em volta de quê a rotação e a escala acontecem. Para a dobradiça de uma porta: Cursor 3D na dobradiça e <span class="ui">Pontos de pivô</span> = <span class="ui">Cursor 3D</span>. A tecla <kbd>.</kbd> (ponto do teclado comum) abre a escolha:<figure class="ferr-fig"><img src="renders/menu-pivo.webp?v=1" alt="Menu Pontos de pivô: Centro da caixa circundante, Cursor 3D, Origens individuais, Ponto mediano, Elemento ativo" loading="lazy"><figcaption>No Blender 5.2: menu <span class="ui">Pontos de pivô</span>; o marcado é o <span class="ui">Ponto mediano</span>, o padrão.</figcaption></figure></span></div>
                     </div>
                     <button type="button" class="concluir" data-concluir="m3">Marcar como concluído</button>
                 </div>
@@ -508,16 +511,18 @@
 
                     <article class="ferramenta">
                         <header><h3>Adicionar</h3><p class="teclas"><kbd>Shift</kbd>+<kbd>A</kbd></p></header>
+                        <figure class="ferr-fig estreita"><img src="renders/menu-adicionar-malha.webp?v=1" alt="Submenu Malha: Plano, Cubo, Círculo, Esfera UV, Esfera icosaédrica, Cilindro, Cone, Objeto toroidal, Grade, Macaco" loading="lazy"><figcaption>No Blender 5.2: <span class="ui">Adicionar</span> → <span class="ui">Malha</span>.</figcaption></figure>
                         <dl class="anatomia">
-                            <div><dt>Como se apresenta</dt><dd>Menu <span class="ui">Adicionar</span> no cabeçalho da vista ou <kbd>Shift</kbd>+<kbd>A</kbd> onde está o mouse. Em <span class="ui">Malha</span>: <span class="ui">Plano</span>, <span class="ui">Cubo</span>, <span class="ui">Círculo</span>, <span class="ui">Esfera UV</span>, <span class="ui">Ico Sphere</span>, <span class="ui">Cilindro</span>, <span class="ui">Cone</span>, <span class="ui">Toróide</span>, <span class="ui">Grade</span> e <span class="ui">Monkey</span> (alguns nomes seguem em inglês no 5.2).</dd></div>
+                            <div><dt>Como se apresenta</dt><dd>Menu <span class="ui">Adicionar</span> no cabeçalho da vista ou <kbd>Shift</kbd>+<kbd>A</kbd> onde está o mouse. Em <span class="ui">Malha</span>: <span class="ui">Plano</span>, <span class="ui">Cubo</span>, <span class="ui">Círculo</span>, <span class="ui">Esfera UV</span>, <span class="ui">Esfera icosaédrica</span>, <span class="ui">Cilindro</span>, <span class="ui">Cone</span>, <span class="ui">Objeto toroidal</span>, <span class="ui">Grade</span> e <span class="ui">Macaco</span>.</dd></div>
                             <div><dt>Como usar</dt><dd>Posicione o Cursor 3D, aperte <kbd>Shift</kbd>+<kbd>A</kbd> → <span class="ui">Malha</span> → <span class="ui">Cilindro</span>. Logo depois, abra o painel da última operação (canto inferior esquerdo ou <kbd>F9</kbd>) para escolher número de vértices, raio e profundidade <b>antes</b> de editar qualquer coisa.</dd></div>
                             <div><dt>O que acontece</dt><dd>Um objeto novo nasce no Cursor 3D, entra na <span class="ui">Coleção</span> ativa e aparece no <span class="ui">Esquematizador</span>, já selecionado.</dd></div>
-                            <div><dt>Resultado</dt><dd>No mini Blender: <kbd>Shift</kbd>+<kbd class="k-mouse"><svg aria-hidden="true"><use href="#bi-mouse-d"/></svg>botão direito do mouse</kbd> no chão, depois <kbd>Shift</kbd>+<kbd>A</kbd> → <span class="ui">Toróide</span>. Veja <code>Torus</code> no Esquematizador (com <span class="ui">New Data</span> ligado nas Preferências, o nome seria <code>Toróide</code>).</dd></div>
-                            <div><dt>Onde se usa</dt><dd>Cilindro para canecas, latas e rodas; Esfera UV para bolas e cabeças; Plano para chão, folhas e tecidos; Toróide para pneus e anéis. <b>Erro comum:</b> esquecer onde estava o Cursor 3D e o objeto nascer longe ou dentro de outro.</dd></div>
+                            <div><dt>Resultado</dt><dd>No mini Blender: <kbd>Shift</kbd>+<kbd class="k-mouse"><svg aria-hidden="true"><use href="#bi-mouse-d"/></svg>botão direito do mouse</kbd> no chão, depois <kbd>Shift</kbd>+<kbd>A</kbd> → <span class="ui">Objeto toroidal</span>. Veja <code>Torus</code> no Esquematizador (com <span class="ui">New Data</span> ligado nas Preferências, o nome sai traduzido).</dd></div>
+                            <div><dt>Onde se usa</dt><dd>Cilindro para canecas, latas e rodas; Esfera UV para bolas e cabeças; Plano para chão, folhas e tecidos; Objeto toroidal para pneus e anéis. <b>Erro comum:</b> esquecer onde estava o Cursor 3D e o objeto nascer longe ou dentro de outro.</dd></div>
                         </dl>
                     </article>
 
                     <h3 class="sub">Coleções: as pastas da cena</h3>
+                    <figure class="ferr-fig estreita"><img src="renders/esquematizador.webp?v=1" alt="Esquematizador: Coleção da Cena, a coleção Collection e os objetos Camera, Cube e Light, com olho e câmera em cada linha" loading="lazy"><figcaption>No Blender 5.2: o Esquematizador de um arquivo novo. O olho esconde na vista; a câmera tira do render.</figcaption></figure>
                     <div class="tabela-limpa">
                         <div><b>Para que servem</b><span>Agrupam objetos no Esquematizador (cenário, personagem, luzes). Dá para esconder ou travar a seleção de uma coleção inteira.</span></div>
                         <div><b>Mover para outra coleção</b><span>Selecione e aperte <kbd>M</kbd> no Modo de objeto (<span class="ui">Move to Collection</span>) e escolha ou crie a coleção.</span></div>
@@ -525,6 +530,7 @@
                     </div>
 
                     <h3 class="sub">Imagens de referência (blueprints)</h3>
+                    <figure class="ferr-fig estreita"><img src="renders/menu-imagem.webp?v=1" alt="Submenu Imagem: Reference..., Background..., Mesh Plane..., Empty Image" loading="lazy"><figcaption>No Blender 5.2: <span class="ui">Adicionar</span> → <span class="ui">Imagem</span>: as opções seguem em inglês.</figcaption></figure>
                     <ol class="passos">
                         <li>Vá para a vista em que a imagem foi desenhada: <kbd>Num 1</kbd> para a frente, <kbd>Num 3</kbd> para o lado, <kbd>Num 7</kbd> para o topo.</li>
                         <li><kbd>Shift</kbd>+<kbd>A</kbd> → <span class="ui">Imagem</span> → <span class="ui">Reference...</span> (ainda em inglês no 5.2) e escolha o arquivo. Ela entra com <span class="ui">Tamanho</span> 5 m. Passo a passo completo no <a href="../laboratorio-blueprints/">laboratório de blueprints</a>. A imagem fica de frente para a vista atual.</li>
@@ -562,9 +568,10 @@
 
                     <article class="ferramenta" id="t-extrusao">
                         <header><h3>Extrusão</h3><p class="teclas"><kbd>E</kbd></p></header>
+                        <figure class="ferr-fig estreita"><img src="renders/edicao-extrusao.webp?v=1" alt="Cubo no Modo de edição com a face de cima selecionada e a alça amarela da extrusão" loading="lazy"><figcaption>No Blender 5.2: ferramenta ativa e a alça sobre a face de cima.</figcaption></figure>
                         <div class="ficha-corpo">
                             <dl class="anatomia">
-                                <div><dt>Como se apresenta</dt><dd>Ferramenta <span class="ui">Executar extrusão de região</span> na Barra de Ferramentas, menu <span class="ui">Malha</span> → <span class="ui">Extrusão</span> (<kbd>Alt</kbd>+<kbd>E</kbd> mostra as variações) e atalho <kbd>E</kbd>.</dd></div>
+                                <div><dt>Como se apresenta</dt><dd>Ferramenta <span class="ui">Executar extrusão da região</span> <img class="ico-real" src="renders/ui/f-extrusao-ativa.png" alt="ícone Executar extrusão da região"> na Barra de Ferramentas (com a face selecionada aparece a alça amarela com <b>+</b>: arraste para extrudar), menu <span class="ui">Malha</span> → <span class="ui">Extrusão</span> (<kbd>Alt</kbd>+<kbd>E</kbd> mostra as variações) e atalho <kbd>E</kbd>.</dd></div>
                                 <div><dt>Como usar</dt><dd>Selecione faces (<kbd>3</kbd>), aperte <kbd>E</kbd> e mova o mouse; com faces, a extrusão já segue a direção da normal. Digite o valor (<kbd>E</kbd> <kbd>1.2</kbd>) e confirme. <kbd>F9</kbd> ajusta depois.</dd></div>
                                 <div><dt>O que acontece</dt><dd>O Blender duplica a borda da seleção, liga a cópia à malha com faces novas nas laterais e já entra no "mover". A face de cima continua uma só, só que mais alta.</dd></div>
                                 <div><dt>Resultado</dt><dd>Cubo: 8 → 12 vértices e 6 → 10 faces, como mostra o visor.</dd></div>
@@ -576,9 +583,10 @@
 
                     <article class="ferramenta" id="t-inserir">
                         <header><h3>Insertar faces</h3><p class="teclas"><kbd>I</kbd></p></header>
+                        <figure class="ferr-fig estreita"><img src="renders/edicao-inserir.webp?v=1" alt="Cubo com a face de cima selecionada e o círculo amarelo da ferramenta Insertar faces" loading="lazy"><figcaption>No Blender 5.2: a alça circular da ferramenta.</figcaption></figure>
                         <div class="ficha-corpo">
                             <dl class="anatomia">
-                                <div><dt>Como se apresenta</dt><dd>Ferramenta <span class="ui">Insertar faces</span> (o Blender 5.2 traduz "Inset" assim), menu Face e atalho <kbd>I</kbd>.</dd></div>
+                                <div><dt>Como se apresenta</dt><dd>Ferramenta <span class="ui">Insertar faces</span> <img class="ico-real" src="renders/ui/f-inserir-ativa.png" alt="ícone Insertar faces"> (o Blender 5.2 traduz "Inset" assim; com a ferramenta, arraste o círculo amarelo), menu Face e atalho <kbd>I</kbd>.</dd></div>
                                 <div><dt>Como usar</dt><dd>Selecione uma face, <kbd>I</kbd> e puxe o mouse em direção ao centro. Com várias faces, aperte <kbd>I</kbd> de novo para insertar cada uma separadamente (opção Individual no painel). Ajuste <span class="ui">Espessura</span> e <span class="ui">Profundidade</span> com <kbd>F9</kbd>.</dd></div>
                                 <div><dt>O que acontece</dt><dd>Nasce uma face menor dentro da original, cercada por um anel de faces que a liga às bordas.</dd></div>
                                 <div><dt>Resultado</dt><dd>8 → 12 vértices e 6 → 10 faces. A face nova (laranja) está pronta para uma extrusão.</dd></div>
@@ -590,9 +598,10 @@
 
                     <article class="ferramenta" id="t-chanfro">
                         <header><h3>Chanfro</h3><p class="teclas"><kbd>Ctrl</kbd>+<kbd>B</kbd></p></header>
+                        <figure class="ferr-fig estreita"><img src="renders/edicao-chanfro.webp?v=1" alt="Cubo com uma aresta de cima selecionada e a alça amarela do Chanfro" loading="lazy"><figcaption>No Blender 5.2: aresta selecionada e a alça da ferramenta.</figcaption></figure>
                         <div class="ficha-corpo">
                             <dl class="anatomia">
-                                <div><dt>Como se apresenta</dt><dd>Em português o "Bevel" se chama <span class="ui">Chanfro</span>: ferramenta na Barra de Ferramentas, menu Aresta e atalho <kbd>Ctrl</kbd>+<kbd>B</kbd> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> chanfra só vértices).</dd></div>
+                                <div><dt>Como se apresenta</dt><dd>Em português o "Bevel" se chama <span class="ui">Chanfro</span>: ferramenta <img class="ico-real" src="renders/ui/f-chanfro-ativa.png" alt="ícone Chanfro"> na Barra de Ferramentas (arraste a bolinha amarela), menu Aresta e atalho <kbd>Ctrl</kbd>+<kbd>B</kbd> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> chanfra só vértices).</dd></div>
                                 <div><dt>Como usar</dt><dd>Selecione arestas, <kbd>Ctrl</kbd>+<kbd>B</kbd>, afaste o mouse para aumentar a <span class="ui">Largura</span> e gire a roda para mudar os <span class="ui">Segmentos</span>. Clique confirma.</dd></div>
                                 <div><dt>O que acontece</dt><dd>Cada aresta vira uma faixa de faces; com mais segmentos, a faixa fica arredondada.</dd></div>
                                 <div><dt>Resultado</dt><dd>4 arestas de cima com 3 segmentos: 8 → 20 vértices, 6 → 18 faces.</dd></div>
@@ -606,7 +615,7 @@
                         <header><h3>Cortar anéis e deslizar</h3><p class="teclas"><kbd>Ctrl</kbd>+<kbd>R</kbd></p></header>
                         <div class="ficha-corpo">
                             <dl class="anatomia">
-                                <div><dt>Como se apresenta</dt><dd>Ferramenta de corte de anel (Loop Cut) e <kbd>Ctrl</kbd>+<kbd>R</kbd>. Ao passar o mouse sobre uma aresta, uma linha colorida mostra onde o anel vai passar.</dd></div>
+                                <div><dt>Como se apresenta</dt><dd>Ferramenta <span class="ui">Cortar anéis</span> <img class="ico-real" src="renders/ui/f-aneis-ativa.png" alt="ícone Cortar anéis"> e <kbd>Ctrl</kbd>+<kbd>R</kbd>. Ao passar o mouse sobre uma aresta, uma linha colorida mostra onde o anel vai passar.</dd></div>
                                 <div><dt>Como usar</dt><dd><kbd>Ctrl</kbd>+<kbd>R</kbd>, passe o mouse na aresta, gire a roda para mais cortes, clique uma vez para criar e mova para deslizar; clique de novo para fixar (o botão direito do mouse deixa o corte bem no meio). Painel: <span class="ui">Número de cortes</span> e <span class="ui">Suavidade</span>.</dd></div>
                                 <div><dt>O que acontece</dt><dd>Um anel de arestas atravessa todas as faces em volta, como um elástico em volta da peça.</dd></div>
                                 <div><dt>Resultado</dt><dd>2 cortes no cubo: 8 → 16 vértices, 6 → 14 faces.</dd></div>
@@ -620,7 +629,7 @@
                         <header><h3>Faca</h3><p class="teclas"><kbd>K</kbd></p></header>
                         <div class="ficha-corpo">
                             <dl class="anatomia">
-                                <div><dt>Como se apresenta</dt><dd>Ferramenta <span class="ui">Faca</span> e <kbd>K</kbd>. O cursor vira uma faca e marca cada ponto onde o corte vai passar.</dd></div>
+                                <div><dt>Como se apresenta</dt><dd>Ferramenta <span class="ui">Faca</span> <img class="ico-real" src="renders/ui/f-faca-ativa.png" alt="ícone Faca"> e <kbd>K</kbd>. O cursor vira uma faca e marca cada ponto onde o corte vai passar.</dd></div>
                                 <div><dt>Como usar</dt><dd><kbd>K</kbd>, clique ponto a ponto sobre as arestas, <kbd>Enter</kbd> confirma, <kbd>Esc</kbd> cancela. <kbd>C</kbd> trava ângulos, <kbd>Z</kbd> corta através da malha toda (inclusive o lado de trás).</dd></div>
                                 <div><dt>O que acontece</dt><dd>Cria vértices onde a linha cruza as arestas e divide as faces nesse caminho.</dd></div>
                                 <div><dt>Resultado</dt><dd>Corte inclinado na face da frente: 8 → 10 vértices, 6 → 7 faces.</dd></div>
@@ -646,6 +655,7 @@
 
                     <article class="ferramenta" id="t-fundir">
                         <header><h3>Fundir</h3><p class="teclas"><kbd>M</kbd></p></header>
+                        <figure class="ferr-fig estreita"><img src="renders/menu-fundir.webp?v=1" alt="Menu Fundir: At Center, At Cursor, Collapse, By Distance" loading="lazy"><figcaption>No Blender 5.2: menu <span class="ui">Fundir</span> (<kbd>M</kbd>). <span class="ui">At First</span> e <span class="ui">At Last</span> só aparecem quando você seleciona os vértices um por um.</figcaption></figure>
                         <div class="ficha-corpo">
                             <dl class="anatomia">
                                 <div><dt>Como se apresenta</dt><dd>"Merge" virou <span class="ui">Fundir</span>. O menu do <kbd>M</kbd> ainda mostra as opções em inglês: <span class="ui">At Center</span>, <span class="ui">At Cursor</span>, <span class="ui">Collapse</span>, <span class="ui">At First</span>, <span class="ui">At Last</span> e <span class="ui">By Distance</span>.</dd></div>
@@ -660,6 +670,7 @@
 
                     <article class="ferramenta" id="t-separar">
                         <header><h3>Separar</h3><p class="teclas"><kbd>P</kbd></p></header>
+                        <figure class="ferr-fig estreita"><img src="renders/menu-separar.webp?v=1" alt="Menu Separar: Seleção, Através do material, Através das Partes Soltas" loading="lazy"><figcaption>No Blender 5.2: menu <span class="ui">Separar</span> (<kbd>P</kbd>).</figcaption></figure>
                         <div class="ficha-corpo">
                             <dl class="anatomia">
                                 <div><dt>Como se apresenta</dt><dd>Menu <span class="ui">Separar</span> com <kbd>P</kbd>: <span class="ui">Seleção</span>, <span class="ui">Através do material</span> e <span class="ui">Através das Partes Soltas</span>.</dd></div>
@@ -676,7 +687,7 @@
                         <header><h3>Edição proporcional</h3><p class="teclas"><kbd>O</kbd></p></header>
                         <div class="ficha-corpo">
                             <dl class="anatomia">
-                                <div><dt>Como se apresenta</dt><dd>Botão de círculo concêntrico no cabeçalho da vista e <kbd>O</kbd> para ligar/desligar. Durante o <kbd>G</kbd>, um círculo mostra o alcance da influência.</dd></div>
+                                <div><dt>Como se apresenta</dt><dd>Botão <img class="ico-real" src="renders/ui/proporcional.png" alt="botão Edição proporcional, um círculo com ponto, e o menu da queda ao lado"> no meio do cabeçalho da vista (fica azul quando ligado; a setinha ao lado escolhe o formato da queda) e <kbd>O</kbd> para ligar/desligar. Durante o <kbd>G</kbd>, um círculo mostra o alcance da influência.</dd></div>
                                 <div><dt>Como usar</dt><dd>Ligue com <kbd>O</kbd>, selecione um vértice, <kbd>G</kbd> <kbd>Z</kbd> e gire a roda do mouse para mudar o tamanho do círculo. O formato da queda se escolhe no menu ao lado (<span class="ui">Suavizar</span>, <span class="ui">Ressaltar</span>, <span class="ui">Linear</span>, <span class="ui">Constante</span>…).</dd></div>
                                 <div><dt>O que acontece</dt><dd>O vértice selecionado move 100%; os vizinhos dentro do círculo movem menos, quanto mais longe estiverem.</dd></div>
                                 <div><dt>Resultado</dt><dd>Compare os três estados: sem a edição proporcional sai um espeto; com ela, um morro suave.</dd></div>
@@ -702,12 +713,15 @@
                         <p class="cabecalho-desc">Um modificador muda o resultado sem mexer na malha original: dá para desligar, mudar valores ou apagar a qualquer momento. Onde: <span class="ui">Propriedades</span> → aba <span class="ui">Modificadores</span> (chave inglesa) → <span class="ui">Adicionar modificador</span> → <span class="ui">Gerar</span>.</p>
                     </header>
 
+                    <figure class="ferr-fig estreita"><img src="renders/menu-gerar.webp?v=1" alt="Menu Adicionar modificador › Gerar: Matriz, Chanfro, Booliana, Espelhar, Solidificar, Subdivisão de superfície e outros" loading="lazy"><figcaption>No Blender 5.2: <span class="ui">Adicionar modificador</span> → <span class="ui">Gerar</span>. Os que este módulo usa: <span class="ui">Matriz</span>, <span class="ui">Chanfro</span>, <span class="ui">Espelhar</span>, <span class="ui">Solidificar</span> e <span class="ui">Subdivisão de superfície</span>.</figcaption></figure>
+
                     <article class="ferramenta" id="mod-espelhar">
                         <header><h3>Espelhar</h3><p class="teclas">Gerar</p></header>
+                        <figure class="ferr-fig estreita"><img src="renders/mod-espelhar.webp?v=1" alt="Painel do modificador Espelhar: Eixos X Y Z, Bi-seccionar, Inverter, Objeto para espelhar, Clipping, Fundir" loading="lazy"><figcaption>No Blender 5.2: o painel na aba <span class="ui">Modificadores</span> das Propriedades.</figcaption></figure>
                         <div class="ficha-corpo">
                             <dl class="anatomia">
-                                <div><dt>Como se apresenta</dt><dd>Painel com <span class="ui">Eixo do Espelho</span> (X, Y, Z), <span class="ui">Dividir Eixo</span> e a opção <span class="ui">Cortar</span> (Clipping), que impede os vértices do meio de atravessarem o plano do espelho.</dd></div>
-                                <div><dt>Como usar</dt><dd>Modele só metade, com a origem no centro do objeto. Adicione Espelhar, eixo X, ligue <span class="ui">Cortar</span>.</dd></div>
+                                <div><dt>Como se apresenta</dt><dd>Painel com <span class="ui">Eixos</span> (X, Y, Z: em qual eixo espelhar), <span class="ui">Bi-seccionar</span> (corta o que passou do meio), <span class="ui">Clipping</span> (em inglês: impede os vértices do meio de atravessarem o plano do espelho) e <span class="ui">Fundir</span> (junta os vértices do meio).</dd></div>
+                                <div><dt>Como usar</dt><dd>Modele só metade, com a origem no centro do objeto. Adicione Espelhar, eixo X, ligue <span class="ui">Clipping</span>.</dd></div>
                                 <div><dt>O que acontece</dt><dd>O Blender desenha a outra metade invertida, em tempo real: o que você edita de um lado aparece do outro.</dd></div>
                                 <div><dt>Resultado</dt><dd>Meia caixa (9 faces) vira a peça inteira (18 faces).</dd></div>
                                 <div><dt>Onde se usa</dt><dd>Rostos, carros, cadeiras, qualquer coisa simétrica. <b>Erro comum:</b> origem fora do centro e o espelho aparecer longe.</dd></div>
@@ -718,10 +732,11 @@
 
                     <article class="ferramenta" id="mod-subdivisao">
                         <header><h3>Subdivisão de superfície</h3><p class="teclas"><kbd>Ctrl</kbd>+<kbd>1</kbd> a <kbd>3</kbd></p></header>
+                        <figure class="ferr-fig estreita"><img src="renders/mod-subdivisao.webp?v=1" alt="Painel Subdivisão de superfície: Catmull-Clark ou Simples, Levels Viewport 2, Renderizar 2" loading="lazy"><figcaption>No Blender 5.2: o painel na aba <span class="ui">Modificadores</span> das Propriedades.</figcaption></figure>
                         <div class="ficha-corpo">
                             <dl class="anatomia">
-                                <div><dt>Como se apresenta</dt><dd>Painel com <span class="ui">Níveis</span> (na vista) e <span class="ui">Níveis de renderização</span>. No Modo de objeto, <kbd>Ctrl</kbd>+<kbd>1</kbd>, <kbd>2</kbd> ou <kbd>3</kbd> adiciona o modificador já com esse nível.</dd></div>
-                                <div><dt>Como usar</dt><dd>Use 1 ou 2 na vista para não pesar; mais nos Níveis de renderização, se precisar. Controle o arredondamento com cortes de anel (<kbd>Ctrl</kbd>+<kbd>R</kbd>) perto das bordas.</dd></div>
+                                <div><dt>Como se apresenta</dt><dd>Painel com <span class="ui">Catmull-Clark</span> (arredonda) ou <span class="ui">Simples</span> (só divide), <span class="ui">Levels Viewport</span> (em inglês: nível na vista) e <span class="ui">Renderizar</span> (nível no render). No Modo de objeto, <kbd>Ctrl</kbd>+<kbd>1</kbd>, <kbd>2</kbd> ou <kbd>3</kbd> adiciona o modificador já com esse nível.</dd></div>
+                                <div><dt>Como usar</dt><dd>Use 1 ou 2 na vista para não pesar; mais em <span class="ui">Renderizar</span>, se precisar. Controle o arredondamento com cortes de anel (<kbd>Ctrl</kbd>+<kbd>R</kbd>) perto das bordas.</dd></div>
                                 <div><dt>O que acontece</dt><dd>Cada nível divide cada face em quatro e alisa a forma: o número de faces multiplica por 4.</dd></div>
                                 <div><dt>Resultado</dt><dd>Cubo: 6 → 24 → 96 → 384 faces. Escolha o nível no visor.</dd></div>
                                 <div><dt>Onde se usa</dt><dd>Objetos orgânicos e suaves: almofadas, personagens, carros, canecas. <b>Erro comum:</b> nível alto demais e o computador travar; ou um cubo virando "bolha" por falta de arestas de apoio.</dd></div>
@@ -732,6 +747,7 @@
 
                     <article class="ferramenta" id="mod-solidificar">
                         <header><h3>Solidificar</h3><p class="teclas">Gerar</p></header>
+                        <figure class="ferr-fig estreita"><img src="renders/mod-solidificar.webp?v=1" alt="Painel Solidificar: Modo Simples, Espessura 0.1 m, Deslocamento -1" loading="lazy"><figcaption>No Blender 5.2: o painel na aba <span class="ui">Modificadores</span> das Propriedades.</figcaption></figure>
                         <div class="ficha-corpo">
                             <dl class="anatomia">
                                 <div><dt>Como se apresenta</dt><dd>Painel com <span class="ui">Espessura</span> e <span class="ui">Deslocamento</span>.</dd></div>
@@ -746,10 +762,11 @@
 
                     <article class="ferramenta" id="mod-chanfro">
                         <header><h3>Chanfro (modificador)</h3><p class="teclas">Gerar</p></header>
+                        <figure class="ferr-fig estreita"><img src="renders/mod-chanfro.webp?v=1" alt="Painel Chanfro: Vértices ou Arestas, Width Type, Quantidade, Segmentos, Método de limitação Ângulo 30°" loading="lazy"><figcaption>No Blender 5.2: o painel na aba <span class="ui">Modificadores</span> das Propriedades.</figcaption></figure>
                         <div class="ficha-corpo">
                             <dl class="anatomia">
-                                <div><dt>Como se apresenta</dt><dd>Mesmo resultado da ferramenta <kbd>Ctrl</kbd>+<kbd>B</kbd>, mas ajustável a qualquer hora: <span class="ui">Largura</span>, <span class="ui">Segmentos</span> e <span class="ui">Limite</span> (por padrão, <span class="ui">Ângulo</span> de 30°).</dd></div>
-                                <div><dt>Como usar</dt><dd>Aplique a escala antes (<kbd>Ctrl</kbd>+<kbd>A</kbd>), adicione o Chanfro, ajuste a Largura e use 2 a 4 Segmentos para bordas arredondadas.</dd></div>
+                                <div><dt>Como se apresenta</dt><dd>Mesmo resultado da ferramenta <kbd>Ctrl</kbd>+<kbd>B</kbd>, mas ajustável a qualquer hora: <span class="ui">Vértices</span> ou <span class="ui">Arestas</span>, <span class="ui">Quantidade</span> (a largura do chanfro), <span class="ui">Segmentos</span> e <span class="ui">Método de limitação</span> (por padrão, <span class="ui">Ângulo</span> de 30°).</dd></div>
+                                <div><dt>Como usar</dt><dd>Aplique a escala antes (<kbd>Ctrl</kbd>+<kbd>A</kbd>), adicione o Chanfro, ajuste a <span class="ui">Quantidade</span> e use 2 a 4 Segmentos para bordas arredondadas.</dd></div>
                                 <div><dt>O que acontece</dt><dd>Só as arestas mais "vivas" que o ângulo-limite recebem chanfro; as suaves ficam como estão.</dd></div>
                                 <div><dt>Resultado</dt><dd>1 segmento corta as quinas; 4 segmentos arredondam.</dd></div>
                                 <div><dt>Onde se usa</dt><dd>Móveis, eletrônicos, peças mecânicas: bordas que brilham na luz.</dd></div>
@@ -760,6 +777,7 @@
 
                     <article class="ferramenta" id="mod-matriz">
                         <header><h3>Matriz</h3><p class="teclas">Gerar</p></header>
+                        <figure class="ferr-fig estreita"><img src="renders/mod-matriz.webp?v=1" alt="Painel Matriz: Tipo de encaixe Contagem fixa, Contagem 3, Deslocamento relativo com Fator X 1.000" loading="lazy"><figcaption>No Blender 5.2: o painel na aba <span class="ui">Modificadores</span> das Propriedades.</figcaption></figure>
                         <div class="ficha-corpo">
                             <dl class="anatomia">
                                 <div><dt>Como se apresenta</dt><dd>"Array" se chama <span class="ui">Matriz</span>. Painel com <span class="ui">Contagem</span> e <span class="ui">Deslocamento relativo</span> (distância em relação ao tamanho do próprio objeto).</dd></div>
@@ -777,7 +795,7 @@
                         <div class="ficha-corpo">
                             <dl class="anatomia">
                                 <div><dt>Como se apresenta</dt><dd>Os modificadores formam uma pilha na aba Modificadores; o de cima é calculado primeiro. Para reordenar, arraste pela alça do painel ou use o menu do modificador.</dd></div>
-                                <div><dt>Como usar</dt><dd>Mesmo cubo, mesmos dois modificadores: Chanfro (Largura 0,3, 2 segmentos) e Subdivisão (nível 2). Só a ordem muda.</dd></div>
+                                <div><dt>Como usar</dt><dd>Mesmo cubo, mesmos dois modificadores: Chanfro (Quantidade 0.3, 2 segmentos) e Subdivisão (nível 2). Só a ordem muda.</dd></div>
                                 <div><dt>O que acontece</dt><dd><b>Chanfro → Subdivisão:</b> o chanfro cria arestas de apoio e a subdivisão alisa sem perder a forma. <b>Subdivisão → Chanfro:</b> a subdivisão deixa tudo arredondado, nenhuma aresta passa de 30° e o Chanfro, com Limite em Ângulo, não tem onde agir.</dd></div>
                                 <div><dt>Resultado</dt><dd>Gerado no Blender 5.2: 864 faces com cantos firmes contra 96 faces que são só a subdivisão.</dd></div>
                                 <div><dt>Onde se usa</dt><dd>Sempre que somar modificadores. Regra prática: modificadores que "cortam" ou "geram bordas" antes; Subdivisão perto do fim.</dd></div>
@@ -812,12 +830,13 @@
                             <figcaption><span>Sombreamento achatado</span><span>Sombreamento suavizado</span></figcaption>
                         </figure>
                         <div class="tabela-limpa">
-                            <div><b>Onde fica</b><span>Modo de objeto → menu <span class="ui">Objeto</span> → <span class="ui">Sombreamento suavizado</span> ou <span class="ui">Sombreamento achatado</span> (também no menu do botão direito do mouse).</span></div>
+                            <div><b>Onde fica</b><span>Modo de objeto → menu <span class="ui">Objeto</span> → <span class="ui">Sombreamento suavizado</span> ou <span class="ui">Sombreamento achatado</span> (também no menu do botão direito do mouse).<figure class="ferr-fig estreita"><img src="renders/menu-sombreamento.webp?v=1" alt="Itens do menu Objeto: Sombreamento suavizado, Shade Auto Smooth, Sombreamento achatado" loading="lazy"><figcaption>No Blender 5.2: os três itens no menu <span class="ui">Objeto</span>.</figcaption></figure></span></div>
                             <div><b>O que muda</b><span>Só a forma de calcular a luz entre as faces; a malha continua a mesma. Para manter quinas vivas em peças suavizadas, use <span class="ui">Shade Auto Smooth</span> (ainda em inglês).</span></div>
                         </div>
                     </div>
 
                     <h3 class="sub">Material: Cor de base, Metálico e Rugosidade</h3>
+                    <figure class="ferr-fig estreita"><img src="renders/painel-material.webp?v=1" alt="Aba Material das Propriedades: slot Material, painel Superfície com Cor de base, Metálico 0.000 e Rugosidade 0.500" loading="lazy"><figcaption>No Blender 5.2: aba <span class="ui">Material</span> das Propriedades, depois de <span class="ui">Novo</span>. Os três valores ficam no painel <span class="ui">Superfície</span>.</figcaption></figure>
                     <div class="dupla">
                         <figure class="render-grade">
                             <img src="renders/materiais_rugosidade_metalico.webp?v=1" alt="Dez esferas: em cima não metálicas, embaixo metálicas; da esquerda para a direita a Rugosidade vai de 0 a 1" width="720" height="450" loading="lazy">
@@ -832,6 +851,7 @@
                     </div>
 
                     <h3 class="sub">Tipos de luz</h3>
+                    <figure class="ferr-fig estreita"><img src="renders/menu-luz.webp?v=1" alt="Submenu Luz: Ponto, Sol, Spot, Área" loading="lazy"><figcaption>No Blender 5.2: <span class="ui">Adicionar</span> → <span class="ui">Luz</span>.</figcaption></figure>
                     <div class="luzes" id="luzes">
                         <div role="tablist" aria-label="Tipo de luz" class="alternar-luz">
                             <button type="button" role="tab" aria-selected="true" data-luz="ponto">Ponto</button>
@@ -849,7 +869,7 @@
                     <div class="tabela-limpa">
                         <div><b>Olhar pela câmera <kbd>Num 0</kbd></b><span>Mostra o que vai sair na imagem final.</span></div>
                         <div><b>Levar a câmera para a vista <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Num 0</kbd></b><span>Align Active Camera to View: enquadre do jeito que gosta e aperte. Para ajustar fino, Barra Lateral (<kbd>N</kbd>) → <span class="ui">Visualizar</span> → <span class="ui">Bloquear a câmera para a visualização</span> e navegue normalmente.</span></div>
-                        <div><b>Motor de Render</b><span><span class="ui">Propriedades</span> → aba <span class="ui">Render</span>. <span class="ui">EEVEE</span> é rápido (tempo real). <span class="ui">Cycles</span> traça raios de luz: reflexos e sombras mais fiéis, mais lento.</span></div>
+                        <div><b>Motor de Render</b><span><figure class="ferr-fig estreita"><img src="renders/painel-render.webp?v=1" alt="Aba Render: Motor de Render EEVEE" loading="lazy"><figcaption>No Blender 5.2: topo da aba <span class="ui">Render</span>.</figcaption></figure><span class="ui">Propriedades</span> → aba <span class="ui">Render</span>. <span class="ui">EEVEE</span> é rápido (tempo real). <span class="ui">Cycles</span> traça raios de luz: reflexos e sombras mais fiéis, mais lento.</span></div>
                         <div><b>Renderizar imagem <kbd>F12</kbd></b><span>Abre a janela do render. Para guardar: <span class="ui">Imagem</span> → <span class="ui">Salvar como</span> (<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd>), formato <span class="ui">PNG</span>.</span></div>
                     </div>
                     <figure class="comparar" style="--pos: 50%">
@@ -860,6 +880,7 @@
                     </figure>
 
                     <h3 class="sub">Exportar .glb para a web</h3>
+                    <figure class="ferr-fig estreita"><img src="renders/menu-exportar.webp?v=1" alt="Submenu Arquivo › Exportar com a opção glTF 2.0 (.glb/.gltf) no fim da lista" loading="lazy"><figcaption>No Blender 5.2: <span class="ui">Arquivo</span> → <span class="ui">Exportar</span>; o glTF fica no fim da lista.</figcaption></figure>
                     <ol class="passos">
                         <li>Aplique a escala (<kbd>Ctrl</kbd>+<kbd>A</kbd> → <span class="ui">Escala</span>) e confira as normais (módulo 8).</li>
                         <li>Selecione o que vai exportar e vá em <span class="ui">Arquivo</span> → <span class="ui">Exportar</span> → <span class="ui">glTF 2.0 (.glb/.gltf)</span>.</li>
@@ -963,6 +984,6 @@
     <script src="../script.js?v=2026.11.27q"></script>
     <script src="dados.js?v=2026.11.27r"></script>
     <script src="tutorial.js?v=2026.11.27z"></script>
-    <script type="module" src="viewport.js?v=2026.11.27z"></script>
+    <script type="module" src="viewport.js?v=2026.11.28a"></script>
 </body>
 </html>

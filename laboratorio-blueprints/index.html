@@ -24,8 +24,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Instrument+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../style.css?v=2026.11.27y">
-    <link rel="stylesheet" href="../blender/tutorial.css?v=2026.11.27z">
-    <link rel="stylesheet" href="lab.css?v=2026.11.27c">
+    <link rel="stylesheet" href="../blender/tutorial.css?v=2026.11.28a">
+    <link rel="stylesheet" href="lab.css?v=2026.11.27e">
     <script type="importmap">
         { "imports": {
             "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -84,13 +84,13 @@
                         <p class="cabecalho-desc">Na primeira vez, o Blender abre em inglês. Siga os nomes em inglês só até trocar o idioma; daqui para a frente, tudo está como aparece em português.</p>
                     </header>
                     <div class="dupla">
-                        <ol class="passos">
+                        <div class="bp-real"><ol class="passos">
                             <li>Clique em <span class="ui">Edit</span> → <span class="ui">Preferences…</span>.</li>
-                            <li>Na aba <span class="ui">Interface</span>, painel <span class="ui">Language</span>, escolha <span class="ui">Portuguese (Brazil) - Português brasileiro</span> em <span class="ui">Language</span>.</li>
+                            <li>Na aba <span class="ui">Interface</span>, role até o fim e abra o painel <span class="ui">Language</span> (ele vem fechado: clique na setinha <span class="ui">›</span>). Escolha <span class="ui">Portuguese (Brazil) - Português brasileiro</span> em <span class="ui">Language</span>.</li>
                             <li>Em <span class="ui">Translate</span>, deixe marcados <span class="ui">Tooltips</span> e <span class="ui">Interface</span>.</li>
                             <li>No notebook, vá à aba <span class="ui">Entrada</span> e marque <span class="ui">Emular teclado numérico</span> (as teclas <kbd>1</kbd> <kbd>3</kbd> <kbd>7</kbd> de cima viram as vistas) e <span class="ui">Emular mouse de 3 botões</span> (<kbd>Alt</kbd> + botão esquerdo gira a vista).</li>
                             <li>Feche a janela. Mais detalhes no <a href="../blender/#m0">tutorial de Blender</a>.</li>
-                        </ol>
+                        </ol><figure class="ferr-fig estreita"><img src="../blender/renders/prefs-language.webp?v=1" alt="Painel Language aberto: Linguagem Portuguese (Brazil), Translate com Dicas, Interface, Reports e Novos dados marcados" loading="lazy"><figcaption>No Blender 5.2: o painel <span class="ui">Language</span> aberto, já em português. Ele vem <b>fechado</b>, no fim da página <span class="ui">Interface</span>: role até o fim e clique em <span class="ui">› Language</span>.</figcaption></figure><figure class="ferr-fig estreita"><img src="../blender/renders/prefs-entrada.webp?v=1" alt="Página Entrada das Preferências: Teclado com Emular teclado numérico e Mouse com Emular mouse de 3 botões" loading="lazy"><figcaption>No Blender 5.2: página <span class="ui">Entrada</span>, grupos <span class="ui">Teclado</span> e <span class="ui">Mouse</span>.</figcaption></figure></div>
                         <!-- painel de Preferências simulado -->
                         <div class="prefs" id="bp-prefs" aria-label="Simulação das Preferências do Blender">
                             <p class="prefs-titulo" id="bp-titulo">Blender Preferences</p>
@@ -223,13 +223,13 @@
                     <article class="ferramenta">
                         <header><h3>1. Vista certa, depois a imagem</h3><p class="teclas"><kbd>Num 1</kbd> <kbd>Num 3</kbd> <kbd>Num 7</kbd>, depois <kbd>Shift</kbd>+<kbd>A</kbd></p></header>
                         <div class="ficha-corpo">
-                            <ol class="passos">
+                            <div class="bp-real"><ol class="passos">
                                 <li>Apague o cubo inicial (<kbd>X</kbd> → <span class="ui">Apagar</span>) e deixe o Cursor 3D na origem: <kbd>Shift</kbd>+<kbd>C</kbd> (<span class="ui">Center Cursor and Frame All</span>) leva o cursor para o centro e enquadra a cena.</li>
                                 <li>Aperte <kbd>Num 1</kbd>: o canto superior esquerdo da vista deve mostrar <code>Front Orthographic</code> (esse texto continua em inglês no Blender 5.2).</li>
                                 <li><kbd>Shift</kbd>+<kbd>A</kbd> → <span class="ui">Imagem</span> → <span class="ui">Reference...</span> (no Blender 5.2 esse item continua em inglês) e escolha <code>vista_frontal.png</code>. A imagem entra no Cursor 3D, de frente para você, com o nome <code>Vazio</code>.</li>
                                 <li>Repita com <kbd>Num 3</kbd> para <code>vista_lateral_direita.png</code> e com <kbd>Num 7</kbd> para <code>vista_superior.png</code>.</li>
                                 <li>Renomeie cada imagem com <kbd>F2</kbd>: <code>Ref_frontal</code>, <code>Ref_lateral_direita</code>, <code>Ref_superior</code>. Assim fica fácil achar no <span class="ui">Esquematizador</span>.</li>
-                            </ol>
+                            </ol><figure class="ferr-fig estreita"><img src="../blender/renders/menu-adicionar.webp?v=1" alt="Menu Adicionar com Malha, Curva, Superfície, Empty, Imagem, Luz, Câmera e outros" loading="lazy"><figcaption>No Blender 5.2: o menu <span class="ui">Adicionar</span> (<kbd>Shift</kbd>+<kbd>A</kbd>); a <span class="ui">Imagem</span> fica no terceiro bloco.</figcaption></figure><figure class="ferr-fig estreita"><img src="../blender/renders/menu-imagem.webp?v=1" alt="Submenu Imagem: Reference..., Background..., Mesh Plane..., Empty Image" loading="lazy"><figcaption>No Blender 5.2: <span class="ui">Imagem</span> → <span class="ui">Reference...</span>.</figcaption></figure><figure class="ferr-fig estreita"><img src="../blender/renders/blueprint-frente.webp?v=1" alt="Vista Front Orthographic com o blueprint frontal da casinha atrás da malha" loading="lazy"><figcaption>No Blender 5.2: em <kbd>Num 1</kbd>, o canto mostra <code>Front Orthographic</code> e o blueprint fica atrás do modelo (arquivo de referência do kit).</figcaption></figure></div>
                             <!-- simulação do menu Adicionar -->
                             <div class="bp-menu" id="bp-menu">
                                 <div class="bp-menu-topo">
@@ -262,13 +262,13 @@
                     <article class="ferramenta">
                         <header><h3>2. Ajustar cada imagem</h3><p class="teclas">Propriedades → aba Dados do objeto (Vazio)</p></header>
                         <div class="ficha-corpo">
-                            <ol class="passos">
+                            <div class="bp-real"><ol class="passos">
                                 <li>Clique na imagem para selecioná-la (antes de travar a seleção) e abra <span class="ui">Propriedades</span> → aba <span class="ui">Dados do objeto</span> (o último ícone, de imagem). Painel <span class="ui">Vazio</span>.</li>
                                 <li><span class="ui">Tamanho</span>: <code>5 m</code>. É o valor com que a imagem entra; se estiver diferente, digite <code>5</code>.</li>
                                 <li><span class="ui">Profundidade</span>: troque <span class="ui">Padrão</span> por <span class="ui">Trás</span>, para a imagem ficar sempre atrás da malha.</li>
                                 <li>Em <span class="ui">Show In</span> (ainda em inglês), deixe <span class="ui">Ortográfica</span> marcado e desmarque <span class="ui">Perspectiva</span>: ao orbitar, as imagens somem e não atrapalham.</li>
                                 <li>Marque a caixa de <span class="ui">Opacidade</span> (vem desligada) e digite um valor entre <code>0.3</code> e <code>0.6</code> (o Blender usa ponto).</li>
-                            </ol>
+                            </ol><figure class="ferr-fig estreita"><img src="../blender/renders/painel-vazio.webp?v=1" alt="Painel Vazio da imagem: Display As Imagem, Tamanho 5 m, Deslocamento -0.50, Profundidade Padrão Frente Trás, Lado, Show In Ortográfica e Perspectiva, Opacidade desligada" loading="lazy"><figcaption>No Blender 5.2: aba <span class="ui">Dados do objeto</span> da imagem recém-inserida, com os valores com que ela entra.</figcaption></figure></div>
                             <!-- painel Vazio simulado com prévia -->
                             <div class="bp-vazio" id="bp-vazio">
                                 <p class="prefs-titulo">Propriedades · Vazio</p>
@@ -300,12 +300,12 @@
                     <article class="ferramenta">
                         <header><h3>3. Travar a seleção das imagens</h3><p class="teclas">Esquematizador → Filtrar → Selecionável</p></header>
                         <div class="ficha-corpo">
-                            <ol class="passos">
+                            <div class="bp-real"><ol class="passos">
                                 <li>No <span class="ui">Esquematizador</span>, clique no funil (<span class="ui">Filtrar</span>).</li>
-                                <li>Em <span class="ui">Restriction Toggles</span>, ligue o ícone de seta: <span class="ui">Selecionável</span>. Aparece uma coluna de setas ao lado de cada objeto.</li>
+                                <li>Em <span class="ui">Restriction Toggles</span> (a fila de ícones no topo da janelinha), ligue o segundo, a seta de mouse: <span class="ui">Selecionável</span>. Aparece uma coluna de setas ao lado de cada objeto.</li>
                                 <li>Clique na seta das três imagens. Agora clicar na vista não seleciona mais a imagem por engano (a propriedade se chama <span class="ui">Disable Selection</span>).</li>
                                 <li>Ligue o <span class="ui">Raio-X</span> (<kbd>Alt</kbd>+<kbd>Z</kbd>) para enxergar o desenho através da malha enquanto modela.</li>
-                            </ol>
+                            </ol><figure class="ferr-fig estreita"><img src="../blender/renders/esquematizador-filtro.webp?v=1" alt="Janela de filtro do Esquematizador: Restriction Toggles com o ícone de seta ligado, e as opções Ordenar alfabeticamente, Sync Selection" loading="lazy"><figcaption>No Blender 5.2: o filtro (funil) do Esquematizador. A seta, segundo ícone de <span class="ui">Restriction Toggles</span>, é o <span class="ui">Selecionável</span>.</figcaption></figure></div>
                             <div class="bp-esq" id="bp-esq">
                                 <p class="prefs-titulo">Esquematizador <button type="button" id="bp-filtro-btn" class="bp-funil" title="Filtrar">⏷ Filtrar</button></p>
                                 <div class="bp-filtro" id="bp-filtro" hidden>

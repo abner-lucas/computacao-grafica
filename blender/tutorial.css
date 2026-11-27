@@ -497,3 +497,8 @@ img.ico-real[src*="sombreamento"] { height: 1.6em; border-radius: 4px; }
 .mapa-ui button:hover, .mapa-ui button.ativa, .mapa-ui button:focus-visible { border-color: #ffd166; box-shadow: 0 0 0 9999px rgba(0, 0, 0, .35); outline: none; }
 .mapa-ui button.ativa span, .mapa-ui button:hover span, .mapa-ui button:focus-visible span { opacity: 1; }
 .mapa-ui button[data-area="status"] span, .mapa-ui button[data-area="tempo"] span { top: auto; bottom: calc(100% + 4px); }
+
+/* capturas focadas do Blender (menus e painéis): no tamanho natural, sem esticar */
+.ferr-fig.estreita img { width: auto; max-width: min(100%, 420px); border-radius: 8px; }
+.tabela-limpa .ferr-fig { margin: 10px 0 4px; }
+.tabela-limpa .ferr-fig.estreita img { max-width: min(100%, 340px); }

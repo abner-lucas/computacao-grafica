@@ -15,7 +15,7 @@ const curto = (n, c) => String(Number(fmt(n, c)));
 const fmtM = (n) => curto(n, 4) + ' m';
 const fmtG = (n) => curto(n, 2) + '°';
 // nomes que o Blender dá aos objetos novos (com "New Data" desligado, o padrão)
-const NOME_NOVO = { Plano: 'Plane', Cubo: 'Cube', 'Círculo': 'Circle', 'Esfera UV': 'Sphere', 'Ico Sphere': 'Icosphere', Cilindro: 'Cylinder', Cone: 'Cone', 'Toróide': 'Torus' };
+const NOME_NOVO = { Plano: 'Plane', Cubo: 'Cube', 'Círculo': 'Circle', 'Esfera UV': 'Sphere', 'Esfera icosaédrica': 'Icosphere', Cilindro: 'Cylinder', Cone: 'Cone', 'Objeto toroidal': 'Torus' };
 const ICONE = { malha: ['bi-o-malha', 'bi-d-malha'], camera: ['bi-o-camera', 'bi-d-camera'], luz: ['bi-o-luz', 'bi-d-luz'] };
 const usar = (id, cls = '') => `<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
 const visivel = (o) => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
@@ -56,10 +56,10 @@ function primitiva(tipo) {
         case 'Plano': g = new THREE.PlaneGeometry(2, 2); break;
         case 'Círculo': g = new THREE.CircleGeometry(1, 32); break;
         case 'Esfera UV': g = new THREE.SphereGeometry(1, 32, 16); g.rotateX(Math.PI / 2); break;
-        case 'Ico Sphere': g = new THREE.IcosahedronGeometry(1, 1); break;
+        case 'Esfera icosaédrica': g = new THREE.IcosahedronGeometry(1, 1); break;
         case 'Cilindro': g = new THREE.CylinderGeometry(1, 1, 2, 32); g.rotateX(Math.PI / 2); break;
         case 'Cone': g = new THREE.ConeGeometry(1, 2, 32); g.rotateX(Math.PI / 2); break;
-        case 'Toróide': g = new THREE.TorusGeometry(1, 0.25, 12, 48); break;
+        case 'Objeto toroidal': g = new THREE.TorusGeometry(1, 0.25, 12, 48); break;
         default: g = new THREE.BoxGeometry(2, 2, 2);
     }
     return g;
@@ -471,7 +471,7 @@ export class MiniBlender {
     definicaoMenu(tipo) {
         const v = (nome) => () => { this.vista.eixo(nome); this.status(`Vista: ${this.vista.nome}.`); this.desenhar(); };
         return {
-            adicionar: ['Adicionar › Malha', ['Plano', 'Cubo', 'Círculo', 'Esfera UV', 'Ico Sphere', 'Cilindro', 'Cone', 'Toróide'].map((t) => [t, '', () => this.adicionar(t)])],
+            adicionar: ['Adicionar › Malha', ['Plano', 'Cubo', 'Círculo', 'Esfera UV', 'Esfera icosaédrica', 'Cilindro', 'Cone', 'Objeto toroidal'].map((t) => [t, '', () => this.adicionar(t)])],
             aplicar: ['Aplicar', ['Localização', 'Rotação', 'Escala', 'Todas as transformações'].map((t) => [t, '', () => this.aplicar(t)])],
             apagar: ['Apagar', [['Apagar', '', () => this.apagar()]]],
             visualizar: ['Visualizar', [

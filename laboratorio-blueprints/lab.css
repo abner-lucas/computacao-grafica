@@ -167,3 +167,12 @@
 .bp-check label { display: block; position: relative; padding: 9px 4px 9px 36px; line-height: 1.9; }
 .bp-check label input { position: absolute; left: 4px; top: 12px; }
 .bp-check-topo { flex-wrap: wrap; }
+
+/* capturas reais do Blender ao lado das simulações */
+.bp-real { min-width: 0; display: grid; gap: 12px; align-content: start; }
+.bp-real .ferr-fig { margin: 0; }
+.bp-real .ferr-fig img { display: block; max-width: min(100%, 420px); height: auto; border-radius: 8px; border: 1px solid #0c0c0c; }
+.bp-real .ferr-fig figcaption { margin-top: 6px; font-size: .82rem; color: var(--tinta-2); }
+.bp-real { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); align-items: start; }
+.bp-real > ol { grid-column: 1 / -1; }
+.bp-real .ferr-fig img { width: auto; max-width: 100%; max-height: 330px; }
