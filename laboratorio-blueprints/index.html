@@ -25,7 +25,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Instrument+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../style.css?v=2026.11.27y">
     <link rel="stylesheet" href="../blender/tutorial.css?v=2026.11.28a">
-    <link rel="stylesheet" href="lab.css?v=2026.11.27e">
+    <link rel="stylesheet" href="lab.css?v=2026.11.28b">
     <script type="importmap">
         { "imports": {
             "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -168,12 +168,46 @@
 
                     <!-- Kit -->
                     <h3 class="sub" id="kit">Kit para baixar</h3>
-                    <div class="kit">
-                        <a class="kit-item kit-zip" href="kit/kit_blueprints_casinha.zip" download><b>Pacote completo</b><code>kit_blueprints_casinha.zip</code><small>3 vistas + prancha + .blend + LEIA-ME</small></a>
-                        <a class="kit-item" href="kit/vista_frontal.png" download><img src="kit/vista_frontal.png?v=1" alt="Blueprint da vista frontal da casinha" loading="lazy" width="1000" height="1000"><code>vista_frontal.png</code></a>
-                        <a class="kit-item" href="kit/vista_lateral_direita.png" download><img src="kit/vista_lateral_direita.png?v=1" alt="Blueprint da vista lateral direita da casinha" loading="lazy" width="1000" height="1000"><code>vista_lateral_direita.png</code></a>
-                        <a class="kit-item" href="kit/vista_superior.png" download><img src="kit/vista_superior.png?v=1" alt="Blueprint da vista superior da casinha" loading="lazy" width="1000" height="1000"><code>vista_superior.png</code></a>
-                        <a class="kit-item" href="kit/casinha_blueprints_referencia.blend" download><b>Arquivo de referência</b><code>casinha_blueprints_referencia.blend</code><small>as 3 imagens já posicionadas; o modelo pronto fica escondido para comparar</small></a>
+                    <!-- Kit como prancha técnica: as três vistas na posição da projeção (Topo em cima da Frente, Lado à direita)
+                         e um carimbo com os arquivos. Cada vista é um link de download. -->
+                    <div class="kit-prancha">
+                        <div class="kp-folha" aria-label="As três vistas do kit, na posição em que são desenhadas">
+                            <a class="kp-vista kp-topo" href="kit/vista_superior.png" download>
+                                <img src="kit/vista_superior.png?v=1" alt="Blueprint da vista superior da casinha" loading="lazy" width="1000" height="1000">
+                                <span class="kp-rotulo"><b>Topo</b> <kbd>Num 7</kbd></span>
+                                <span class="kp-baixar"><code>vista_superior.png</code> · PNG 0,6 MB · baixar ↓</span>
+                            </a>
+                            <span class="kp-dobra" aria-hidden="true"></span>
+                            <a class="kp-vista kp-frente" href="kit/vista_frontal.png" download>
+                                <img src="kit/vista_frontal.png?v=1" alt="Blueprint da vista frontal da casinha" loading="lazy" width="1000" height="1000">
+                                <span class="kp-rotulo"><b>Frente</b> <kbd>Num 1</kbd></span>
+                                <span class="kp-baixar"><code>vista_frontal.png</code> · PNG 0,6 MB · baixar ↓</span>
+                            </a>
+                            <a class="kp-vista kp-lado" href="kit/vista_lateral_direita.png" download>
+                                <img src="kit/vista_lateral_direita.png?v=1" alt="Blueprint da vista lateral direita da casinha" loading="lazy" width="1000" height="1000">
+                                <span class="kp-rotulo"><b>Lado direito</b> <kbd>Num 3</kbd></span>
+                                <span class="kp-baixar"><code>vista_lateral_direita.png</code> · PNG 0,6 MB · baixar ↓</span>
+                            </a>
+                            <p class="kp-nota">Topo em cima da Frente, Lado à direita: a posição de sempre numa prancha. Clique numa vista para baixar só ela.</p>
+                        </div>
+                        <aside class="kp-carimbo" aria-label="Arquivos do kit">
+                            <p class="kp-titulo"><span>Projeto</span><b>Casinha de passarinho</b></p>
+                            <dl class="kp-dados">
+                                <div><dt>Escala</dt><dd>1000 px = 5 m</dd></div>
+                                <div><dt>Grade</dt><dd>0,25 m</dd></div>
+                                <div><dt>Origem</dt><dd>centro da imagem</dd></div>
+                            </dl>
+                            <a class="kp-zip" href="kit/kit_blueprints_casinha.zip" download>
+                                <span><b>Baixar o pacote completo</b><code>kit_blueprints_casinha.zip</code></span>
+                                <small>5,7 MB · 3 vistas + prancha + .blend + LEIA-ME</small>
+                            </a>
+                            <p class="kp-ou">ou só o que precisar</p>
+                            <ul class="kp-arquivos">
+                                <li><a href="kit/casinha_blueprints_referencia.blend" download><code>casinha_blueprints_referencia.blend</code><small>1,8 MB · as 3 imagens já no lugar; o modelo pronto fica escondido para comparar</small></a></li>
+                                <li><a href="kit/prancha_vistas_quadriculada.png" download><code>prancha_vistas_quadriculada.png</code><small>2,2 MB · folha A4 quadriculada para o Momento 2</small></a></li>
+                                <li><span><code>vista_*.png</code><small>clique numa das vistas ao lado</small></span></li>
+                            </ul>
+                        </aside>
                     </div>
                     <div class="tabela-limpa">
                         <div><b>Escala 1:1</b><span>Cada imagem tem 1000 × 1000 pixels e representa 5 m × 5 m. O centro da imagem é a origem do mundo e cada quadrado da grade mede 0,25 m.</span></div>

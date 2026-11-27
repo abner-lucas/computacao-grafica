@@ -9,13 +9,6 @@
 .bp-link { font-size: .9rem; color: var(--tinta-3); margin: 6px 0 0; }
 
 /* ---------- kit ---------- */
-.kit { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
-.kit-item { display: flex; flex-direction: column; gap: 8px; padding: 10px; border: 1px solid var(--linha); border-radius: 12px; background: var(--superficie); text-decoration: none; color: var(--tinta); transition: border-color .2s, transform .25s var(--ease); }
-.kit-item:hover { border-color: var(--sel); transform: translateY(-2px); }
-.kit-item img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 30%; border-radius: 7px; }
-.kit-item code { font-size: .72rem; overflow-wrap: anywhere; }
-.kit-item small { color: var(--tinta-3); font-size: .8rem; }
-.kit-zip, .kit-item:last-child { justify-content: center; background: color-mix(in srgb, var(--ciano) 10%, var(--superficie)); }
 
 /* ---------- cena 3D ---------- */
 .cena-vista { position: relative; height: min(70vh, 560px); outline: none; }
@@ -149,12 +142,10 @@
 .conf .console { border-radius: 0; border-width: 1px 0 0; }
 
 @media (max-width: 1100px) {
-    .kit { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .dupla-proj { grid-template-columns: 1fr; }
     .cena-baixo { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-    .kit { grid-template-columns: 1fr 1fr; }
     .cena-vista { height: 380px; }
     .cena-etapas { flex-wrap: wrap; }
     .bp-campo { grid-template-columns: 1fr; }
@@ -176,3 +167,87 @@
 .bp-real { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); align-items: start; }
 .bp-real > ol { grid-column: 1 / -1; }
 .bp-real .ferr-fig img { width: auto; max-width: 100%; max-height: 330px; }
+
+/* =====================================================================
+   KIT como prancha técnica: folha com margem dupla, vistas na posição da
+   projeção ortográfica, linhas de chamada tracejadas e um carimbo à direita.
+   ===================================================================== */
+.kit-prancha {
+    --kp-papel: #f7f9fc; --kp-traco: #1d3b6e; --kp-traco-2: #7f95ba; --kp-grade: rgba(29, 59, 110, .07);
+    display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(260px, 1fr); margin: 6px 0 24px;
+    border: 2px solid var(--kp-traco); outline: 1px solid var(--kp-traco); outline-offset: 5px; border-radius: 2px;
+    background-color: var(--kp-papel);
+    background-image: linear-gradient(var(--kp-grade) 1px, transparent 1px), linear-gradient(90deg, var(--kp-grade) 1px, transparent 1px);
+    background-size: 22px 22px;
+    color: var(--kp-traco);
+}
+:root[data-theme="dark"] .kit-prancha { --kp-papel: #0d1a33; --kp-traco: #a9c4f2; --kp-traco-2: #5f7bab; --kp-grade: rgba(169, 196, 242, .07); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .kit-prancha { --kp-papel: #0d1a33; --kp-traco: #a9c4f2; --kp-traco-2: #5f7bab; --kp-grade: rgba(169, 196, 242, .07); } }
+
+/* folha: Topo em cima da Frente, Lado à direita da Frente (como na prancha do Momento 2) */
+.kp-folha { position: relative; display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "topo dobra" "frente lado" "nota nota"; gap: 18px 22px; padding: 26px; }
+.kp-topo { grid-area: topo; } .kp-frente { grid-area: frente; } .kp-lado { grid-area: lado; }
+.kp-vista { position: relative; display: block; text-decoration: none; color: inherit; border: 1px solid var(--kp-traco-2); background: #fff; }
+.kp-vista img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+:root[data-theme="dark"] .kp-vista img { filter: invert(.9) hue-rotate(180deg) brightness(1.1); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .kp-vista img { filter: invert(.9) hue-rotate(180deg) brightness(1.1); } }
+:root[data-theme="dark"] .kp-vista { background: transparent; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .kp-vista { background: transparent; } }
+.kp-rotulo { position: absolute; left: -1px; top: -1px; display: flex; gap: 6px; align-items: center; padding: 3px 8px; background: var(--kp-traco); color: var(--kp-papel); font: 600 .78rem var(--f-mono); }
+.kp-rotulo kbd { font-size: .68rem; padding: 0 4px; }
+.kp-baixar { position: absolute; inset: auto 0 0 0; padding: 8px 10px; background: color-mix(in srgb, var(--kp-traco) 92%, transparent); color: var(--kp-papel); font: 500 .74rem var(--f-mono);
+    transform: translateY(100%); opacity: 0; transition: transform .3s var(--ease), opacity .3s; overflow-wrap: anywhere; }
+.kp-baixar code { background: none; color: inherit; padding: 0; }
+.kp-vista:hover .kp-baixar, .kp-vista:focus-visible .kp-baixar { transform: none; opacity: 1; }
+.kp-vista:focus-visible { outline: 2px solid var(--sel); outline-offset: 3px; }
+.kp-vista { overflow: hidden; }
+/* linhas de chamada: a largura sobe da Frente ao Topo; a altura segue da Frente ao Lado */
+/* canto vazio: a dobra a 45° que leva a profundidade do Topo para o Lado */
+.kp-dobra { grid-area: dobra; position: relative; }
+.kp-dobra::before { content: ""; position: absolute; left: 0; bottom: 0; width: 70%; height: 70%; background: linear-gradient(to top right, transparent calc(50% - .5px), var(--kp-traco-2) 50%, transparent calc(50% + .5px)); }
+.kp-dobra::after { content: "45°"; position: absolute; left: 8px; bottom: 6px; font: 500 .72rem var(--f-mono); color: var(--kp-traco-2); }
+.kp-nota { grid-area: nota; margin: 0; font: 500 .74rem var(--f-mono); color: var(--kp-traco-2); }
+
+/* carimbo: a legenda da prancha, com os arquivos */
+.kp-carimbo { display: flex; flex-direction: column; border-left: 2px solid var(--kp-traco); font-size: .9rem; }
+.kp-titulo { margin: 0; padding: 14px 16px; border-bottom: 1px solid var(--kp-traco); display: grid; gap: 2px; }
+.kp-titulo span, .kp-dados dt { font: 500 .68rem var(--f-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--kp-traco-2); }
+.kp-titulo b { font: 800 1.25rem var(--f-titulo); letter-spacing: -.02em; }
+.kp-dados { margin: 0; display: grid; grid-template-columns: 1fr 1fr 1fr; border-bottom: 1px solid var(--kp-traco); }
+.kp-dados div { padding: 10px 12px; border-right: 1px solid var(--kp-traco); }
+.kp-dados div:last-child { border-right: 0; }
+.kp-dados dd { margin: 2px 0 0; font: 600 .8rem var(--f-mono); }
+.kp-zip { display: grid; gap: 6px; margin: 16px; padding: 14px 16px; border-radius: 10px; background: var(--sel); color: #fff; text-decoration: none; transition: transform .25s var(--ease), box-shadow .25s; }
+.kp-zip span { display: grid; gap: 2px; }
+.kp-zip b { font-size: 1.02rem; }
+.kp-zip code { background: none; color: #ffe3e9; padding: 0; font-size: .76rem; }
+.kp-zip small { color: #ffe3e9; font-size: .78rem; }
+.kp-zip:hover { transform: translateY(-2px); box-shadow: 0 12px 26px -12px var(--sel); }
+.kp-zip:focus-visible { outline: 2px solid var(--kp-traco); outline-offset: 3px; }
+.kp-ou { margin: 0 16px 4px; font: 500 .72rem var(--f-mono); color: var(--kp-traco-2); }
+.kp-arquivos { list-style: none; margin: 0; padding: 0 0 8px; }
+.kp-arquivos li { border-top: 1px dashed var(--kp-traco-2); }
+.kp-arquivos a, .kp-arquivos li > span { display: grid; gap: 2px; padding: 10px 16px; color: inherit; text-decoration: none; }
+.kp-arquivos a:hover { background: color-mix(in srgb, var(--kp-traco) 7%, transparent); }
+.kp-arquivos a::after { content: "↓"; justify-self: end; margin-top: -1.7em; font-weight: 700; }
+.kp-arquivos code { background: none; padding: 0; color: inherit; font-size: .78rem; overflow-wrap: anywhere; padding-right: 18px; }
+.kp-arquivos small { color: var(--kp-traco-2); font-size: .78rem; line-height: 1.4; }
+
+@media (max-width: 860px) {
+    .kit-prancha { grid-template-columns: 1fr; }
+    .kp-carimbo { border-left: 0; border-top: 2px solid var(--kp-traco); }
+}
+@media (max-width: 480px) {
+    .kp-folha { padding: 14px; gap: 12px; }
+    .kp-rotulo { font-size: .68rem; padding: 2px 6px; }
+    .kp-rotulo kbd { display: none; }
+    .kp-baixar { display: none; }
+    .kp-dados { grid-template-columns: 1fr; }
+    .kp-dados div { border-right: 0; border-bottom: 1px solid var(--kp-traco); }
+}
+@media (prefers-reduced-motion: reduce) { .kp-baixar, .kp-zip { transition: none; } }
+
+/* código dentro da prancha sem a "pílula" do resto da página */
+.kit-prancha code { border: 0; background: none; padding: 0; box-shadow: none; color: inherit; }
+.kp-zip code { color: #ffe3e9; }
+.kp-baixar code { text-decoration: underline; text-underline-offset: 3px; }
