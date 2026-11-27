@@ -172,7 +172,7 @@ export const PreviewSection: React.FC = () => {
 
       <div className="mb-6 flex flex-wrap gap-3">
         <a 
-          href="../webpage-modelo-3d/index.html" 
+          href="../../webpage-modelo-3d/" 
           className="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg shadow-sm transition-colors"
         >
           <span>Abrir Template Webpage Modelo 3D</span>
@@ -181,7 +181,7 @@ export const PreviewSection: React.FC = () => {
           </svg>
         </a>
         <a 
-          href="https://abner-lucas.github.io/webpage-modelo-3d/" 
+          href="https://abner-lucas.github.io/computacao-grafica/02-atividade-site-com-modelos-3d/webpage-modelo-3d/" 
           target="_blank" 
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-lg shadow-2xs transition-colors border border-slate-300"

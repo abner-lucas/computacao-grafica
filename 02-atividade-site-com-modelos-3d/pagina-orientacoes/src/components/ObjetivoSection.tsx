@@ -34,7 +34,7 @@ export const ObjetivoSection: React.FC = () => {
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="text-blue-600 font-bold shrink-0">2.</span>
-                <span>Uma pasta com os 5 arquivos obrigatórios: <code className="bg-white px-1.5 py-0.5 rounded border border-blue-200 font-mono text-xs text-blue-800">index.html</code>, <code className="bg-white px-1.5 py-0.5 rounded border border-blue-200 font-mono text-xs text-blue-800">style.css</code>, <code className="bg-white px-1.5 py-0.5 rounded border border-blue-200 font-mono text-xs text-blue-800">script.js</code>, <code className="bg-white px-1.5 py-0.5 rounded border border-blue-200 font-mono text-xs text-blue-800">modelo1.glb</code> e <code className="bg-white px-1.5 py-0.5 rounded border border-blue-200 font-mono text-xs text-blue-800">modelo2.glb</code>.</span>
+                <span>Uma pasta com os 5 arquivos obrigatórios: <code className="bg-white px-1.5 py-0.5 rounded border border-blue-200 font-mono text-xs text-blue-800">index.html</code>, <code className="bg-white px-1.5 py-0.5 rounded border border-blue-200 font-mono text-xs text-blue-800">estilo.css</code>, <code className="bg-white px-1.5 py-0.5 rounded border border-blue-200 font-mono text-xs text-blue-800">codigo.js</code>, <code className="bg-white px-1.5 py-0.5 rounded border border-blue-200 font-mono text-xs text-blue-800">modelo1.glb</code> e <code className="bg-white px-1.5 py-0.5 rounded border border-blue-200 font-mono text-xs text-blue-800">modelo2.glb</code>.</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="text-blue-600 font-bold shrink-0">3.</span>

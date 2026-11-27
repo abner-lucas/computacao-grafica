@@ -1,84 +1,49 @@
-# 🧊 Portal de Computação Gráfica — IFPA Campus Breves
+# Computação Gráfica · IFPA Campus Breves
 
-Bem-vindo ao repositório oficial da disciplina de **Computação Gráfica** do **Instituto Federal de Educação, Ciência e Tecnologia do Pará (IFPA) — Campus Breves**, ministrada pelo **Prof. Me. Ábner Lucas**.
+Portal da disciplina de Computação Gráfica (TIINF0938), curso Técnico em Informática, com o Prof. Me. Ábner Lucas.
 
-Este repositório está estruturado como um **portal educacional integrado**, centralizando projetos práticos, visualizadores 3D interativos utilizando **WebGL** e **Three.js**, além de roteiros didáticos e templates de atividades avaliativas.
+**Portal:** https://abner-lucas.github.io/computacao-grafica/
 
----
+## O que tem aqui
 
-## 📂 Estrutura do Repositório
+| Pasta / arquivo | O que é |
+|---|---|
+| `index.html` | Página inicial: avisos, projetos, laboratório, ferramentas e trilha |
+| `disciplina/` | Plano da disciplina: ementa, unidades, avaliação e bibliografia (PPC) |
+| `01-pagina-com-3d/` | Projeto 01: primeira página com um modelo 3D (aula prática) |
+| `02-atividade-site-com-modelos-3d/` | 3ª avaliação (Mundo 3D): central, roteiro e projeto base |
+| `style.css`, `script.js` | Visual e comportamento do portal e das subpáginas |
+| `logica.js`, `lab.js`, `abertura3d.js` | Matemática do laboratório, as bancadas e a cena 3D da abertura |
+| `testes/` | Testes da matemática (`node --test testes/logica.test.js`) |
 
-```text
-computacao-grafica/
-│
-├── index.html                           # Portal Principal da Disciplina (Página inicial)
-├── portal.css                           # Estilos modernos e responsivos do Portal
-├── portal.js                            # Elemento 3D geométrico interativo com Three.js no Hero
-│
-├── 01-pagina-com-3d/                    # [Projeto 01] Primeiro projeto prático de introdução ao Three.js
-│   ├── index.html                       # Página web simples com canvas 3D
-│   ├── codigo.js                        # Script com Three.js, cena, câmera e iluminação básica
-│   ├── estilo.css                       # Estilos do container e da página
-│   └── aviaozinho.glb                   # Malha 3D de avião utilizada como exemplo inicial
-│
-├── 02-atividade-site-com-modelos-3d/    # [Atividade 02] 3ª Avaliação Prática — "Mundo 3D"
-│   ├── index.html                       # Sub-hub de navegação da Atividade 02
-│   │
-│   ├── pagina-orientacoes/              # Roteiro didático oficial passo a passo (6 etapas)
-│   │   ├── dist/                        # Versão estática compilada pronta para execução direta
-│   │   │   ├── index.html               # Página do roteiro pronta (sem necessidade de build)
-│   │   │   └── assets/                  # Bundles JS e CSS compilados
-│   │   ├── src/                         # Código-fonte da aplicação (React, Vite, Tailwind CSS)
-│   │   └── package.json                 # Dependências do projeto de orientações
-│   │
-│   └── webpage-modelo-3d/               # Template de código base para os estudantes
-│       ├── index.html                   # Estrutura com cartões lado a lado para a dupla
-│       ├── codigo.js                    # Script Three.js com OrbitControls e suporte a 2 modelos
-│       ├── estilo.css                   # Estilização com cartões com visual de céu
-│       └── aviaozinho.glb               # Modelo 3D de referência
-│
-├── 🌐 Geo3D Lab Interativo (Online)     # [Projeto 03] Laboratório e Avaliação de Geometria 3D
-│   ├── Deploy em Produção:              # https://geo3d-lab-interativo.vercel.app/
-│   └── Repositório Oficial:             # https://github.com/abner-lucas/geo3d-lab-interativo-cg
-│
-├── LICENSE                              # Licença de uso
-└── README.md                            # Documentação geral do repositório
+## Como atualizar
+
+Os pontos editáveis do `index.html` têm um comentário **COMO ADICIONAR** logo acima.
+
+- **Aviso:** copie um `<li class="aviso">` para o topo da lista e troque data, tipo (`info`, `prazo` ou `ok`), título e texto.
+- **Projeto:** copie um `<article class="vp">` e troque o texto, a ficha e os links.
+- **Ferramenta:** copie uma linha `<tr>` da tabela de ferramentas.
+- **PDF ou material:** coloque o arquivo numa pasta `docs/` e crie o link para ele.
+- **Notebook do Colab:** compartilhe como "Qualquer pessoa com o link" e use o endereço `https://colab.research.google.com/drive/ID`.
+
+Depois de mudar o CSS ou o JS, troque o `?v=` nos links do HTML (ex.: `?v=2026.11.27d` → `?v=2026.12.01`) para o navegador dos alunos não misturar arquivo novo com antigo.
+
+## Roteiro da 3ª avaliação
+
+O roteiro é um projeto React em `02-atividade-site-com-modelos-3d/pagina-orientacoes/`. Os textos de configuração (links da turma, critérios, trabalhos das duplas) ficam em `src/data/config.ts`. Para gerar de novo a versão publicada em `dist/`:
+
+```bash
+cd 02-atividade-site-com-modelos-3d/pagina-orientacoes
+npm install
+npm run build
 ```
 
----
+## Testar no computador
 
-## 🚀 Como Executar Localmente
+O navegador bloqueia arquivos `.glb` abertos direto do disco. Use o Live Server do VS Code ou:
 
-### Opção 1: Visual Studio Code + Live Server (Recomendado)
-1. Abra a pasta do repositório no **VS Code**.
-2. Instale a extensão **Live Server** (Ritwick Dey).
-3. Clique com o botão direito no arquivo `index.html` (da raiz) e selecione **"Open with Live Server"**.
-4. O portal será aberto automaticamente no seu navegador em `http://127.0.0.1:5500/`.
-
-> **Dica:** O uso de um servidor local como o *Live Server* ou Python é fundamental para que o navegador consiga carregar arquivos `.glb` locais sem bloqueios de política de mesma origem (CORS).
-
-### Opção 2: Python HTTP Server
-No terminal aberto na raiz do repositório, execute:
 ```bash
 python -m http.server 8000
 ```
-Em seguida, acesse no navegador: `http://localhost:8000/`.
 
----
-
-## 🛠️ Tecnologias e Ferramentas Utilizadas
-
-* **Three.js (r128)**: Motor gráfico JavaScript para renderização 3D WebGL acelerada por hardware no navegador.
-* **GLTFLoader**: Carregador oficial do padrão aberto glTF/GLB para malhas, materiais e texturas 3D.
-* **OrbitControls**: Controle interativo de rotação de câmera com amortecimento (*damping*) via mouse e touch.
-* **HTML5 & CSS3**: Semântica web moderna, layouts com Flexbox/CSS Grid e tipografia com Google Fonts (*Plus Jakarta Sans* e *JetBrains Mono*).
-* **Autodesk Tinkercad**: Ferramenta de modelagem paramétrica tridimensional acessível no navegador.
-* **Tiiny.host**: Plataforma de hospedagem ágil e estática para publicação de sites compactados em ZIP.
-
----
-
-## 👨‍🏫 Informações Institucionais
-
-* **Instituição:** Instituto Federal de Educação, Ciência e Tecnologia do Pará (IFPA) — Campus Breves
-* **Disciplina:** Computação Gráfica / Programação Web
-* **Docente:** Prof. Me. Ábner Lucas
+e abra http://localhost:8000.

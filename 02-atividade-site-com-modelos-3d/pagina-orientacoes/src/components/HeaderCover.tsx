@@ -8,13 +8,18 @@ export const HeaderCover: React.FC = () => {
       {/* Navegação de retorno ao Portal */}
       <div className="bg-slate-50 border-b border-slate-200/80 px-5 sm:px-8 py-2.5">
         <div className="max-w-7xl mx-auto flex items-center justify-between text-xs sm:text-sm">
-          <a
-            href="../../index.html"
-            className="inline-flex items-center gap-1.5 font-semibold text-blue-600 hover:text-blue-800 transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Voltar ao Portal da Disciplina</span>
-          </a>
+          <div className="flex items-center gap-4">
+            <a
+              href="../../../"
+              className="inline-flex items-center gap-1.5 font-semibold text-blue-700 hover:text-blue-900 transition-colors"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>Portal da disciplina</span>
+            </a>
+            <a href="../../" className="font-medium text-slate-600 hover:text-blue-700 transition-colors">
+              Central da atividade
+            </a>
+          </div>
           <span className="text-slate-500 hidden sm:inline">
             IFPA Campus Breves · Computação Gráfica
           </span>
@@ -25,8 +30,12 @@ export const HeaderCover: React.FC = () => {
       <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-8 sm:pt-10 pb-8">
         {/* Ícone do documento (Estilo Notion) */}
         <div className="mb-4 flex items-center justify-between">
-          <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white shadow-sm border border-slate-200/90 flex items-center justify-center text-3xl sm:text-4xl select-none transition-transform hover:scale-105">
-            🧊
+          <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-slate-950 flex items-center justify-center select-none transition-transform hover:scale-105" aria-hidden="true">
+            <svg viewBox="0 0 64 64" className="w-10 h-10 sm:w-12 sm:h-12">
+              <path d="M32 6 56 19v26L32 58 8 45V19z" fill="none" stroke="#ff7a1a" strokeWidth="3" strokeLinejoin="round" />
+              <path d="M8 19l24 13 24-13M32 32v26" fill="none" stroke="#9aa0ab" strokeWidth="2.4" />
+              <circle cx="32" cy="32" r="4" fill="#ff7a1a" />
+            </svg>
           </div>
           
           <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
@@ -66,31 +75,31 @@ export const HeaderCover: React.FC = () => {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-1.5 text-slate-600">
             <a href="#objetivo" className="hover:text-blue-600 hover:underline flex items-center gap-1.5 py-0.5">
-              <span>🎯</span> <span>Objetivo da Atividade</span>
+              <span className="font-mono text-xs text-blue-700 w-5">00</span> <span>Objetivo da Atividade</span>
             </a>
             <a href="#previa" className="hover:text-blue-600 hover:underline flex items-center gap-1.5 py-0.5">
-              <span>🖥️</span> <span>Seu projeto ficará assim!</span>
+              <span className="font-mono text-xs text-blue-700 w-5">··</span> <span>Seu projeto ficará assim!</span>
             </a>
             <a href="#passo-1" className="hover:text-blue-600 hover:underline flex items-center gap-1.5 py-0.5">
-              <span>🚀</span> <span>Passo 1: Modelos no Tinkercad</span>
+              <span className="font-mono text-xs text-blue-700 w-5">01</span> <span>Passo 1: Modelos no Tinkercad</span>
             </a>
             <a href="#passo-2" className="hover:text-blue-600 hover:underline flex items-center gap-1.5 py-0.5">
-              <span>📁</span> <span>Passo 2: Arquivos da pasta</span>
+              <span className="font-mono text-xs text-blue-700 w-5">02</span> <span>Passo 2: Arquivos da pasta</span>
             </a>
             <a href="#passo-3" className="hover:text-blue-600 hover:underline flex items-center gap-1.5 py-0.5">
-              <span>🔗</span> <span>Passo 3: Códigos fornecidos</span>
+              <span className="font-mono text-xs text-blue-700 w-5">03</span> <span>Passo 3: Códigos fornecidos</span>
             </a>
             <a href="#passo-4" className="hover:text-blue-600 hover:underline flex items-center gap-1.5 py-0.5">
-              <span>✅</span> <span>Passo 4: Testando o site &amp; GLB</span>
+              <span className="font-mono text-xs text-blue-700 w-5">04</span> <span>Passo 4: Testando o site &amp; GLB</span>
             </a>
             <a href="#passo-5" className="hover:text-blue-600 hover:underline flex items-center gap-1.5 py-0.5">
-              <span>🌐</span> <span>Passo 5: Publicação no Tiiny.host</span>
+              <span className="font-mono text-xs text-blue-700 w-5">05</span> <span>Passo 5: Publicação no Tiiny.host</span>
             </a>
             <a href="#passo-6" className="hover:text-blue-600 hover:underline flex items-center gap-1.5 py-0.5">
-              <span>📤</span> <span>Passo 6: Entrega no Classroom</span>
+              <span className="font-mono text-xs text-blue-700 w-5">06</span> <span>Passo 6: Entrega no Classroom</span>
             </a>
             <a href="#criterios" className="hover:text-blue-600 hover:underline flex items-center gap-1.5 py-0.5">
-              <span>📋</span> <span>Critérios de Avaliação</span>
+              <span className="font-mono text-xs text-blue-700 w-5">✓</span> <span>Critérios de Avaliação</span>
             </a>
           </div>
         </nav>

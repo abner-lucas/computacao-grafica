@@ -198,7 +198,7 @@ export const Step3Codes: React.FC = () => {
               <h4 className="text-base sm:text-lg font-bold">Pacote Inicial Completo: mundo-3d.zip</h4>
             </div>
             <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
-              Baixe o ZIP pronto contendo <code className="text-blue-200">index.html</code>, <code className="text-blue-200">estilo.css</code>, <code className="text-blue-200">codigo.js</code> e dois modelos demonstrativos para testes imediatos.
+              Baixe o ZIP pronto contendo <code className="text-blue-200">index.html</code>, <code className="text-blue-200">estilo.css</code>, <code className="text-blue-200">codigo.js</code> e um modelo demonstrativo (<code className="text-blue-200">aviaozinho.glb</code>) para testes imediatos.
             </p>
           </div>
 

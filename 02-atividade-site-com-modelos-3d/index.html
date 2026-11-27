@@ -3,230 +3,137 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Atividade 02 - Site com Modelos 3D | Computação Gráfica</title>
+    <title>Mundo 3D · 3ª Avaliação · Computação Gráfica</title>
+    <meta name="description" content="3ª Avaliação de Computação Gráfica: site com modelos 3D em duplas. Roteiro passo a passo e projeto base com Three.js.">
+    <meta name="theme-color" content="#edebe5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d0f13'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='none' stroke='%23ff7a1a' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M7 11l9 5 9-5M16 16v10' fill='none' stroke='%239aa0ab' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23ff7a1a'/%3E%3C/svg%3E">
+    <script>
+        (function () {
+            var d = document.documentElement;
+            try {
+                var salvo = localStorage.getItem('cg:tema');
+                var escuro = salvo ? salvo === 'escuro' : matchMedia('(prefers-color-scheme: dark)').matches;
+                d.dataset.tema = escuro ? 'escuro' : 'claro';
+            } catch (e) { d.dataset.tema = 'claro'; }
+            d.dataset.visitado = '';
+            d.classList.add('js');
+        })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #2563eb;
-            --primary-hover: #1d4ed8;
-            --bg: #f8fafc;
-            --text-dark: #0f172a;
-            --text-muted: #64748b;
-            --card-border: #e2e8f0;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
-            background: var(--bg);
-            color: var(--text-dark);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        header {
-            background: white;
-            border-bottom: 1px solid var(--card-border);
-            padding: 16px 24px;
-        }
-
-        .header-content {
-            max-width: 1000px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            color: var(--primary);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.9rem;
-            transition: color 0.2s;
-        }
-
-        .back-link:hover {
-            color: var(--primary-hover);
-            text-decoration: underline;
-        }
-
-        main {
-            max-width: 900px;
-            margin: 40px auto;
-            padding: 0 20px;
-            flex: 1;
-        }
-
-        .badge {
-            display: inline-block;
-            background: #e0f2fe;
-            color: #0284c7;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            padding: 4px 10px;
-            border-radius: 999px;
-            margin-bottom: 12px;
-        }
-
-        h1 {
-            font-size: 2rem;
-            font-weight: 800;
-            color: var(--text-dark);
-            letter-spacing: -0.02em;
-            margin-bottom: 8px;
-        }
-
-        p.lead {
-            color: var(--text-muted);
-            font-size: 1.05rem;
-            line-height: 1.5;
-            margin-bottom: 32px;
-        }
-
-        .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 24px;
-        }
-
-        .card {
-            background: white;
-            border: 1px solid var(--card-border);
-            border-radius: 16px;
-            padding: 28px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
-            border-color: #cbd5e1;
-        }
-
-        .card-icon {
-            font-size: 2rem;
-            margin-bottom: 16px;
-            display: inline-block;
-        }
-
-        .card-title {
-            font-size: 1.25rem;
-            font-weight: 700;
-            margin-bottom: 8px;
-            color: var(--text-dark);
-        }
-
-        .card-desc {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            line-height: 1.5;
-            margin-bottom: 24px;
-            flex: 1;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            width: 100%;
-            padding: 12px 20px;
-            border-radius: 10px;
-            font-size: 0.95rem;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.2s;
-        }
-
-        .btn-primary {
-            background: var(--primary);
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background: var(--primary-hover);
-        }
-
-        .btn-secondary {
-            background: #f1f5f9;
-            color: #334155;
-            border: 1px solid #cbd5e1;
-        }
-
-        .btn-secondary:hover {
-            background: #e2e8f0;
-            color: #0f172a;
-        }
-
-        footer {
-            text-align: center;
-            padding: 24px;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            border-top: 1px solid var(--card-border);
-            background: white;
-        }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Instrument+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css?v=2026.11.27d">
 </head>
 <body>
-    <header>
-        <div class="header-content">
-            <a href="../index.html" class="back-link">← Voltar ao Portal da Disciplina</a>
-            <span style="font-size: 0.85rem; color: #64748b; font-weight: 500;">IFPA Campus Breves</span>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <div class="progresso" aria-hidden="true"><span id="progresso-barra"></span></div>
+
+    <header class="topo" id="topo">
+        <div class="topo-inner">
+            <a href="../" class="marca" aria-label="Computação Gráfica, voltar ao portal">
+                <svg class="gizmo" viewBox="0 0 30 30" aria-hidden="true">
+                    <path class="gizmo-x" d="M13 17h13" /><path class="gizmo-y" d="M13 17V3" /><path class="gizmo-z" d="M13 17l-9 9" /><circle cx="13" cy="17" r="3" />
+                </svg>
+                <span>Computação <em>Gráfica</em></span>
+            </a>
+            <nav class="menu" id="menu" aria-label="Navegação">
+                <a href="#materiais">Materiais</a>
+                <a href="#passos">Passos</a>
+                <a href="../disciplina/#avaliacao">Critérios</a>
+                <a href="../">Portal</a>
+            </nav>
+            <div class="topo-acoes">
+                <button class="botao-tema" id="botao-tema" type="button" aria-label="Alternar modo escuro" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="esfera-contorno" cx="12" cy="12" r="8.5" /><path class="esfera-luz" d="M12 3.5a8.5 8.5 0 0 1 0 17z" /></svg>
+                </button>
+                <button class="botao-menu" id="botao-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+            </div>
         </div>
     </header>
 
-    <main>
-        <span class="badge">Atividade 02 · 3ª Avaliação</span>
-        <h1>Criação de Site com Modelos 3D</h1>
-        <p class="lead">Esta atividade é dividida no roteiro didático passo a passo e no projeto base de código (template) que a dupla utilizará para visualização dos modelos.</p>
+    <main id="conteudo">
+        <section class="sub-abertura">
+            <a class="voltar" href="../">← portal da disciplina</a>
+            <h1>Mundo <em>3D</em></h1>
+            <p class="lede">3ª avaliação, em duplas. Cada integrante modela um objeto no Tinkercad, exporta em <code>.glb</code> e coloca no site da dupla, que vai para a internet pelo Tiiny.host. O link é entregue no Google Classroom.</p>
+        </section>
 
-        <div class="cards-grid">
-            <div class="card">
-                <div>
-                    <span class="card-icon">📖</span>
-                    <h2 class="card-title">Roteiro e Orientações</h2>
-                    <p class="card-desc">Guia detalhado com os 6 passos da atividade: modelagem no Tinkercad, exportação GLB, integração com Three.js, testes locais, publicação no Tiiny.host e entrega no Classroom.</p>
-                </div>
-                <a href="./pagina-orientacoes/dist/index.html" class="btn btn-primary">
-                    Acessar Roteiro da Atividade →
-                </a>
-            </div>
+        <section id="materiais" class="secao" data-cena>
+            <div class="moldura">
+                <header class="cabecalho" data-n="02">
+                    <div>
+                        <p class="objeto"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="o-aresta" d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10" /><circle class="o-vert" cx="12" cy="12" r="2" /></svg><span>Cena › <b>obj.02</b> · materiais</span></p>
+                        <h2 class="titulo" data-palavras>Roteiro e projeto base</h2>
+                    </div>
+                    <p class="cabecalho-desc">Comece pelo roteiro. O projeto base é o ponto de partida do código: é nele que vocês trocam o avião pelos modelos da dupla.</p>
+                </header>
 
-            <div class="card">
-                <div>
-                    <span class="card-icon">🧊</span>
-                    <h2 class="card-title">Template dos Alunos (Webpage 3D)</h2>
-                    <p class="card-desc">Projeto base contendo a página HTML com visualização dupla interativa para os modelos 3D dos dois integrantes, controles de órbita do mouse e estilização moderna.</p>
+                <div class="projetos" data-cascata>
+                    <article class="vp">
+                        <div class="vp-barra"><b>roteiro</b><span>orientações passo a passo</span><span>6 passos</span></div>
+                        <div class="vp-tela"><canvas data-malha="dupla" aria-hidden="true"></canvas></div>
+                        <div class="vp-corpo">
+                            <h3>Roteiro da atividade</h3>
+                            <p>Do Tinkercad à entrega: como exportar o <code>.glb</code>, onde colocar cada arquivo, como testar no computador, publicar no Tiiny.host e entregar no Classroom. Tem o download dos arquivos base em .zip.</p>
+                            <div class="vp-acoes">
+                                <a class="botao botao-sel" href="pagina-orientacoes/dist/">Abrir o roteiro <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" /></svg></a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="vp">
+                        <div class="vp-barra"><b>projeto base</b><span>webpage-modelo-3d</span><span>Three.js</span></div>
+                        <div class="vp-tela"><canvas data-malha="aviao" aria-hidden="true"></canvas></div>
+                        <div class="vp-corpo">
+                            <h3>Projeto base da dupla</h3>
+                            <p>Página com dois cartões lado a lado, um para o modelo de cada integrante, com nomes, descrições e OrbitControls para girar com o mouse.</p>
+                            <dl class="ficha"><dt>arquivos</dt><dd>index.html · estilo.css · codigo.js · .glb</dd></dl>
+                            <div class="vp-acoes">
+                                <a class="botao botao-linha" href="webpage-modelo-3d/">Ver funcionando</a>
+                                <a class="botao botao-linha" href="https://github.com/abner-lucas/computacao-grafica/tree/master/02-atividade-site-com-modelos-3d/webpage-modelo-3d" target="_blank" rel="noopener noreferrer">Código no GitHub<span class="sr-only"> (abre em nova aba)</span></a>
+                            </div>
+                        </div>
+                    </article>
                 </div>
-                <a href="./webpage-modelo-3d/index.html" class="btn btn-secondary">
-                    Abrir Template Webpage 3D →
-                </a>
             </div>
-        </div>
+        </section>
+
+        <div class="divisor" data-para="#passos" data-n="1→6" data-nome="Passos" aria-hidden="true"></div>
+
+        <section id="passos" class="secao" data-cena>
+            <div class="moldura">
+                <header class="cabecalho" data-n="6">
+                    <div>
+                        <p class="objeto"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="o-aresta" d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10" /><circle class="o-vert" cx="12" cy="12" r="2" /></svg><span>Cena › <b>obj.02</b> · passos</span></p>
+                        <h2 class="titulo" data-palavras>Os seis passos</h2>
+                    </div>
+                    <p class="cabecalho-desc">Resumo para conferir onde a dupla está. Os detalhes de cada passo estão no roteiro.</p>
+                </header>
+                <ol class="trilha-lista" id="trilha-lista">
+                    <li class="trilha-raio" aria-hidden="true"><span></span></li>
+                    <li class="etapa"><small>passo 1</small><h3>Modelar no Tinkercad</h3><p>Cada integrante cria o seu objeto e exporta em <code>.glb</code>.</p></li>
+                    <li class="etapa"><small>passo 2</small><h3>Preparar os arquivos</h3><p>Baixe o projeto base e coloque os dois <code>.glb</code> na mesma pasta do site.</p></li>
+                    <li class="etapa"><small>passo 3</small><h3>Ajustar o código</h3><p>No <code>codigo.js</code>, troque o caminho dos dois <code>.glb</code> e escreva os nomes e as descrições da dupla.</p></li>
+                    <li class="etapa"><small>passo 4</small><h3>Testar no computador</h3><p>Abra com o Live Server do VS Code; abrir o arquivo direto bloqueia o carregamento do <code>.glb</code>.</p></li>
+                    <li class="etapa"><small>passo 5</small><h3>Publicar no Tiiny.host</h3><p>Compacte os arquivos em .zip, envie e copie o link público.</p></li>
+                    <li class="etapa"><small>passo 6</small><h3>Entregar no Classroom</h3><p>Cole o link na tarefa da 3ª avaliação. Os critérios estão no <a href="../disciplina/#avaliacao">plano da disciplina</a>.</p></li>
+                </ol>
+                <p class="trilha-fim"><a class="botao botao-sel" href="pagina-orientacoes/dist/">Abrir o roteiro completo <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" /></svg></a></p>
+            </div>
+        </section>
     </main>
 
-    <footer>
-        Computação Gráfica &bull; Professor Ábner Lucas &bull; IFPA Campus Breves
+    <footer class="rodape">
+        <div class="moldura">
+            <div class="rodape-base" style="margin-top: 0; border-top: 0; padding-top: 0;">
+                <span>Computação Gráfica · Prof. Ábner Lucas · IFPA Campus Breves</span>
+                <a href="../">← voltar ao portal</a>
+            </div>
+        </div>
     </footer>
+
+    <script src="../logica.js?v=2026.11.27d"></script>
+    <script src="../script.js?v=2026.11.27d"></script>
+    <script src="../lab.js?v=2026.11.27d"></script>
 </body>
 </html>
-

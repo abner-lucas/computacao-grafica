@@ -36,7 +36,7 @@ export const Step5TiinyHost: React.FC = () => {
               Regra de Ouro: Os 5 arquivos devem estar na raiz do ZIP!
             </h4>
             <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-              Não compacte a pasta inteira contendo outra pasta dentro. Ao dar duplo clique em <code className="bg-white px-1.5 py-0.5 rounded font-mono text-xs border border-blue-200">mundo-3d.zip</code>, os arquivos <strong className="font-mono">index.html</strong>, <strong className="font-mono">style.css</strong>, <strong className="font-mono">script.js</strong>, <strong className="font-mono">modelo1.glb</strong> e <strong className="font-mono">modelo2.glb</strong> devem aparecer imediatamente, sem nenhuma subpasta no caminho.
+              Não compacte a pasta inteira contendo outra pasta dentro. Ao dar duplo clique em <code className="bg-white px-1.5 py-0.5 rounded font-mono text-xs border border-blue-200">mundo-3d.zip</code>, os arquivos <strong className="font-mono">index.html</strong>, <strong className="font-mono">estilo.css</strong>, <strong className="font-mono">codigo.js</strong>, <strong className="font-mono">modelo1.glb</strong> e <strong className="font-mono">modelo2.glb</strong> devem aparecer imediatamente, sem nenhuma subpasta no caminho.
             </p>
           </div>
         </div>

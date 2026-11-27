@@ -21,7 +21,7 @@ export const activityConfig = {
   // Identificação Institucional
   teacherName: "Professor Ábner Lucas",
   institution: "IFPA Campus Breves",
-  discipline: "Programação Web",
+  discipline: "Computação Gráfica",
   activityTitle: "Criação de Site com Modelos 3D",
   activityEvaluation: "3ª Avaliação Prática",
   projectName: "Mundo 3D",

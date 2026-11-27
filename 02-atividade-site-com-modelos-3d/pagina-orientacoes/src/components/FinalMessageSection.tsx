@@ -27,7 +27,7 @@ export const FinalMessageSection: React.FC = () => {
       {/* Rodapé da Página Orientadora com botão Voltar ao Topo */}
       <div className="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
         <div className="flex items-center gap-1.5 text-center sm:text-left">
-          <span>{activityConfig.institution} — Material Didático de Programação Web</span>
+          <span>{activityConfig.institution} — Material Didático de {activityConfig.discipline}</span>
         </div>
 
         <button

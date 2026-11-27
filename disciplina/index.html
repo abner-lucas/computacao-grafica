@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano da disciplina · Computação Gráfica · IFPA Campus Breves</title>
+    <meta name="description" content="Ementa, unidades, avaliação e bibliografia da disciplina de Computação Gráfica do curso Técnico em Informática do IFPA Campus Breves.">
+    <meta name="theme-color" content="#edebe5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d0f13'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='none' stroke='%23ff7a1a' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M7 11l9 5 9-5M16 16v10' fill='none' stroke='%239aa0ab' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23ff7a1a'/%3E%3C/svg%3E">
+    <script>
+        (function () {
+            var d = document.documentElement;
+            try {
+                var salvo = localStorage.getItem('cg:tema');
+                var escuro = salvo ? salvo === 'escuro' : matchMedia('(prefers-color-scheme: dark)').matches;
+                d.dataset.tema = escuro ? 'escuro' : 'claro';
+            } catch (e) { d.dataset.tema = 'claro'; }
+            d.dataset.visitado = '';
+            d.classList.add('js');
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Instrument+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css?v=2026.11.27d">
+</head>
+<body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <div class="progresso" aria-hidden="true"><span id="progresso-barra"></span></div>
+
+    <header class="topo" id="topo">
+        <div class="topo-inner">
+            <a href="../" class="marca" aria-label="Computação Gráfica, voltar ao portal">
+                <svg class="gizmo" viewBox="0 0 30 30" aria-hidden="true">
+                    <path class="gizmo-x" d="M13 17h13" /><path class="gizmo-y" d="M13 17V3" /><path class="gizmo-z" d="M13 17l-9 9" /><circle cx="13" cy="17" r="3" />
+                </svg>
+                <span>Computação <em>Gráfica</em></span>
+            </a>
+            <nav class="menu" id="menu" aria-label="Seções do plano">
+                <a href="#ementa">Ementa</a>
+                <a href="#unidades">Unidades</a>
+                <a href="#avaliacao">Avaliação</a>
+                <a href="#bibliografia">Bibliografia</a>
+                <a href="../">Portal</a>
+            </nav>
+            <div class="topo-acoes">
+                <button class="botao-tema" id="botao-tema" type="button" aria-label="Alternar modo escuro" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="esfera-contorno" cx="12" cy="12" r="8.5" /><path class="esfera-luz" d="M12 3.5a8.5 8.5 0 0 1 0 17z" /></svg>
+                </button>
+                <button class="botao-menu" id="botao-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <main id="conteudo">
+        <section class="sub-abertura">
+            <a class="voltar" href="../">← portal da disciplina</a>
+            <h1>Plano da <em>disciplina</em></h1>
+            <p class="lede">O que a disciplina cobre, como os conteúdos se agrupam, como você é avaliado e onde estudar. A ordem e o ritmo das aulas podem mudar de uma turma para outra; os avisos e prazos ficam no portal.</p>
+        </section>
+
+        <!-- ============ EMENTA ============ -->
+        <section id="ementa" class="secao" data-cena>
+            <div class="moldura">
+                <header class="cabecalho" data-n="E">
+                    <div>
+                        <p class="objeto"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="o-aresta" d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10" /><circle class="o-vert" cx="12" cy="12" r="2" /></svg><span>Plano › <b>ementa</b></span></p>
+                        <h2 class="titulo" data-palavras>Ementa</h2>
+                    </div>
+                    <p class="cabecalho-desc">Texto oficial do Projeto Pedagógico do Curso (PPC) Técnico em Informática Integrado ao Ensino Médio.</p>
+                </header>
+                <div class="spec">
+                    <div class="spec-texto">
+                        <p>Origem e definição. Introdução ao processamento de imagens. Periféricos. Representação de objetos. Visualização bidimensional. Visualização tridimensional. Introdução ao realismo tridimensional. Representação em desenho vetorial, tratamento eletrônico de imagens e editoração eletrônica. Visualização em 3D: rayshading, raycasting e raytracing. Conversão por varredura e buffer de profundidade. Iluminação de objetos. Implementação de um rayshader. APIs gráficas e OpenGL. VRML.</p>
+                    </div>
+                    <dl class="etiqueta-spec" style="grid-template-columns: 1fr;">
+                        <div><dt>código</dt><dd>TIINF0938</dd></div>
+                        <div><dt>curso</dt><dd>Técnico em Informática Integrado</dd></div>
+                        <div><dt>período</dt><dd>2º ano</dd></div>
+                        <div><dt>núcleo</dt><dd>Politécnico</dd></div>
+                        <div><dt>área</dt><dd>Tecnologias da Informação e Comunicação</dd></div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <div class="divisor" data-para="#unidades" data-n="U1–U4" data-nome="Unidades" aria-hidden="true"></div>
+
+        <!-- ============ UNIDADES ============ -->
+        <section id="unidades" class="secao" data-cena>
+            <div class="moldura">
+                <header class="cabecalho" data-n="U">
+                    <div>
+                        <p class="objeto"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="o-aresta" d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10" /><circle class="o-vert" cx="12" cy="12" r="2" /></svg><span>Plano › <b>unidades</b></span></p>
+                        <h2 class="titulo" data-palavras>Do pixel à cena na web</h2>
+                    </div>
+                    <p class="cabecalho-desc">A ementa organizada em quatro unidades, cada uma com a prática que a acompanha no portal.</p>
+                </header>
+                <!-- COMO EDITAR: cada unidade é um <article class="unidade">; a numeração U1, U2… é automática. -->
+                <div class="unidades" data-cascata>
+                    <article class="unidade">
+                        <small>imagem e periféricos</small>
+                        <h3>Fundamentos da imagem digital</h3>
+                        <ul>
+                            <li>Origem e definição da computação gráfica</li>
+                            <li>Periféricos de entrada e saída gráfica</li>
+                            <li>Introdução ao processamento de imagens</li>
+                            <li>Desenho vetorial, tratamento eletrônico de imagens e editoração</li>
+                        </ul>
+                        <p class="pratica">Pixel × vetor: a grade da bancada <a href="../#lab-varredura">Varredura</a> mostra a imagem como uma matriz de pixels.</p>
+                    </article>
+                    <article class="unidade">
+                        <small>espaço e câmera</small>
+                        <h3>Representação e visualização</h3>
+                        <ul>
+                            <li>Representação de objetos: vértices, arestas e faces</li>
+                            <li>Visualização bidimensional e tridimensional</li>
+                            <li>Câmera, campo de visão e projeção em perspectiva</li>
+                            <li>Introdução ao realismo tridimensional</li>
+                        </ul>
+                        <p class="pratica">Bancada <a href="../#lab-camera">Câmera</a> e o <a href="https://geo3d-lab-interativo.vercel.app/" target="_blank" rel="noopener noreferrer">Geo3D<span class="sr-only"> (nova aba)</span></a> (sólidos e planificações).</p>
+                    </article>
+                    <article class="unidade">
+                        <small>realismo</small>
+                        <h3>Varredura, profundidade e luz</h3>
+                        <ul>
+                            <li>Conversão por varredura (rasterização)</li>
+                            <li>Buffer de profundidade (z-buffer)</li>
+                            <li>Iluminação de objetos</li>
+                            <li>Rayshading, raycasting e raytracing; implementação de um rayshader</li>
+                        </ul>
+                        <p class="pratica">Bancadas <a href="../#lab-varredura">Varredura</a> e <a href="../#lab-raio">Rayshader</a>.</p>
+                    </article>
+                    <article class="unidade">
+                        <small>APIs gráficas</small>
+                        <h3>Gráficos 3D na web</h3>
+                        <ul>
+                            <li>APIs gráficas e OpenGL; hoje, WebGL no navegador</li>
+                            <li>De VRML a glTF/GLB: formatos de cena para a web</li>
+                            <li>Three.js: cena, câmera, luz, carregadores e OrbitControls</li>
+                            <li>Modelagem no Tinkercad e publicação do site</li>
+                        </ul>
+                        <p class="pratica"><a href="../01-pagina-com-3d/">Página com 3D</a> e a <a href="../02-atividade-site-com-modelos-3d/">3ª avaliação · Mundo 3D</a>.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <div class="divisor" data-para="#avaliacao" data-n="AV" data-nome="Avaliação" aria-hidden="true"></div>
+
+        <!-- ============ AVALIAÇÃO ============ -->
+        <section id="avaliacao" class="secao" data-cena>
+            <div class="moldura">
+                <header class="cabecalho" data-n="AV">
+                    <div>
+                        <p class="objeto"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="o-aresta" d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10" /><circle class="o-vert" cx="12" cy="12" r="2" /></svg><span>Plano › <b>avaliação</b></span></p>
+                        <h2 class="titulo" data-palavras>Como você é avaliado</h2>
+                    </div>
+                    <p class="cabecalho-desc">Projetos práticos publicados na web. Os critérios abaixo são os da 3ª avaliação (site Mundo 3D).</p>
+                </header>
+                <table class="outliner" data-cascata>
+                    <thead><tr><th scope="col">critério</th><th scope="col">o que é observado</th></tr></thead>
+                    <tbody>
+                        <tr><td class="nome"><i></i>1 · Completo</td><td>Todos os elementos pedidos no roteiro: cabeçalho, seções Sobre, Galeria e Contato, rodapé e os arquivos organizados.</td></tr>
+                        <tr><td class="nome"><i style="--cor: var(--z)"></i>2 · Funcionalidade</td><td>Os dois modelos 3D feitos no Tinkercad aparecem corretamente, com rotação e iluminação adequada.</td></tr>
+                        <tr><td class="nome"><i style="--cor: var(--y)"></i>3 · Design</td><td>Organização visual fiel ao modelo de exemplo, cores harmônicas, tipografia limpa e bom funcionamento no celular.</td></tr>
+                        <tr><td class="nome"><i style="--cor: var(--x)"></i>4 · Envio</td><td>Link público do Tiiny.host entregue na tarefa do Google Classroom dentro do prazo.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <div class="divisor" data-para="#bibliografia" data-n="REF" data-nome="Bibliografia" aria-hidden="true"></div>
+
+        <!-- ============ BIBLIOGRAFIA ============ -->
+        <section id="bibliografia" class="secao" data-cena>
+            <div class="moldura">
+                <header class="cabecalho" data-n="REF">
+                    <div>
+                        <p class="objeto"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="o-aresta" d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10" /><circle class="o-vert" cx="12" cy="12" r="2" /></svg><span>Plano › <b>bibliografia</b></span></p>
+                        <h2 class="titulo" data-palavras>Onde estudar</h2>
+                    </div>
+                    <p class="cabecalho-desc">Bibliografia oficial do PPC. Para o código, a <a href="https://threejs.org/docs/" target="_blank" rel="noopener noreferrer">documentação do Three.js<span class="sr-only"> (nova aba)</span></a> é a referência do dia a dia.</p>
+                </header>
+                <p class="biblio-grupo">básica</p>
+                <ul class="biblio" data-cascata>
+                    <li class="basica">CONCI, Aura; AZEVEDO, Eduardo. <b>Computação Gráfica: teoria e prática</b>. Rio de Janeiro: Campus, 2003.</li>
+                    <li class="basica">CONCI, Aura; LETA, Fabiana; AZEVEDO, Eduardo. <b>Computação Gráfica: teoria e prática</b>. v. 2. Rio de Janeiro: Campus, 2007.</li>
+                    <li class="basica">MANSUR, R. <b>Governança de TI Verde: o ouro verde da nova TI</b>. Rio de Janeiro: Ciência Moderna, 2011.</li>
+                </ul>
+                <p class="biblio-grupo">complementar</p>
+                <ul class="biblio" data-cascata>
+                    <li>CUNHA, G.; FIGUEIRAS, L. V. L. et al. <b>Fundamentos de Computação Gráfica</b>. Rio de Janeiro: LTC, 1987.</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <div class="moldura">
+            <div class="rodape-base" style="margin-top: 0; border-top: 0; padding-top: 0;">
+                <span>TIINF0938 · Técnico em Informática · IFPA Campus Breves</span>
+                <a href="../">← voltar ao portal</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../script.js?v=2026.11.27d"></script>
+</body>
+</html>

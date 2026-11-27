@@ -13,7 +13,7 @@ import { FinalMessageSection } from './components/FinalMessageSection';
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-white font-sans text-slate-800">
+    <div className="min-h-screen font-sans text-slate-800">
       {/* 1. Capa discreta, título da atividade e identificação do professor */}
       <HeaderCover />
 

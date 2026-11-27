@@ -40,7 +40,7 @@ export const Step2FilesPrep: React.FC = () => {
               <tr className="hover:bg-slate-50/50">
                 <td className="px-4 py-3 font-mono font-bold text-blue-700 flex items-center gap-2">
                   <FileCode className="w-4 h-4 text-sky-500" />
-                  <span>style.css</span>
+                  <span>estilo.css</span>
                 </td>
                 <td className="px-4 py-3">Estilos visuais, esquema de cores, tipografia e responsividade para celular.</td>
                 <td className="px-4 py-3 text-slate-500">Folha de Estilos CSS3</td>
@@ -49,7 +49,7 @@ export const Step2FilesPrep: React.FC = () => {
               <tr className="hover:bg-slate-50/50">
                 <td className="px-4 py-3 font-mono font-bold text-blue-700 flex items-center gap-2">
                   <FileCode className="w-4 h-4 text-yellow-500" />
-                  <span>script.js</span>
+                  <span>codigo.js</span>
                 </td>
                 <td className="px-4 py-3">Interatividade, inicialização do Three.js, iluminação e rotação automática.</td>
                 <td className="px-4 py-3 text-slate-500">Script JavaScript (ES6)</td>
@@ -108,7 +108,7 @@ export const Step2FilesPrep: React.FC = () => {
             <div className="space-y-1">
               <span className="font-semibold text-rose-900">Cuidado com extensões duplicadas no Windows:</span>
               <p>
-                Certifique-se de que o Windows não renomeou seus arquivos como <code className="bg-white/80 px-1 py-0.5 rounded font-mono text-rose-800">index.html.txt</code> ou <code className="bg-white/80 px-1 py-0.5 rounded font-mono text-rose-800">style.css.txt</code>. 
+                Certifique-se de que o Windows não renomeou seus arquivos como <code className="bg-white/80 px-1 py-0.5 rounded font-mono text-rose-800">index.html.txt</code> ou <code className="bg-white/80 px-1 py-0.5 rounded font-mono text-rose-800">estilo.css.txt</code>. 
                 No Explorador de Arquivos do Windows, ative a opção <strong>Exibir → Extensões de nomes de arquivos</strong> para conferir se o nome termina rigorosamente em <strong className="font-mono">.html</strong>, <strong className="font-mono">.css</strong>, <strong className="font-mono">.js</strong> e <strong className="font-mono">.glb</strong>.
               </p>
             </div>
