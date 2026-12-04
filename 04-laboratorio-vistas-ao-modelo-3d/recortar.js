@@ -157,6 +157,6 @@
     $('input[type="file"]', raiz).addEventListener('change', (e) => { if (e.target.files[0]) abrir(e.target.files[0]); });
     $('[data-acao="refazer"]', raiz).addEventListener('click', () => { cliques = []; res.hidden = true; desenharFoto(); if (img) msg.innerHTML = PEDIDO; });
     $('[data-acao="exemplo"]', raiz).addEventListener('click', () => {
-        fetch('folha_vistas_exemplo.png?v=3').then((r) => r.blob()).then((b) => abrir(new File([b], 'folha_vistas_exemplo.png')));
+        fetch('folha_vistas_exemplo.png?v=4').then((r) => r.blob()).then((b) => abrir(new File([b], 'folha_vistas_exemplo.png')));
     });
 })();

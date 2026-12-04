@@ -13,11 +13,11 @@
 .nivel-muito { --c: var(--sel); }
 .nivel-bom { --c: var(--bom); }
 
-/* avisos curtos: ação a fazer agora × o que fica de fora */
-.aviso { --c: var(--sel); margin: 18px 0 0; padding: 12px 16px; border-radius: 12px; background: color-mix(in srgb, var(--c) 10%, var(--superficie)); border: 1.5px solid color-mix(in srgb, var(--c) 40%, transparent); color: var(--tinta-2); }
-.aviso b { color: color-mix(in srgb, var(--c) 70%, var(--tinta)); }
-.aviso-acao { --c: #2f7fe0; }
-.aviso-fora { --c: var(--tinta-3); }
+/* lembretes curtos: ação a fazer agora × o que fica de fora */
+.lembrete { --c: var(--sel); margin: 18px 0 0; padding: 12px 16px; border-radius: 12px; background: color-mix(in srgb, var(--c) 10%, var(--superficie)); border: 1.5px solid color-mix(in srgb, var(--c) 40%, transparent); color: var(--tinta-2); }
+.lembrete b { color: color-mix(in srgb, var(--c) 70%, var(--tinta)); }
+.lembrete-acao { --c: #2f7fe0; }
+.lembrete-fora { --c: var(--tinta-3); }
 
 /* critérios: cada um aponta o arquivo que será olhado */
 .rubrica { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-bottom: 10px; border-top: 2px solid var(--tinta); }
@@ -93,3 +93,23 @@
     .etapas-nav span { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .etapas-nav a, .etapas-nav span { transition: none; } }
+
+/* ---------- pote do exemplo no viewport (cena-pote.js) ---------- */
+.pote-fig { margin: 0; }
+.pote-fig figcaption { margin-top: 8px; font-size: .9rem; color: var(--tinta-2); }
+#cena-pote:not(.aberta) .pote-so-aberta { display: none; }
+#cena-pote:not(.aberta) .cena-vista { height: 300px; }
+#cena-pote .pote-abrir { position: absolute; inset: 0; width: 100%; border: 0; border-radius: 0; min-height: 0; padding: 0 0 14px; background: linear-gradient(transparent 62%, rgba(0, 0, 0, .5)); cursor: pointer;
+    display: flex; align-items: flex-end; justify-content: center; color: #fff; font: 600 .85rem var(--f-texto); }
+#cena-pote .pote-abrir { text-shadow: 0 1px 3px #000; z-index: 1; }
+#cena-pote .pote-abrir:hover, #cena-pote .pote-abrir:focus-visible { outline: 2px solid var(--bl-ativo); outline-offset: -2px; }
+#cena-pote.aberta .pote-abrir { display: none; }
+.pote-dialogo { width: min(1200px, 96vw); max-width: none; max-height: 96vh; padding: 0; border: 1px solid var(--bl-borda); border-radius: 14px; background: var(--bl-cab); color: var(--bl-texto); }
+.pote-dialogo::backdrop { background: rgba(8, 10, 24, .72); }
+.pote-dialogo-barra { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; }
+.pote-dialogo-barra .concluir { margin: 0; min-height: 34px; color: var(--bl-texto); border-color: #777; }
+.pote-dialogo-corpo { padding: 0 14px 14px; }
+.pote-dialogo #cena-pote { box-shadow: none; }
+.pote-dialogo .cena-vista { height: min(72vh, 680px); }
+.pote-dica { margin: 10px 0 0; font-size: .85rem; color: var(--bl-texto-2); }
+@media (max-width: 760px) { .pote-dialogo .cena-vista { height: 62vh; } .pote-dialogo #cena-pote .bl-vistas { flex-wrap: wrap; justify-content: flex-end; } }

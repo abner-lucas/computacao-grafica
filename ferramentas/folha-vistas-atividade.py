@@ -1,5 +1,5 @@
 # Gera a folha de vistas do laboratório "Das vistas ao modelo 3D": A4 paisagem (297 × 210 mm), 200 dpi, em .png e .pdf,
-# e a mesma folha preenchida com o exemplo do degrau em L (folha_vistas_exemplo.png).
+# e a mesma folha preenchida com o exemplo do pote com tampa (folha_vistas_exemplo.png).
 # Medidas em mm. Se mudar o desenho, mude também FOLHA em 04-laboratorio-vistas-ao-modelo-3d/recortar.js
 # Escala fixa: 1 quadrado = 10 cm no Blender, então cada quadro (19 quadrados) entra com Tamanho 190 cm.
 #   - três quadros quadrados iguais, do maior tamanho que a altura do A4 permite (95 mm = 19 quadrados de 5 mm)
@@ -123,21 +123,32 @@ def folha(exemplo=False):
     d.text((px(X), px(cy0 + ch - 6)), 'imprima em A4, tamanho real (100%)', font=F(2.5), fill=CINZA)
 
     if exemplo:
-        # degrau em L: 16 × 10 × 8 quadrados
+        # pote com tampa e duas alças, em quadrados (1 quadrado = 5 mm na folha):
+        # corpo r 5 × altura 9, tampa r 5,6 × 1, pegador r 1,2 × 1,5, alças 2 × 1 × 3 dos dois lados
         k = 5
-        def poli(c, pts):
+        def ret(c, x0, y0, x1, y1):
             cx, cy = c
-            d.line([(px(cx + a * k), px(cy - b * k)) for a, b in pts + pts[:1]], fill=LAPIS, width=px(0.55), joint='curve')
+            d.rectangle([px(cx + x0 * k), px(cy - y1 * k), px(cx + x1 * k), px(cy - y0 * k)], outline=LAPIS, width=px(0.55))
+        def circ(c, r):
+            cx, cy = c
+            d.ellipse([px(cx - r * k), px(cy - r * k), px(cx + r * k), px(cy + r * k)], outline=LAPIS, width=px(0.55))
         def reta(c, a0, b0, a1, b1):
             cx, cy = c
             linha(cx + a0 * k, cy - b0 * k, cx + a1 * k, cy - b1 * k, LAPIS, 0.55)
-        poli(centros['FRENTE'], [(-8, -5), (8, -5), (8, -1), (-2, -1), (-2, 5), (-8, 5)])   # o L
-        poli(centros['TOPO'], [(-8, -4), (8, -4), (8, 4), (-8, 4)])                         # frente embaixo
-        reta(centros['TOPO'], -2, -4, -2, 4)                                                # aresta do degrau
-        poli(centros['LADO DIREITO'], [(-4, -5), (4, -5), (4, 5), (-4, 5)])                 # frente à esquerda
-        reta(centros['LADO DIREITO'], -4, -1, 4, -1)                                        # quina do degrau
+        fr, tp, ld = centros['FRENTE'], centros['TOPO'], centros['LADO DIREITO']
+        # Frente: corpo, tampa, pegador e as duas alças de perfil
+        ret(fr, -5, -5.75, 5, 3.25); ret(fr, -5.6, 3.25, 5.6, 4.25); ret(fr, -1.2, 4.25, 1.2, 5.75)
+        ret(fr, 5, 0, 7, 1); ret(fr, -7, 0, -5, 1)
+        # Topo (frente embaixo): tampa e pegador redondos; das alças só aparece o que sai da tampa
+        circ(tp, 5.6); circ(tp, 1.2)
+        e = (5.6 ** 2 - 1.5 ** 2) ** 0.5
+        for s_ in (1, -1):
+            reta(tp, s_ * e, 1.5, s_ * 7, 1.5); reta(tp, s_ * e, -1.5, s_ * 7, -1.5); reta(tp, s_ * 7, -1.5, s_ * 7, 1.5)
+        # Lado direito (frente à esquerda): mesmo contorno; a alça da direita aparece de frente, no meio do corpo
+        ret(ld, -5, -5.75, 5, 3.25); ret(ld, -5.6, 3.25, 5.6, 4.25); ret(ld, -1.2, 4.25, 1.2, 5.75)
+        ret(ld, -1.5, 0, 1.5, 1)
         mao = F(3.4, 'segoepr.ttf')
-        for (x, y), txt in zip(vazios, ['Ana', 'Degrau em L']):
+        for (x, y), txt in zip(vazios, ['Ana', 'Pote com tampa']):
             d.text((px(x), px(y + 2.6)), txt, font=mao, fill=CANETA, anchor='ms')
     return img
 

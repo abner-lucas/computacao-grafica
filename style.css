@@ -235,7 +235,7 @@ h1, h2, h3, h4 { font-family: var(--f-titulo); line-height: 1.05; margin: 0; let
 .js .entra { opacity: 0; transform: translateY(16px); animation: entra .8s var(--ease) forwards; animation-delay: calc(var(--atraso, 0s) + 1.3s); }
 [data-visitado] .entra { animation-delay: var(--atraso, 0s); }
 @keyframes entra { to { opacity: 1; transform: none; } }
-.palavra { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .06em; }
+.palavra { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .14em .06em; margin: 0 -.14em; } /* folga nas laterais: sem ela, o fim da última letra (espaçamento negativo) era cortado */
 .palavra > span { display: inline-block; transform: translateY(105%); transition: transform .9s var(--ease); transition-delay: var(--i, 0s); }
 .visto .palavra > span, .palavras-ok .palavra > span { transform: none; }
 

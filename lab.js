@@ -65,7 +65,7 @@
             for (let i = 0; i <= 8; i++) { const a = -Math.PI / 2 + (i / 8) * Math.PI; alca.vertices.push([0.85 + Math.cos(a) * 0.55, Math.sin(a) * 0.5, 0]); if (i) alca.faces.push([i - 1, i]); }
             objetos.push({ m: alca, pos: [0, 0, 0], ry, esc: 1, cheio: true });
         } else if (tipo === 'casinha' || tipo === 'vistas') {
-            // casinha de passarinho: pentágono extrudado + base + poleiro (a mesma do laboratório)
+            // casinha de passarinho: pentágono extrudado + base + poleiro (a mesma do laboratório); 'vistas' usa o pote
             const ry = Math.sin(t * 0.6) * 40 - 25, w2 = 0.75, d2 = 0.65;
             const perfil = [[-w2, -0.9], [w2, -0.9], [w2, 0.35], [0, 1.05], [-w2, 0.35]];
             const casa = { vertices: [...perfil.map(([x, y]) => [x, y, d2]), ...perfil.map(([x, y]) => [x, y, -d2])], faces: [[0, 1, 2, 3, 4], [5, 6, 7, 8, 9]] };
@@ -78,8 +78,12 @@
                 objetos.push({ m: furo, pos: [0, 0, 0], ry, esc: 1, cheio: true });
             } else {
                 // atividade: o modelo cercado pelas três vistas (Frente atrás, Lado à esquerda, Topo embaixo)
-                const ryv = Math.sin(t * 0.5) * 30 - 30;
-                objetos.push({ m: casa, pos: [0, 0.1, 0], ry: ryv, esc: 0.8 });
+                // pote com tampa do exemplo da folha (medidas em quadrados × k): corpo, tampa, pegador e duas alças
+                const ryv = Math.sin(t * 0.5) * 30 - 30, k = 0.14, y0 = 0.1, b = -1.05 + 5.75 * k; // b: fundo do pote apoiado no Topo
+                objetos.push({ m: CG.cilindro(12, 5 * k, 9 * k), pos: [0, y0, 0], ry: ryv, esc: 1, local: [0, b - 1.25 * k, 0] });
+                objetos.push({ m: CG.cilindro(12, 5.6 * k, 1 * k), pos: [0, y0, 0], ry: ryv, esc: 1, local: [0, b + 3.75 * k, 0] });
+                objetos.push({ m: CG.cilindro(8, 1.2 * k, 1.5 * k), pos: [0, y0, 0], ry: ryv, esc: 1, local: [0, b + 5 * k, 0] });
+                for (const sx of [1, -1]) objetos.push({ m: CG.cubo(1), pos: [0, y0, 0], ry: ryv, esc: [2 * k, 1 * k, 3 * k], local: [sx * 6 * k, b + 0.5 * k, 0] });
                 objetos.push({ m: CG.cubo(1), pos: [0, 0.1, 0], ry: ryv, esc: [2.6, 2.6, 0.01], local: [0, 0, -1.4], cheio: true });
                 objetos.push({ m: CG.cubo(1), pos: [0, 0.1, 0], ry: ryv, esc: [0.01, 2.6, 2.6], local: [-1.4, 0, 0], cheio: true });
                 objetos.push({ m: CG.cubo(1), pos: [0, 0.1, 0], ry: ryv, esc: [2.6, 0.01, 2.6], local: [0, -1.05, 0], cheio: true });
