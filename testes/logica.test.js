@@ -151,3 +151,31 @@ test('cilindro de 12 lados: V − A + F = 2', () => {
     assert.equal(c.vertices.length, 24);
     assert.equal(CG.euler(c), 2);
 });
+
+test('comprimento focal do Blender vira campo de visão vertical', () => {
+    perto(CG.fovDeFocal(18, 1), 90, 1e-9);           // 36 mm de sensor a 18 mm: 90° quando a tela é quadrada
+    perto(CG.fovDeFocal(50, 16 / 9), 22.895, 1e-3);   // padrão do Blender em 1920 × 1080
+    assert.ok(CG.fovDeFocal(85, 1.5) < CG.fovDeFocal(24, 1.5)); // teleobjetiva fecha o quadro
+});
+
+test('escala da folha: o objeto cabe em 16 quadrados e o Tamanho do Blender sai da escala', () => {
+    assert.deepEqual(CG.escalaDaFolha(12), { cmPorQuadrado: 1, tamanhoCm: 18, quadradosOcupados: 12 });   // caneca de 12 cm
+    assert.equal(CG.escalaDaFolha(45).cmPorQuadrado, 5);    // banquinho de 45 cm: 9 quadrados
+    assert.equal(CG.escalaDaFolha(16).cmPorQuadrado, 1);    // exatamente no limite
+    assert.equal(CG.escalaDaFolha(3).cmPorQuadrado, 0.25);  // objeto pequeno: quadrado vale menos
+});
+
+test('homografia leva os 4 cantos onde devem ir e corrige a perspectiva da foto', () => {
+    const folha = [[0, 0], [100, 0], [100, 50], [0, 50]];
+    const foto = [[12, 8], [190, 20], [175, 120], [5, 98]];            // folha fotografada torta
+    const H = CG.homografia(folha, foto);
+    folha.forEach((p, i) => { const q = CG.aplicarHomografia(H, p); perto(q[0], foto[i][0], 1e-6); perto(q[1], foto[i][1], 1e-6); });
+    const volta = CG.homografia(foto, folha);                           // ida e volta devolve o ponto
+    const m = CG.aplicarHomografia(volta, CG.aplicarHomografia(H, [30, 20]));
+    perto(m[0], 30, 1e-6); perto(m[1], 20, 1e-6);
+    assert.throws(() => CG.homografia(folha, [[0, 0], [1, 1], [2, 2], [3, 3]]));
+});
+
+test('cliques em qualquer ordem viram SE, SD, ID, IE', () => {
+    assert.deepEqual(CG.ordenarCantos([[90, 95], [10, 5], [5, 90], [95, 8]]), [[10, 5], [95, 8], [90, 95], [5, 90]]);
+});

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- EM AGUARDE: tire a linha robots quando o card for liberado no portal -->
+<meta name="robots" content="noindex">
+<title>Do blueprint ao render · Computação Gráfica</title>
+<meta name="description" content="Atividade avaliativa: desenhar as três vistas de um objeto, modelar no Blender sobre os próprios blueprints, aplicar material, luz e câmera, renderizar e exportar em .glb.">
+<meta name="theme-color" content="#eef0f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080b1a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0f24'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='none' stroke='%23ff3d5e' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%233ee6f0'/%3E%3C/svg%3E">
+<script>
+(function () {
+var d = document.documentElement;
+try {
+var salvo = localStorage.getItem('cg:tema');
+var escuro = salvo ? salvo === 'escuro' : matchMedia('(prefers-color-scheme: dark)').matches;
+d.dataset.tema = escuro ? 'escuro' : 'claro';
+} catch (e) { d.dataset.tema = 'claro'; }
+d.dataset.visitado = '';
+d.classList.add('js');
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Instrument+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=2026.12.03c">
+<link rel="stylesheet" href="../blender/tutorial.css?v=2026.11.28c">
+<link rel="stylesheet" href="../laboratorio-blueprints/lab.css?v=2026.11.28c">
+<link rel="stylesheet" href="atividade.css?v=2026.12.03b">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <div class="progresso" aria-hidden="true"><span id="progresso-barra"></span></div>
+
+    <header class="topo" id="topo">
+        <div class="topo-inner">
+            <a href="../" class="marca" aria-label="Computação Gráfica, voltar ao portal">
+                <svg class="gizmo" viewBox="0 0 30 30" aria-hidden="true"><path class="gizmo-x" d="M13 17h13" /><path class="gizmo-y" d="M13 17V3" /><path class="gizmo-z" d="M13 17l-9 9" /><circle cx="13" cy="17" r="3" /></svg>
+                <span>Computação <em>Gráfica</em></span>
+            </a>
+            <nav class="menu" id="menu" aria-label="Seções da atividade">
+                <a href="#entrega">Entrega</a>
+                <a href="#etapa1">Desenhar</a>
+                <a href="#etapa-montar">Montar</a>
+                <a href="#etapa2">Modelar</a>
+                <a href="#etapa3">Câmera e luz</a>
+                <a href="#etapa4">Render</a>
+                <a href="#criterios">Critérios</a>
+                <a href="../blender/">Tutorial</a>
+                <a href="../">Portal</a>
+            </nav>
+            <div class="topo-acoes">
+                <button class="botao-tema" id="botao-tema" type="button" aria-label="Alternar modo escuro" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="esfera-contorno" cx="12" cy="12" r="8.5" /><path class="esfera-luz" d="M12 3.5a8.5 8.5 0 0 1 0 17z" /></svg>
+                </button>
+                <button class="botao-menu" id="botao-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <main id="conteudo">
+        <section class="sub-abertura">
+            <a class="voltar" href="../">← portal da disciplina</a>
+            <h1>Do seu blueprint ao <em>render</em></h1>
+            <p class="lede">Atividade avaliativa. Você desenha as três vistas de um objeto, modela no Blender a partir delas e entrega o render e o modelo. Tudo numa pasta só.</p>
+            <p class="legenda-ui" aria-label="Como ler as instruções"><span><span class="ui">Assim</span> nomes de botões, menus e opções do Blender</span><span><code>assim</code> o que se digita e nomes de arquivo</span><span><kbd>F12</kbd> teclas</span></p>
+        </section>
+
+        <!-- ============ ENTREGA ============ -->
+        <section id="entrega" class="secao" data-cena>
+            <div class="moldura">
+                <header class="cabecalho" data-n="0">
+                    <div>
+                        <p class="objeto"><span>Atividade › <b>entrega</b> · o que vai no pacote</span></p>
+                        <h2 class="titulo" data-palavras>Uma pasta com tudo</h2>
+                    </div>
+                    <p class="cabecalho-desc">Tudo na mesma pasta, inclusive o <code>.blend</code>. No fim, compacte em <code>.zip</code> e envie na tarefa da sala virtual.</p>
+                </header>
+
+                <div class="entrega">
+                    <div class="entrega-pasta" aria-hidden="true">
+                        <span class="ep-zip">seunome_objeto.zip</span>
+                        <span>└─ seunome_objeto/</span>
+                        <span>&nbsp;&nbsp;&nbsp;├─ folha.jpg</span>
+                        <span>&nbsp;&nbsp;&nbsp;├─ frente.png</span>
+                        <span>&nbsp;&nbsp;&nbsp;├─ lado.png</span>
+                        <span>&nbsp;&nbsp;&nbsp;├─ topo.png</span>
+                        <span>&nbsp;&nbsp;&nbsp;├─ seunome_objeto.blend</span>
+                        <span>&nbsp;&nbsp;&nbsp;├─ render.png</span>
+                        <span>&nbsp;&nbsp;&nbsp;└─ seunome_objeto.glb</span>
+                    </div>
+                    <div class="tabela-limpa">
+                        <div><b><code>folha.jpg</code></b><span>A sua folha de vistas desenhada (foto ou arquivo digital).</span></div>
+                        <div><b><code>frente.png</code> <code>lado.png</code> <code>topo.png</code></b><span>As vistas recortadas pela página (etapa 2).</span></div>
+                        <div><b><code>.blend</code></b><span>O modelo, com as três vistas como referência. Salvo <b>nesta pasta</b>, para as imagens continuarem aparecendo quando o professor abrir.</span></div>
+                        <div><b><code>render.png</code> <code>.glb</code></b><span>A imagem final e o modelo para a web (etapa 5).</span></div>
+                    </div>
+                </div>
+                <p class="experimente"><b>Antes de começar:</b> Blender em português, como no <a href="../laboratorio-blueprints/#passo0">Passo 0 do laboratório</a>. O caminho é o mesmo da casinha de passarinho; o que não estiver detalhado aqui está explicado lá.</p>
+            </div>
+        </section>
+
+        <div class="divisor" data-para="#etapa1" data-n="1" data-nome="Desenhar" aria-hidden="true"></div>
+
+        <!-- ============ ETAPA 1 · DESENHAR ============ -->
+        <section id="etapa1" class="secao modulo" data-cena>
+            <div class="moldura">
+                <header class="cabecalho" data-n="1">
+                    <div>
+                        <p class="objeto"><span>Atividade › <b>etapa 1</b> · desenhar</span></p>
+                        <h2 class="titulo" data-palavras>O objeto e as suas vistas</h2>
+                    </div>
+                    <p class="cabecalho-desc">Você desenha as três vistas. Tudo o que modelar depois sai delas.</p>
+                </header>
+
+                <h3 class="sub">Escolha um objeto real</h3>
+                <div class="nivel">
+                    <div class="nivel-item nivel-pouco"><b>Simples demais</b><span>pirulito (esfera + cilindro), bola, dado, lápis, copo liso</span></div>
+                    <div class="nivel-item nivel-bom"><b>Na medida</b><span>caneca com alça, luminária de mesa, banquinho, caixa de som, pote com tampa, regador, carrinho de brinquedo</span></div>
+                    <div class="nivel-item nivel-muito"><b>Complexo demais</b><span>personagens, rostos, animais, carro detalhado, plantas</span></div>
+                </div>
+                <p class="bp-dica">Bom sinal: de 3 a 6 peças e um detalhe que só aparece numa das vistas (alça, furo, botão).</p>
+
+                <div class="dupla">
+                    <div>
+                        <h3 class="sub">Descubra a escala</h3>
+                        <div class="escala-calc" id="escala-calc">
+                            <label for="escala-maior">Maior medida do objeto</label>
+                            <span class="ec-campo"><input id="escala-maior" type="text" inputmode="decimal" value="12" autocomplete="off"> cm</span>
+                            <output for="escala-maior" aria-live="polite"></output>
+                        </div>
+                        <p class="bp-dica">Anote os três valores no canto da folha. O <b>Tamanho no Blender</b> você usa na etapa 2.</p>
+
+                        <h3 class="sub">Desenhe na folha</h3>
+                        <ol class="passos passos-curtos">
+                            <li>O <b>meio do objeto</b> no cruzamento vermelho de cada quadro.</li>
+                            <li>Siga as <b>linhas vermelhas</b> para levar cada medida ao quadro vizinho.</li>
+                            <li>No papel (impresso) ou no digital (desenhando por cima do arquivo).</li>
+                        </ol>
+                    </div>
+                    <div>
+                    <a class="prancha" href="folha_vistas.pdf" download>
+                        <img src="folha_vistas.png?v=1" alt="Folha de vistas: quadros iguais de Topo, Frente e Lado direito com cruzamento vermelho no meio, linhas vermelhas ligando os quadros, linha de 45°, quatro bolinhas pretas nos cantos e o carimbo com nome, objeto e escala" loading="lazy" width="2339" height="1654">
+                        <span><b>Baixar a folha de vistas</b> <code>folha_vistas.pdf</code> · A4 paisagem</span>
+                    </a>
+                    <p class="bp-link">Vai desenhar no digital? Use a <a href="folha_vistas.png" download>folha em .png</a> e desenhe numa camada por cima.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="divisor" data-para="#etapa-montar" data-n="2" data-nome="Montar" aria-hidden="true"></div>
+
+        <!-- ============ ETAPA 2 · RECORTAR E LEVAR AO BLENDER ============ -->
+        <section id="etapa-montar" class="secao modulo" data-cena>
+            <div class="moldura">
+                <header class="cabecalho" data-n="2">
+                    <div>
+                        <p class="objeto"><span>Atividade › <b>etapa 2</b> · vistas no Blender</span></p>
+                        <h2 class="titulo" data-palavras>Recorte, salve, encaixe</h2>
+                    </div>
+                    <p class="cabecalho-desc">A página recorta as vistas no tamanho certo; o Blender coloca cada uma no lugar sozinho.</p>
+                </header>
+
+                <h3 class="sub">Recorte as vistas</h3>
+                <p class="bp-dica">Fotografe a folha inteira, de cima, com as 4 bolinhas aparecendo. Carregue aqui e clique nas bolinhas. <b>A imagem não sai do seu computador.</b></p>
+                <div class="recortador" id="recortador">
+                    <div class="rc-barra">
+                        <label class="rc-arq">Escolher a foto ou o arquivo da folha <input type="file" accept="image/*"></label>
+                        <button type="button" class="concluir" data-acao="refazer">Refazer cliques</button>
+                        <button type="button" class="concluir" data-acao="exemplo">Testar com a folha em branco</button>
+                    </div>
+                    <div class="rc-foto"><canvas aria-label="A foto da folha; clique nas 4 bolinhas pretas dos cantos"></canvas></div>
+                    <p class="console rc-msg" aria-live="polite">Nenhuma foto carregada.</p>
+                    <div class="rc-resultado" hidden>
+                        <div class="rc-grade">
+                            <figure data-pos="topo"><canvas data-vista="topo" role="img" aria-label="Vista de topo recortada"></canvas><a class="botao botao-linha" data-baixar="topo" download="topo.png">topo.png ↓</a></figure>
+                            <figure data-pos="frente"><canvas data-vista="frente" role="img" aria-label="Vista de frente recortada"></canvas><a class="botao botao-linha" data-baixar="frente" download="frente.png">frente.png ↓</a></figure>
+                            <figure data-pos="lado"><canvas data-vista="lado" role="img" aria-label="Vista do lado direito recortada"></canvas><a class="botao botao-linha" data-baixar="lado" download="lado.png">lado.png ↓</a></figure>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dupla">
+                    <div class="bp-real">
+                        <h3 class="sub">Monte a pasta e salve primeiro</h3>
+                        <ol class="passos passos-curtos">
+                            <li>Crie a pasta <code>seunome_objeto</code> e ponha nela a folha e as três vistas.</li>
+                            <li>Abra o Blender e salve <b>logo de início</b> dentro dessa pasta: <kbd>Ctrl</kbd>+<kbd>S</kbd> → <code>seunome_objeto.blend</code>.</li>
+                        </ol>
+                        <h3 class="sub">Encaixe as três vistas</h3>
+                        <ol class="passos passos-curtos">
+                            <li><kbd>Num 1</kbd> → <kbd>Shift</kbd>+<kbd>A</kbd> → <span class="ui">Imagem</span> → <span class="ui">Reference...</span> → <code>frente.png</code>. Depois <kbd>Num 3</kbd> com <code>lado.png</code> e <kbd>Num 7</kbd> com <code>topo.png</code>.</li>
+                            <li>Nas três, em <span class="ui">Tamanho</span>, digite o valor da etapa 1 com a unidade (ex.: <code>18 cm</code>).</li>
+                            <li>Pronto: o cruzamento vermelho cai na origem e as vistas já se alinham. Não mexa em <span class="ui">Deslocamento</span>.</li>
+                        </ol>
+                        <p class="bp-link">Como inserir, travar a seleção e deixar transparente: <a href="../laboratorio-blueprints/#inserir">laboratório de blueprints</a>.</p>
+                    </div>
+                    <figure class="ferr-fig estreita"><img src="../blender/renders/painel-vazio.webp?v=1" alt="Painel Vazio da imagem: Tamanho 5 m, Deslocamento -0.50" loading="lazy"><figcaption>No Blender 5.2: painel <span class="ui">Vazio</span> da imagem. Troque só o <span class="ui">Tamanho</span>.</figcaption></figure>
+                </div>
+            </div>
+        </section>
+
+        <div class="divisor" data-para="#etapa2" data-n="3" data-nome="Modelar" aria-hidden="true"></div>
+
+        <!-- ============ ETAPA 3 · MODELAR ============ -->
+        <section id="etapa2" class="secao modulo" data-cena>
+            <div class="moldura">
+                <header class="cabecalho" data-n="3">
+                    <div>
+                        <p class="objeto"><span>Atividade › <b>etapa 3</b> · modelar</span></p>
+                        <h2 class="titulo" data-palavras>Modele sobre os seus desenhos</h2>
+                    </div>
+                    <p class="cabecalho-desc">Como na casinha: bloco, silhueta, detalhes, acabamento. Confira sempre nas três vistas.</p>
+                </header>
+                <div class="dupla">
+                    <div class="bp-real">
+                        <ol class="passos passos-curtos">
+                            <li>Largura na <kbd>Num 1</kbd>, profundidade na <kbd>Num 3</kbd>, conferência na <kbd>Num 7</kbd>.</li>
+                            <li>Use modificadores onde ajudam: <a href="../blender/#mod-espelhar">Espelhar</a>, <a href="../blender/#mod-subdivisao">Subdivisão</a>, <a href="../blender/#mod-solidificar">Solidificar</a>.</li>
+                            <li>No fim, aplique a escala (<kbd>Ctrl</kbd>+<kbd>A</kbd> → <span class="ui">Escala</span>) e salve (<kbd>Ctrl</kbd>+<kbd>S</kbd>).</li>
+                        </ol>
+                        <p class="bp-link">Passo a passo: <a href="../laboratorio-blueprints/#modelar">a casinha no laboratório</a> · <a href="../blender/#m5">Modo de edição</a>.</p>
+                    </div>
+                    <figure class="ferr-fig estreita"><img src="../blender/renders/blueprint-frente.webp?v=1" alt="Vista Front Orthographic com o blueprint frontal da casinha atrás da malha" loading="lazy"><figcaption>No Blender 5.2: em <kbd>Num 1</kbd>, o desenho atrás e o modelo por cima.</figcaption></figure>
+                </div>
+            </div>
+        </section>
+
+        <div class="divisor" data-para="#etapa3" data-n="4" data-nome="Câmera e luz" aria-hidden="true"></div>
+
+        <!-- ============ ETAPA 3 ============ -->
+        <section id="etapa3" class="secao modulo" data-cena>
+            <div class="moldura">
+                <header class="cabecalho" data-n="4">
+                    <div>
+                        <p class="objeto"><span>Atividade › <b>etapa 4</b> · material, luz e câmera</span></p>
+                        <h2 class="titulo" data-palavras>Prepare a foto</h2>
+                    </div>
+                    <p class="cabecalho-desc">O render é uma foto da cena: o material diz do que o objeto é feito, a luz cria volume e sombra, e a câmera escolhe o enquadramento.</p>
+                </header>
+
+                <div class="dupla">
+                    <div class="bp-real">
+                        <h3 class="sub">Material</h3>
+                        <ol class="passos">
+                            <li>Selecione o objeto, <span class="ui">Propriedades</span> → aba <span class="ui">Materiais</span> → <span class="ui">Novo</span>.</li>
+                            <li>Ajuste <span class="ui">Cor de base</span>, <span class="ui">Metálico</span> e <span class="ui">Rugosidade</span> para parecer o material real (plástico, madeira, metal).</li>
+                            <li>Peças de materiais diferentes ganham materiais diferentes.</li>
+                        </ol>
+                        <h3 class="sub">Luz</h3>
+                        <ol class="passos">
+                            <li>Use a luz da cena ou <kbd>Shift</kbd>+<kbd>A</kbd> → <span class="ui">Luz</span>. Uma <span class="ui">Área</span> grande dá sombras suaves; o <span class="ui">Sol</span> dá sombras marcadas.</li>
+                            <li>Ponha a luz de lado e um pouco acima: a sombra mostra o volume. Luz atrás da câmera deixa o objeto chapado.</li>
+                        </ol>
+                        <p class="bp-link">Ver também: <a href="../blender/#m7">Material, luz e render no tutorial</a>.</p>
+                    </div>
+                    <div class="bp-real">
+                        <figure class="ferr-fig estreita"><img src="../blender/renders/painel-material.webp?v=1" alt="Aba Material das Propriedades: slot Material, painel Superfície com Cor de base, Metálico 0.000 e Rugosidade 0.500" loading="lazy"><figcaption>No Blender 5.2: aba <span class="ui">Material</span>, painel <span class="ui">Superfície</span>.</figcaption></figure>
+                        <figure class="ferr-fig estreita"><img src="../blender/renders/menu-luz.webp?v=1" alt="Submenu Luz: Ponto, Sol, Spot, Área" loading="lazy"><figcaption>No Blender 5.2: <span class="ui">Adicionar</span> → <span class="ui">Luz</span>.</figcaption></figure>
+                    </div>
+                </div>
+
+                <h3 class="sub" id="camera">Câmera</h3>
+                <div class="dupla">
+                    <div class="bp-real">
+                        <ol class="passos">
+                            <li>Navegue até um ângulo de três quartos, um pouco acima do objeto, e aperte <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Num 0</kbd>: a câmera vai para essa vista.</li>
+                            <li>Olhe pela câmera com <kbd>Num 0</kbd>. A área clara do meio é o que sai no render.</li>
+                            <li>Para ajustar fino: Barra Lateral (<kbd>N</kbd>) → <span class="ui">Visualizar</span> → <span class="ui">Bloquear a câmera para a visualização</span>, navegue e desmarque depois.</li>
+                            <li>Com a câmera selecionada, aba <span class="ui">Dados do objeto</span> (ícone verde de câmera) → painel <span class="ui">Lens</span>: o <span class="ui">Comprimento focal</span> começa em <code>50 mm</code>. No Blender o nome aparece cortado, <span class="ui">Comprimen...</span>; passe o mouse para ler inteiro.</li>
+                        </ol>
+                    </div>
+                    <figure class="ferr-fig estreita"><img src="../blender/renders/painel-camera.webp?v=1" alt="Aba de dados da câmera: painel Lens com Tipo Perspectiva, Comprimento focal 50 mm, Unidade Milímetros, Alterar em X e Y, Limite de proximidade 0.1 m e End 100 m" loading="lazy"><figcaption>No Blender 5.2: a câmera selecionada, aba <span class="ui">Dados do objeto</span>. O painel ainda se chama <span class="ui">Lens</span>, em inglês.</figcaption></figure>
+                </div>
+
+                <h3 class="sub">Bancada de câmera e luz</h3>
+                <p class="bp-dica">Antes de mexer na sua cena, teste aqui com a casinha do laboratório. A moldura tem a proporção do render 1920 × 1080 e o Comprimento focal funciona como no Blender.</p>
+                <div class="bl bancada-camera" id="bancada-camera">
+                    <div class="bl-topo">
+                        <span class="bl-modo">Camera Perspective</span>
+                        <span class="bl-direita-topo">
+                            <label class="bc-chk"><input type="checkbox" id="bc-tercos"> Regra dos terços</label>
+                            <button type="button" data-acao="padrao">Valores do Blender</button>
+                        </span>
+                    </div>
+                    <div class="bc-quadro">
+                        <canvas role="img" aria-label="A casinha de passarinho vista pela câmera, com a luz do sol vindo do ângulo escolhido"></canvas>
+                        <span class="bc-tercos" aria-hidden="true"></span>
+                    </div>
+                    <div class="bc-controles">
+                        <div class="controle"><label for="bc-focal">Comprimento focal</label><output id="bc-focal-v" for="bc-focal">50 mm</output><input type="range" id="bc-focal" min="18" max="135" step="1" value="50"></div>
+                        <div class="controle"><label for="bc-dist">Distância da câmera</label><output id="bc-dist-v" for="bc-dist">9,0 m</output><input type="range" id="bc-dist" min="3" max="25" step="0.5" value="9"></div>
+                        <div class="controle"><label for="bc-sol">Direção do sol</label><output id="bc-sol-v" for="bc-sol">40°</output><input type="range" id="bc-sol" min="0" max="355" step="5" value="40"></div>
+                        <div class="controle"><label for="bc-alt">Altura do sol</label><output id="bc-alt-v" for="bc-alt">45°</output><input type="range" id="bc-alt" min="5" max="85" step="5" value="45"></div>
+                    </div>
+                    <p class="console" id="bc-saida" aria-live="polite">Carregando a casinha…</p>
+                </div>
+                <p class="experimente"><b>Experimente:</b> com <code>24 mm</code>, aproxime a câmera até a casinha encher o quadro; depois faça o mesmo com <code>85 mm</code>, afastando. O tamanho fica igual, mas a forma muda. Gire o sol para trás da câmera e veja o volume sumir.</p>
+            </div>
+        </section>
+
+        <div class="divisor" data-para="#etapa4" data-n="5" data-nome="Render" aria-hidden="true"></div>
+
+        <!-- ============ ETAPA 4 ============ -->
+        <section id="etapa4" class="secao modulo" data-cena>
+            <div class="moldura">
+                <header class="cabecalho" data-n="5">
+                    <div>
+                        <p class="objeto"><span>Atividade › <b>etapa 5</b> · render e exportação</span></p>
+                        <h2 class="titulo" data-palavras>Render e .glb</h2>
+                    </div>
+                    <p class="cabecalho-desc">A imagem final sai da câmera; o <code>.glb</code> leva o modelo para a web, como no site com modelos 3D.</p>
+                </header>
+                <div class="dupla">
+                    <div class="bp-real">
+                        <h3 class="sub">Imagem final</h3>
+                        <ol class="passos">
+                            <li>Aba <span class="ui">Saída</span> → painel <span class="ui">Formato</span>: confira <span class="ui">Resolução X</span> <code>1920 px</code>, <span class="ui">Y</span> <code>1080 px</code> e <code>100%</code>.</li>
+                            <li>Aba <span class="ui">Render</span>: escolha o <span class="ui">Motor de Render</span>. <span class="ui">EEVEE</span> é rápido; <span class="ui">Cycles</span> é mais fiel e mais lento.</li>
+                            <li>Aperte <kbd>F12</kbd>. Na janela do render: <span class="ui">Imagem</span> → <span class="ui">Salvar como</span> (<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd>), formato <span class="ui">PNG</span>, nome <code>render.png</code>.</li>
+                        </ol>
+                        <h3 class="sub">Exportar para a web</h3>
+                        <ol class="passos">
+                            <li>Selecione o objeto (sem câmera, luz e imagens de referência).</li>
+                            <li><span class="ui">Arquivo</span> → <span class="ui">Exportar</span> → <span class="ui">glTF 2.0 (.glb/.gltf)</span>, com <span class="ui">Formato</span> <span class="ui">glTF Binary (.glb)</span> e <span class="ui">Objetos selecionados</span> marcado.</li>
+                            <li>Salve como <code>seunome_objeto.glb</code> e abra no <a href="https://gltf-viewer.donmccurdy.com/" target="_blank" rel="noopener noreferrer">glTF Viewer<span class="sr-only"> (abre em nova aba)</span></a>: o objeto tem que aparecer inteiro, em pé e com o material.</li>
+                        </ol>
+                        <p class="bp-link">Ver também: <a href="../blender/#m7">Exportar .glb no tutorial</a> · <a href="../blender/#m8">Erros comuns</a>.</p>
+                    </div>
+                    <div class="bp-real">
+                        <figure class="ferr-fig estreita"><img src="../blender/renders/painel-formato.webp?v=1" alt="Painel Formato da aba Saída: Resolução X 1920 px, Y 1080 px, 100%, Aspecto 1.000 e Frame Rate 24 fps" loading="lazy"><figcaption>No Blender 5.2: aba <span class="ui">Saída</span>, painel <span class="ui">Formato</span>. O padrão já é 1920 × 1080.</figcaption></figure>
+                        <figure class="ferr-fig estreita"><img src="../blender/renders/painel-render.webp?v=1" alt="Aba Render: Motor de Render EEVEE" loading="lazy"><figcaption>No Blender 5.2: topo da aba <span class="ui">Render</span>.</figcaption></figure>
+                        <figure class="ferr-fig estreita"><img src="../blender/renders/menu-exportar.webp?v=1" alt="Submenu Arquivo › Exportar com a opção glTF 2.0 (.glb/.gltf) no fim da lista" loading="lazy"><figcaption>No Blender 5.2: <span class="ui">Arquivo</span> → <span class="ui">Exportar</span>; o glTF fica no fim da lista.</figcaption></figure>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="divisor" data-para="#criterios" data-n="6" data-nome="Critérios" aria-hidden="true"></div>
+
+        <!-- ============ CRITÉRIOS ============ -->
+        <section id="criterios" class="secao modulo" data-cena>
+            <div class="moldura">
+                <header class="cabecalho" data-n="6">
+                    <div>
+                        <p class="objeto"><span>Atividade › <b>critérios</b> · como será avaliado</span></p>
+                        <h2 class="titulo" data-palavras>O que conta na nota</h2>
+                    </div>
+                    <p class="cabecalho-desc">Cada critério olha para um arquivo do pacote. Use a lista de conferência no fim antes de enviar.</p>
+                </header>
+
+                <!-- COMO EDITAR: troque os pesos em <b class="rb-peso"> e os textos de cada nível -->
+                <div class="rubrica">
+                    <article>
+                        <header><h3>Blueprints</h3><b class="rb-peso">2,0</b></header>
+                        <p class="rb-arq"><code>folha.jpg</code> · <code>frente.png</code>…</p>
+                        <p>Desenhadas por você na folha de vistas: meio no cruzamento, mesma escala e medidas que batem de um quadro ao outro.</p>
+                    </article>
+                    <article>
+                        <header><h3>Fidelidade às vistas</h3><b class="rb-peso">3,0</b></header>
+                        <p class="rb-arq"><code>.blend</code></p>
+                        <p>O <code>.blend</code> abre com as suas vistas no lugar, e o modelo encaixa nelas em <kbd>Num 1</kbd>, <kbd>Num 3</kbd> e <kbd>Num 7</kbd>.</p>
+                    </article>
+                    <article>
+                        <header><h3>Técnica de modelagem</h3><b class="rb-peso">2,0</b></header>
+                        <p class="rb-arq"><code>.blend</code></p>
+                        <p>Modelado em etapas, com modificador onde ajuda, escala aplicada e sem faces soltas ou sobrepostas.</p>
+                    </article>
+                    <article>
+                        <header><h3>Material, luz e render</h3><b class="rb-peso">2,0</b></header>
+                        <p class="rb-arq"><code>render.png</code></p>
+                        <p>1920 × 1080, objeto inteiro e bem enquadrado, materiais coerentes e luz que mostra o volume.</p>
+                    </article>
+                    <article>
+                        <header><h3>Exportação</h3><b class="rb-peso">1,0</b></header>
+                        <p class="rb-arq"><code>.glb</code></p>
+                        <p>Abre no glTF Viewer inteiro, em pé e com o material.</p>
+                    </article>
+                </div>
+
+                <h3 class="sub" id="checklist">Conferência antes de enviar</h3>
+                <div class="bp-check" id="bp-check" data-chave="cg:atividade-blueprint-render:checklist">
+                    <div class="bp-check-topo"><b id="bp-check-cont">0 de 0</b><span class="bp-check-barra"><span id="bp-check-barra"></span></span><button type="button" id="bp-check-zerar" class="concluir">Recomeçar</button></div>
+                    <label><input type="checkbox" value="escala"> Escala calculada e anotada na folha</label>
+                    <label><input type="checkbox" value="vistas"> Três vistas desenhadas por mim, com o meio no cruzamento</label>
+                    <label><input type="checkbox" value="recorte"> <code>frente.png</code>, <code>lado.png</code> e <code>topo.png</code> recortadas pela página</label>
+                    <label><input type="checkbox" value="pasta"> <code>.blend</code> salvo na mesma pasta das imagens</label>
+                    <label><input type="checkbox" value="tamanho"> As três vistas com o <span class="ui">Tamanho</span> da etapa 1</label>
+                    <label><input type="checkbox" value="encaixe"> Modelo conferido em <kbd>Num 1</kbd>, <kbd>Num 3</kbd> e <kbd>Num 7</kbd></label>
+                    <label><input type="checkbox" value="material"> Material, luz e câmera prontos</label>
+                    <label><input type="checkbox" value="render"> <code>render.png</code> e <code>.glb</code> na pasta</label>
+                    <label><input type="checkbox" value="zip"> Pasta compactada em <code>.zip</code> e enviada</label>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <div class="moldura">
+            <div class="rodape-base" style="margin-top: 0; border-top: 0; padding-top: 0;">
+                <span>Computação Gráfica · Prof. Me. Ábner Lucas · IFPA Campus Breves</span>
+                <span><a href="../laboratorio-blueprints/">laboratório de blueprints</a> · <a href="../blender/">tutorial de Blender</a> · <a href="../">← voltar ao portal</a></span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../logica.js?v=2026.12.03b"></script>
+    <script src="recortar.js?v=2026.12.03a"></script>
+    <script src="../script.js?v=2026.11.27v"></script>
+    <script src="../laboratorio-blueprints/lab.js?v=2026.12.03a"></script>
+    <script type="module" src="camera.js?v=2026.12.03a"></script>
+</body>
+</html>

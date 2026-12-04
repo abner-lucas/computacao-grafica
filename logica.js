@@ -95,6 +95,51 @@
         return h / (2 * d * Math.tan((fovGraus * GRAU) / 2));
     }
 
+    /* Comprimento focal do Blender (mm, sensor 36 mm na largura) → campo de visão vertical em graus. */
+    /* ---------- folha de vistas da atividade ---------- */
+    // Escala da folha: cada quadro tem 18 quadrados; o objeto deve caber em 16 (1 de folga de cada lado).
+    const ESCALAS_CM = [0.25, 0.5, 1, 2, 2.5, 5, 10, 20, 25, 50, 100];
+    function escalaDaFolha(maiorCm, quadros = 18, cabe = 16) {
+        const cm = ESCALAS_CM.find((e) => maiorCm / e <= cabe) ?? Math.ceil(maiorCm / cabe);
+        return { cmPorQuadrado: cm, tamanhoCm: quadros * cm, quadradosOcupados: maiorCm / cm };
+    }
+
+    /* Homografia: matriz 3×3 que leva 4 pontos [x, y] de origem nos 4 de destino (sistema 8×8 por eliminação). */
+    function homografia(de, para) {
+        const A = [], b = [];
+        for (let i = 0; i < 4; i++) {
+            const [x, y] = de[i], [u, w] = para[i];
+            A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u);
+            A.push([0, 0, 0, x, y, 1, -w * x, -w * y]); b.push(w);
+        }
+        for (let c = 0; c < 8; c++) {
+            let p = c; for (let r = c + 1; r < 8; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r;
+            [A[c], A[p]] = [A[p], A[c]]; [b[c], b[p]] = [b[p], b[c]];
+            if (Math.abs(A[c][c]) < 1e-12) throw new Error('pontos alinhados: não formam um quadrilátero');
+            for (let r = 0; r < 8; r++) if (r !== c) {
+                const f = A[r][c] / A[c][c];
+                for (let k = c; k < 8; k++) A[r][k] -= f * A[c][k];
+                b[r] -= f * b[c];
+            }
+        }
+        return [...b.map((v, i) => v / A[i][i]), 1];
+    }
+    function aplicarHomografia(H, [x, y]) {
+        const d = H[6] * x + H[7] * y + H[8];
+        return [(H[0] * x + H[1] * y + H[2]) / d, (H[3] * x + H[4] * y + H[5]) / d];
+    }
+    /* Ordena 4 cliques em qualquer ordem: superior esquerdo, superior direito, inferior direito, inferior esquerdo. */
+    function ordenarCantos(p) {
+        const s = [...p].sort((a, b) => a[1] - b[1]);
+        const [se, sd] = s.slice(0, 2).sort((a, b) => a[0] - b[0]);
+        const [ie, id] = s.slice(2).sort((a, b) => a[0] - b[0]);
+        return [se, sd, id, ie];
+    }
+
+    function fovDeFocal(mm, aspecto, sensor = 36) {
+        return 2 * Math.atan(sensor / 2 / mm / aspecto) / GRAU;
+    }
+
     /*
      * Recorta o segmento a–b (espaço da câmera) entre os planos near e far.
      * Devolve [a', b'] ou null se o segmento inteiro está fora.
@@ -386,7 +431,7 @@
     }
 
     return {
-        GRAU, v, m4, projetar, paraTela, fracaoNaTela, recortarSegmento,
+        GRAU, v, m4, projetar, paraTela, fracaoNaTela, fovDeFocal, escalaDaFolha, homografia, aplicarHomografia, ordenarCantos, recortarSegmento,
         cubo, aviao, cilindro, arestas, euler, rasterizar, desenharCena,
         amostrar, ampliar, coberturaLinha, m3, polar, quadroNaLinha,
         intersecaoEsfera, intersecaoPlano, direcaoLuz, lambert, cenaPadrao, raioDoPixel, lancarRaio, fmt,

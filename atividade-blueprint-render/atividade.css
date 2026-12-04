@@ -1,0 +1,75 @@
+/* atividade.css: só o que é próprio da atividade; o resto vem do portal, do tutorial e do laboratório */
+
+/* pacote de entrega: a árvore da pasta ao lado do que é cada arquivo */
+.entrega { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 28px; align-items: start; }
+.entrega-pasta { display: grid; gap: 2px; padding: 18px 20px; border-radius: 12px; background: #0b0f24; color: #c7cbe6; font: 500 .9rem/1.5 var(--f-mono); white-space: nowrap; overflow-x: auto; }
+.entrega-pasta .ep-zip { color: #ff7b94; font-weight: 600; margin-bottom: 4px; }
+
+/* escala de complexidade do objeto */
+.nivel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0 0 18px; border: 1px solid var(--linha); border-radius: 12px; overflow: hidden; }
+.nivel-item { display: grid; gap: 4px; align-content: start; padding: 12px 14px; font-size: .9625rem; color: var(--tinta-2); }
+.nivel-item + .nivel-item { border-left: 1px solid var(--linha); }
+.nivel-item b { font: 600 .82rem var(--f-mono); text-transform: uppercase; letter-spacing: .04em; color: var(--tinta-3); }
+.nivel-bom { background: color-mix(in srgb, var(--sel) 10%, transparent); }
+.nivel-bom b { color: var(--sel-txt); }
+.nivel-pouco span, .nivel-muito span { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--tinta-3) 60%, transparent); }
+
+/* bancada de câmera: quadro 16:9 como o render 1920 × 1080 */
+.bancada-camera { margin-bottom: 14px; }
+.bc-quadro { position: relative; aspect-ratio: 16 / 9; background: #2b2b2b; }
+.bc-quadro canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.bc-tercos { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+    background:
+        linear-gradient(90deg, transparent calc(33.333% - .5px), rgba(255, 255, 255, .55) calc(33.333% - .5px), rgba(255, 255, 255, .55) calc(33.333% + .5px), transparent calc(33.333% + .5px), transparent calc(66.666% - .5px), rgba(255, 255, 255, .55) calc(66.666% - .5px), rgba(255, 255, 255, .55) calc(66.666% + .5px), transparent calc(66.666% + .5px)),
+        linear-gradient(transparent calc(33.333% - .5px), rgba(255, 255, 255, .55) calc(33.333% - .5px), rgba(255, 255, 255, .55) calc(33.333% + .5px), transparent calc(33.333% + .5px), transparent calc(66.666% - .5px), rgba(255, 255, 255, .55) calc(66.666% - .5px), rgba(255, 255, 255, .55) calc(66.666% + .5px), transparent calc(66.666% + .5px)); }
+.com-tercos .bc-tercos { opacity: 1; }
+.bc-controles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 20px; padding: 12px 14px; }
+.bc-controles .controle label { color: var(--bl-texto); }
+.bc-chk { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.bancada-camera button { min-height: 30px; padding: 0 10px; border-radius: 4px; border: 1px solid var(--bl-borda); background: #545454; color: #fff; font: inherit; cursor: pointer; }
+.bancada-camera .console { border-radius: 0; border-width: 1px 0 0; min-height: 0; }
+
+/* critérios: cada um aponta o arquivo que será olhado */
+.rubrica { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; margin-bottom: 10px; border-top: 2px solid var(--tinta); }
+.rubrica article { display: grid; align-content: start; gap: 6px; padding: 16px 16px 18px; }
+.rubrica article + article { border-left: 1px solid var(--linha); }
+.rubrica header { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.rubrica h3 { font-size: 1.12rem; font-stretch: 106%; }
+.rb-peso { font: 700 1.5rem var(--f-titulo); color: var(--sel-txt); font-stretch: 112%; }
+.rb-arq { margin: 0; font-size: .875rem; }
+.rubrica p:last-child { margin: 0; color: var(--tinta-2); font-size: .9625rem; }
+
+@media (max-width: 980px) {
+    .rubrica { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rubrica article { border-left: 0 !important; border-bottom: 1px solid var(--linha); }
+    .bc-controles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+    .entrega, .rubrica, .nivel { grid-template-columns: minmax(0, 1fr); }
+    .nivel-item + .nivel-item { border-left: 0; border-top: 1px solid var(--linha); }
+    .bc-controles { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* calculadora de escala */
+.escala-calc { display: grid; gap: 8px; margin-bottom: 10px; }
+.escala-calc label { font-weight: 600; }
+.ec-campo { display: inline-flex; align-items: center; gap: 8px; font: 500 1rem var(--f-mono); }
+.ec-campo input { width: 7ch; min-height: 44px; padding: 0 10px; border: 1px solid var(--linha); border-radius: 10px; background: var(--superficie); color: var(--tinta); font: 600 1.15rem var(--f-mono); }
+.escala-calc output { display: grid; gap: 2px; padding: 12px 14px; border-left: 3px solid var(--sel); background: var(--superficie-2); border-radius: 0 10px 10px 0; color: var(--tinta-2); }
+.escala-calc output b { color: var(--tinta); font-family: var(--f-mono); }
+
+/* recortador */
+.recortador { margin-bottom: 26px; border: 1px solid var(--linha); border-radius: 12px; overflow: hidden; background: var(--superficie); }
+.rc-barra { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--linha); }
+.rc-arq { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 10px; background: var(--sel); color: #fff; font-weight: 600; cursor: pointer; }
+.rc-arq input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.rc-arq:focus-within { outline: 2px solid var(--tinta); outline-offset: 2px; }
+.rc-foto { display: none; background: #1d1d1d; }
+.com-foto .rc-foto { display: block; }
+.rc-foto canvas { display: block; width: 100%; height: auto; max-height: 70vh; object-fit: contain; cursor: crosshair; }
+.recortador .rc-msg { border-radius: 0; border-width: 1px 0 0; min-height: 0; }
+.rc-resultado { padding: 14px; border-top: 1px solid var(--linha); }
+.rc-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 260px)); grid-template-areas: "topo ." "frente lado"; gap: 10px; }
+.rc-grade figure { margin: 0; display: grid; gap: 6px; }
+.rc-grade figure[data-pos="topo"] { grid-area: topo; } .rc-grade figure[data-pos="frente"] { grid-area: frente; } .rc-grade figure[data-pos="lado"] { grid-area: lado; }
+.rc-grade canvas { width: 100%; aspect-ratio: 1; border: 1px solid var(--linha); border-radius: 6px; background: #fff; }

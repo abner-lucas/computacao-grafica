@@ -26,7 +26,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Instrument+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=2026.11.28c">
+    <link rel="stylesheet" href="style.css?v=2026.12.03c">
 
     <!-- Three.js para a cena da abertura (carregado só por abertura3d.js) -->
     <script type="importmap">
@@ -232,19 +232,29 @@
                     (data-malha="aviao" | "dupla" | "explodido"), o texto, a ficha e os links.
                 -->
                 <div class="projetos" data-cascata>
-                    <article class="vp vp-destaque">
+                    <!-- EM AGUARDE: o card aparece, mas sem link. Para liberar: tire a classe vp-aguardando,
+                         troque o <p class="vp-aguarde"> pelos botões (href="atividade-blueprint-render/") e tire o noindex da página. -->
+                    <article class="vp vp-destaque vp-aguardando" aria-label="Atividade avaliativa Do seu blueprint ao render, ainda não liberada">
+                        <div class="vp-barra"><b>atividade avaliativa</b><span>Do blueprint ao render</span><span>Blender</span></div>
+                        <div class="vp-tela"><img class="vp-img" src="atividade-blueprint-render/folha_vistas.png?v=1" alt="" loading="lazy"></div>
+                        <div class="vp-corpo">
+                            <h3>Do seu blueprint ao render</h3>
+                            <p>Desenhe as três vistas de um objeto, modele no Blender a partir delas e entregue o render e o <code>.glb</code>.</p>
+                            <p class="vp-aguarde"><b>Aguarde</b> a atividade será liberada em breve</p>
+                        </div>
+                    </article>
+
+                    <article class="vp">
                         <div class="vp-barra"><b>atividade avaliativa</b><span>Mundo 3D</span><span>em duplas</span></div>
                         <div class="vp-tela"><canvas data-malha="dupla" aria-hidden="true"></canvas></div>
                         <div class="vp-corpo">
                             <h3>Site com modelos 3D</h3>
-                            <p>Cada integrante cria um objeto no Tinkercad, exporta em <code>.glb</code> e o coloca girando no site da dupla com Three.js e OrbitControls. No fim, o site vai para o Tiiny.host e o link é entregue no Google Classroom.</p>
-                            <ol class="vp-passos">
-                                <li>Tinkercad</li><li>arquivos</li><li>código</li><li>testar</li><li>Tiiny.host</li><li>Classroom</li>
-                            </ol>
+                            <p>Cada integrante cria um objeto no Tinkercad e o coloca girando, em <code>.glb</code>, no site da dupla feito com Three.js.</p>
+                            <dl class="ficha"><dt>caminho</dt><dd>Tinkercad · código · Tiiny.host · Classroom</dd></dl>
                             <div class="vp-acoes">
-                                <a class="botao botao-sel" href="02-atividade-site-com-modelos-3d/pagina-orientacoes/dist/">Abrir o roteiro <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" /></svg></a>
-                                <a class="botao botao-palco" href="02-atividade-site-com-modelos-3d/webpage-modelo-3d/">Ver o projeto base</a>
-                                <a class="botao botao-palco" href="02-atividade-site-com-modelos-3d/">Central da atividade</a>
+                                <a class="botao botao-linha" href="02-atividade-site-com-modelos-3d/pagina-orientacoes/dist/">Abrir o roteiro <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" /></svg></a>
+                                <a class="botao botao-linha" href="02-atividade-site-com-modelos-3d/webpage-modelo-3d/">Ver o projeto base</a>
+                                <a class="botao botao-linha" href="02-atividade-site-com-modelos-3d/">Central da atividade</a>
                             </div>
                         </div>
                     </article>

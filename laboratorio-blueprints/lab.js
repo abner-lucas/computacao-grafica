@@ -211,7 +211,7 @@
        ================================================================= */
     const chk = $('#bp-check');
     if (chk) {
-        const CHAVE = 'cg:lab-blueprints:checklist';
+        const CHAVE = chk.dataset.chave || 'cg:lab-blueprints:checklist'; // cada página guarda a sua lista
         const feito = new Set(ler(CHAVE, []));
         const caixas = $$('input[type="checkbox"]', chk);
         function pintar() {
