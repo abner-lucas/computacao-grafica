@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- EM AGUARDE: tire a linha robots quando o card for liberado no portal -->
+<meta name="robots" content="noindex">
+<title>Das vistas ao modelo 3D no celular · Computação Gráfica</title>
+<meta name="description" content="Atividade avaliativa no celular: desenhar as três vistas de um objeto e construir a geometria no 3D Modeling App usando os próprios desenhos como imagens de referência.">
+<meta name="theme-color" content="#eef0f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080b1a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0f24'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='none' stroke='%23ff3d5e' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%233ee6f0'/%3E%3C/svg%3E">
+<script>
+(function () {
+var d = document.documentElement;
+try {
+var salvo = localStorage.getItem('cg:tema');
+var escuro = salvo ? salvo === 'escuro' : matchMedia('(prefers-color-scheme: dark)').matches;
+d.dataset.tema = escuro ? 'escuro' : 'claro';
+} catch (e) { d.dataset.tema = 'claro'; }
+d.dataset.visitado = '';
+d.classList.add('js');
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500..900&family=Geologica:wght@300..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=2026.12.04e">
+<link rel="stylesheet" href="../blender/tutorial.css?v=2026.12.04b">
+<link rel="stylesheet" href="../laboratorio-blueprints/lab.css?v=2026.12.04a">
+<link rel="stylesheet" href="atividade.css?v=2026.12.04m">
+</head>
+<body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <div class="progresso" aria-hidden="true"><span id="progresso-barra"></span></div>
+
+    <header class="topo" id="topo">
+        <div class="topo-inner">
+            <a href="../" class="marca" aria-label="Computação Gráfica, voltar ao portal">
+                <svg class="gizmo" viewBox="0 0 30 30" aria-hidden="true"><path class="gizmo-x" d="M13 17h13" /><path class="gizmo-y" d="M13 17V3" /><path class="gizmo-z" d="M13 17l-9 9" /><circle cx="13" cy="17" r="3" /></svg>
+                <span>Computação <em>Gráfica</em></span>
+            </a>
+            <nav class="menu" id="menu" aria-label="Seções da atividade">
+                <a href="#desenhar">Desenhar</a>
+                <a href="#recortar">Recortar</a>
+                <a href="#app">App</a>
+                <a href="#modelar">Modelar</a>
+                <a href="#enviar">Enviar</a>
+                <a href="#criterios">Critérios</a>
+                <a href="../">Portal</a>
+            </nav>
+            <div class="topo-acoes">
+                <button class="botao-tema" id="botao-tema" type="button" aria-label="Alternar modo escuro" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="esfera-contorno" cx="12" cy="12" r="8.5" /><path class="esfera-luz" d="M12 3.5a8.5 8.5 0 0 1 0 17z" /></svg>
+                </button>
+                <button class="botao-menu" id="botao-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <main id="conteudo">
+        <section class="sub-abertura">
+            <a class="voltar" href="../">← portal da disciplina</a>
+            <h1>Das suas vistas ao <em>modelo 3D</em> no celular</h1>
+            <p class="lede">A mesma atividade, com a modelagem no app <b>3D Modeling App: Desenho 3D</b> (Android). Siga as etapas na ordem; os números à esquerda levam a cada uma.</p>
+            <p class="bp-dica">Vai usar o computador? <a href="./">Versão com o Blender</a>.</p>
+            <p class="legenda-ui"><b class="legenda-titulo">Legenda:</b><span><span class="ui">Assim</span> nomes de botões e menus do app</span><span><code>assim</code> o que se digita e nomes de arquivo</span></p>
+        </section>
+
+        <!-- ============ 1 · DESENHAR ============ -->
+        <section id="desenhar" class="secao" data-cena>
+            <div class="moldura">
+                <header class="cabecalho" data-n="1">
+                    <div>
+                        <p class="objeto"><span class="o-n">1</span><span class="o-t">de 5</span></p>
+                        <h2 class="titulo" data-palavras>Desenhe as três vistas</h2>
+                    </div>
+                </header>
+
+                <p class="bp-dica">Pense num objeto, real ou inventado.</p>
+                <div class="nivel">
+                    <div class="nivel-item nivel-pouco"><b>Evite: simples demais</b><span>pirulito (esfera + cilindro), bola, dado, lápis, copo liso</span></div>
+                    <div class="nivel-item nivel-muito"><b>Evite: complexo demais</b><span>personagens, rostos, animais, carro detalhado, plantas</span></div>
+                    <div class="nivel-item nivel-bom"><b>Bom sinal</b><span>de 3 a 6 peças e um detalhe que só aparece numa das vistas</span></div>
+                </div>
+
+                <div class="dupla">
+                    <ol class="passos passos-curtos">
+                        <li>Baixe a folha e imprima em A4, <b>tamanho real (100%)</b>. No digital, desenhe por cima do <a href="folha_vistas.png" download>.png</a>.</li>
+                        <li>Escreva seu nome e o objeto no carimbo.</li>
+                        <li>Desenhe cada vista com o <b>meio do objeto no cruzamento vermelho</b>, deixando 1 quadrado livre na borda.</li>
+                        <li>Leve as medidas de um quadro ao outro pelas linhas vermelhas e pela linha de 45°. Confira contando quadrados.</li>
+                    </ol>
+                    <a class="prancha" href="folha_vistas.pdf" download>
+                        <img src="folha_vistas.png?v=5" alt="Folha de vistas em branco: três quadros quadrados (Topo, Frente e Lado direito) com cruzamento vermelho no meio, linha de 45°, bolinhas pretas grandes nos cantos, bolinhas menores nas bordas e o carimbo" loading="lazy" width="2339" height="1654">
+                        <span><b>Baixar a folha</b> <code>folha_vistas.pdf</code> · A4 paisagem</span>
+                    </a>
+                </div>
+
+                <details class="exemplo">
+                    <summary>Ver um exemplo: pote com tampa</summary>
+                    <div class="exemplo-corpo">
+                        <figure>
+                            <svg viewBox="0 0 180 167" role="img" aria-label="Pote com tampa em perspectiva: corpo redondo, tampa um pouco mais larga, pegador no meio da tampa e uma alça de cada lado">
+                                <g stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+                                    <polygon class="ex-frente" points="4.0,83.6 26.0,83.6 26.0,72.6 4.0,72.6"/>
+                                    <polygon class="ex-topo" points="4.0,72.6 26.0,72.6 44.2,58.7 22.2,58.7"/>
+                                    <polygon class="ex-lado" points="26.0,83.6 44.2,69.7 44.2,58.7 26.0,72.6"/>
+                                    <polygon class="ex-frente" points="27.3,150.8 27.5,152.7 28.4,154.5 29.8,156.2 31.8,157.7 34.4,159.1 37.5,160.2 41.1,161.2 45.2,162.0 49.7,162.5 54.6,162.9 59.8,163.0 65.4,162.9 71.1,162.5 77.1,162.0 83.2,161.2 89.3,160.2 95.5,159.1 101.6,157.7 107.6,156.2 113.4,154.5 119.0,152.7 124.3,150.8 129.3,148.7 133.9,146.6 138.1,144.4 141.8,142.1 145.1,139.9 147.8,137.6 149.9,135.4 151.5,133.2 152.5,131.0 152.8,129.0 152.6,127.0 152.6,28.0 152.8,30.0 152.5,32.0 151.5,34.2 149.9,36.4 147.8,38.6 145.1,40.9 141.8,43.1 138.1,45.4 133.9,47.6 129.3,49.7 124.3,51.8 119.0,53.7 113.4,55.5 107.6,57.2 101.6,58.7 95.5,60.1 89.3,61.2 83.2,62.2 77.1,63.0 71.1,63.5 65.4,63.9 59.8,64.0 54.6,63.9 49.7,63.5 45.2,63.0 41.1,62.2 37.5,61.2 34.4,60.1 31.8,58.7 29.8,57.2 28.4,55.5 27.5,53.7 27.3,51.8"/>
+                                    <polygon class="ex-topo" points="145.1,40.9 147.8,38.6 149.9,36.4 151.5,34.2 152.5,32.0 152.8,30.0 152.6,28.0 151.8,26.2 150.4,24.5 148.4,23.0 145.8,21.7 142.7,20.5 139.1,19.5 135.0,18.8 130.5,18.2 125.6,17.9 120.3,17.8 114.8,17.9 109.0,18.2 103.1,18.8 97.0,19.5 90.8,20.5 84.7,21.7 78.6,23.0 72.6,24.5 66.7,26.2 61.2,28.0 55.8,30.0 50.8,32.0 46.2,34.2 42.0,36.4 38.3,38.6 35.1,40.9 32.4,43.1 30.2,45.4 28.7,47.6 27.7,49.7 27.3,51.8 27.5,53.7 28.4,55.5 29.8,57.2 31.8,58.7 34.4,60.1 37.5,61.2 41.1,62.2 45.2,63.0 49.7,63.5 54.6,63.9 59.8,64.0 65.4,63.9 71.1,63.5 77.1,63.0 83.2,62.2 89.3,61.2 95.5,60.1 101.6,58.7 107.6,57.2 113.4,55.5 119.0,53.7 124.3,51.8 129.3,49.7 133.9,47.6 138.1,45.4 141.8,43.1"/>
+                                    <polygon class="ex-frente" points="136.0,83.6 158.0,83.6 158.0,72.6 136.0,72.6"/>
+                                    <polygon class="ex-topo" points="136.0,72.6 158.0,72.6 176.2,58.7 154.2,58.7"/>
+                                    <polygon class="ex-lado" points="158.0,83.6 176.2,69.7 176.2,58.7 158.0,72.6"/>
+                                    <polygon class="ex-frente" points="19.8,53.1 20.0,55.2 21.0,57.3 22.6,59.2 24.8,60.9 27.7,62.4 31.2,63.7 35.2,64.8 39.8,65.6 44.8,66.2 50.3,66.6 56.2,66.7 62.4,66.6 68.9,66.2 75.5,65.6 82.3,64.8 89.2,63.7 96.1,62.4 103.0,60.9 109.7,59.2 116.2,57.3 122.5,55.2 128.4,53.1 134.0,50.8 139.2,48.4 143.9,45.9 148.1,43.4 151.7,40.9 154.7,38.3 157.1,35.8 158.9,33.4 160.0,31.0 160.4,28.7 160.1,26.5 160.1,15.5 160.4,17.7 160.0,20.0 158.9,22.4 157.1,24.8 154.7,27.3 151.7,29.9 148.1,32.4 143.9,34.9 139.2,37.4 134.0,39.8 128.4,42.1 122.5,44.2 116.2,46.3 109.7,48.2 103.0,49.9 96.1,51.4 89.2,52.7 82.3,53.8 75.5,54.6 68.9,55.2 62.4,55.6 56.2,55.7 50.3,55.6 44.8,55.2 39.8,54.6 35.2,53.8 31.2,52.7 27.7,51.4 24.8,49.9 22.6,48.2 21.0,46.3 20.0,44.2 19.8,42.1"/>
+                                    <polygon class="ex-topo" points="151.7,29.9 154.7,27.3 157.1,24.8 158.9,22.4 160.0,20.0 160.4,17.7 160.1,15.5 159.2,13.5 157.6,11.6 155.3,9.9 152.5,8.4 149.0,7.1 144.9,6.0 140.4,5.1 135.3,4.5 129.8,4.1 124.0,4.0 117.8,4.1 111.3,4.5 104.6,5.1 97.8,6.0 90.9,7.1 84.0,8.4 77.2,9.9 70.5,11.6 64.0,13.5 57.7,15.5 51.7,17.7 46.1,20.0 41.0,22.4 36.3,24.8 32.1,27.3 28.5,29.9 25.5,32.4 23.0,34.9 21.3,37.4 20.2,39.8 19.8,42.1 20.0,44.2 21.0,46.3 22.6,48.2 24.8,49.9 27.7,51.4 31.2,52.7 35.2,53.8 39.8,54.6 44.8,55.2 50.3,55.6 56.2,55.7 62.4,55.6 68.9,55.2 75.5,54.6 82.3,53.8 89.2,52.7 96.1,51.4 103.0,49.9 109.7,48.2 116.2,46.3 122.5,44.2 128.4,42.1 134.0,39.8 139.2,37.4 143.9,34.9 148.1,32.4"/>
+                                    <polygon class="ex-frente" points="75.0,32.5 75.1,33.0 75.3,33.4 75.6,33.8 76.1,34.2 76.7,34.5 77.4,34.8 78.3,35.0 79.3,35.2 80.4,35.3 81.6,35.4 82.8,35.4 84.1,35.4 85.5,35.3 87.0,35.2 88.4,35.0 89.9,34.8 91.4,34.5 92.8,34.2 94.3,33.8 95.7,33.4 97.0,33.0 98.3,32.5 99.5,32.0 100.6,31.5 101.6,31.0 102.5,30.4 103.3,29.9 103.9,29.3 104.4,28.8 104.8,28.3 105.0,27.8 105.1,27.3 105.1,26.8 105.1,10.3 105.1,10.8 105.0,11.3 104.8,11.8 104.4,12.3 103.9,12.8 103.3,13.4 102.5,13.9 101.6,14.5 100.6,15.0 99.5,15.5 98.3,16.0 97.0,16.5 95.7,16.9 94.3,17.3 92.8,17.7 91.4,18.0 89.9,18.3 88.4,18.5 87.0,18.7 85.5,18.8 84.1,18.9 82.8,18.9 81.6,18.9 80.4,18.8 79.3,18.7 78.3,18.5 77.4,18.3 76.7,18.0 76.1,17.7 75.6,17.3 75.3,16.9 75.1,16.5 75.0,16.0"/>
+                                    <polygon class="ex-topo" points="103.3,13.4 103.9,12.8 104.4,12.3 104.8,11.8 105.0,11.3 105.1,10.8 105.1,10.3 104.9,9.9 104.5,9.5 104.1,9.1 103.4,8.8 102.7,8.5 101.8,8.3 100.9,8.1 99.8,7.9 98.6,7.9 97.3,7.8 96.0,7.9 94.6,7.9 93.2,8.1 91.7,8.3 90.3,8.5 88.8,8.8 87.3,9.1 85.9,9.5 84.5,9.9 83.1,10.3 81.9,10.8 80.7,11.3 79.6,11.8 78.5,12.3 77.7,12.8 76.9,13.4 76.2,13.9 75.7,14.5 75.3,15.0 75.1,15.5 75.0,16.0 75.1,16.5 75.3,16.9 75.6,17.3 76.1,17.7 76.7,18.0 77.4,18.3 78.3,18.5 79.3,18.7 80.4,18.8 81.6,18.9 82.8,18.9 84.1,18.9 85.5,18.8 87.0,18.7 88.4,18.5 89.9,18.3 91.4,18.0 92.8,17.7 94.3,17.3 95.7,16.9 97.0,16.5 98.3,16.0 99.5,15.5 100.6,15.0 101.6,14.5 102.5,13.9"/>
+                                </g>
+                            </svg>
+                            <figcaption>O objeto: corpo, tampa, pegador e duas alças.</figcaption>
+                        </figure>
+                        <figure>
+                            <img src="folha_vistas_exemplo.png?v=4" alt="Folha preenchida com o pote: na Frente, corpo, tampa, pegador e as duas alças de perfil; no Topo, a tampa e o pegador como círculos e as alças saindo dos lados; no Lado, o mesmo contorno da Frente com a alça da direita vista de frente, no meio do corpo" loading="lazy" width="2339" height="1654">
+                            <figcaption>As vistas na folha. Repare na alça: de perfil na Frente, saindo da tampa no Topo e vista de frente, no meio do corpo, no Lado.</figcaption>
+                        </figure>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <div class="divisor" data-para="#recortar" data-n="2" data-nome="Recortar" aria-hidden="true"></div>
+
+        <!-- ============ 2 · RECORTAR ============ -->
+        <section id="recortar" class="secao modulo" data-cena>
+            <div class="moldura">
+                <header class="cabecalho" data-n="2">
+                    <div>
+                        <p class="objeto"><span class="o-n">2</span><span class="o-t">de 5</span></p>
+                        <h2 class="titulo" data-palavras>Fotografe e recorte as vistas</h2>
+                    </div>
+                </header>
+
+                <ol class="passos passos-curtos">
+                    <li>Use o próprio celular. Fotografe a folha inteira, com <b>todas as bolinhas pretas</b> aparecendo. Pode ser um pouco torta. Desenhou no digital? Use o arquivo.</li>
+                    <li>Carregue abaixo e clique nas <b>4 bolinhas pretas grandes dos cantos da folha</b>, por fora dos quadros. As bolinhas menores das bordas a página acha sozinha. A imagem não sai do seu celular.</li>
+                    <li>Baixe <code>topo.png</code>, <code>frente.png</code> e <code>lado.png</code>.</li>
+                </ol>
+                <div class="recortador" id="recortador">
+                    <div class="rc-barra">
+                        <label class="rc-arq">Escolher a foto ou o arquivo da folha <input type="file" accept="image/*"></label>
+                        <button type="button" class="concluir" data-acao="refazer">Refazer cliques</button>
+                        <button type="button" class="concluir" data-acao="exemplo">Testar com o exemplo</button>
+                    </div>
+                    <div class="rc-foto"><canvas aria-label="A foto da folha; clique nas 4 bolinhas pretas grandes dos cantos"></canvas></div>
+                    <p class="console rc-msg" aria-live="polite">Nenhuma foto carregada.</p>
+                    <div class="rc-resultado" hidden>
+                        <div class="rc-grade">
+                            <figure data-pos="topo"><canvas data-vista="topo" role="img" aria-label="Vista de topo recortada"></canvas><a class="botao botao-linha" data-baixar="topo" download="topo.png">topo.png ↓</a></figure>
+                            <figure data-pos="frente"><canvas data-vista="frente" role="img" aria-label="Vista de frente recortada"></canvas><a class="botao botao-linha" data-baixar="frente" download="frente.png">frente.png ↓</a></figure>
+                            <figure data-pos="lado"><canvas data-vista="lado" role="img" aria-label="Vista do lado direito recortada"></canvas><a class="botao botao-linha" data-baixar="lado" download="lado.png">lado.png ↓</a></figure>
+                        </div>
+                    </div>
+                </div>
+                <p class="lembrete lembrete-acao">As três vistas ficam nos <b>Downloads</b> do celular, e a foto da folha na galeria. É de lá que o app vai buscá-las.</p>
+            </div>
+        </section>
+
+        <div class="divisor" data-para="#app" data-n="3" data-nome="App" aria-hidden="true"></div>
+
+        <!-- ============ 3 · APP ============ -->
+        <section id="app" class="secao modulo" data-cena>
+            <div class="moldura">
+                <header class="cabecalho" data-n="3">
+                    <div>
+                        <p class="objeto"><span class="o-n">3</span><span class="o-t">de 5</span></p>
+                        <h2 class="titulo" data-palavras>Coloque as vistas no app</h2>
+                    </div>
+                </header>
+                <div class="app-passos">
+                    <div class="app-passo">
+                        <ol class="passos passos-curtos">
+                            <li>Acesse a <a href="https://play.google.com/store/apps/details?id=com.inforcegames.app3dmodelling" target="_blank" rel="noopener">página do app na Play Store</a> e instale o <b>3D Modeling App: Desenho 3D</b>. É gratuito, com anúncios.</li>
+                            <li>Abra o app e toque em <span class="ui">Criar novo</span>. Aparece um cubo sobre a grade.</li>
+                        </ol>
+                        <div class="telas"><figure class="tela-app"><img src="app-telas/meus-modelos.webp?v=1" alt="Tela Meus modelos com o botão verde Criar novo" loading="lazy"><figcaption>A primeira tela.</figcaption></figure><figure class="tela-app"><img src="app-telas/editor.webp?v=1" alt="Editor do app: cubo sobre a grade, painel Pos. (cm) no alto, barra de baixo com Ferramentas, ponto, linha, losango e cubo, e o botão Biblioteca" loading="lazy"><figcaption>O editor, com o cubo inicial.</figcaption></figure></div>
+                    </div>
+                    <div class="app-passo">
+                        <ol class="passos passos-curtos" start="3">
+                            <li>Toque em <span class="ui">Ferramentas</span> (canto de baixo, à esquerda) e depois em <span class="ui">Câmera ortogonal</span>. A vista fica reta, sem perspectiva, como um desenho técnico.</li>
+                            <li>Toque em <span class="ui">Ferramentas</span> › <span class="ui">Adicionar imagem de referência</span>. Abre a galeria em <span class="ui">Selecionar foto</span>: entre na pasta onde estão as vistas e toque em <code>frente.png</code>.</li>
+                        </ol>
+                        <div class="telas"><figure class="tela-app"><img src="app-telas/ferramentas.webp?v=1" alt="Painel Ferramentas aberto: Crescer e converter seleção, Adicionar imagem de referência, Desmarcar, Redefinir orientação do eixo, Exibição selecionada, Câmera ortogonal, Transparente, Mover, girar, dimensionar livres e Encaixar" loading="lazy"><figcaption>O painel <span class="ui">Ferramentas</span>.</figcaption></figure><figure class="tela-app"><img src="app-telas/galeria.webp?v=2" alt="Galeria Selecionar foto com as três vistas recortadas do exemplo" loading="lazy"><figcaption>A galeria, com as vistas do exemplo.</figcaption></figure></div>
+                    </div>
+                    <div class="app-passo">
+                        <ol class="passos passos-curtos" start="5">
+                            <li>A imagem entra como um quadro na cena, com o <b>cruzamento vermelho na origem</b>. Para ver de frente, <b>deslize o dedo de lado</b> na tela: a câmera ortogonal gira de 90° em 90°.</li>
+                            <li>Gire até a vista do lado e adicione <code>lado.png</code>; gire até ver de cima e adicione <code>topo.png</code>.</li>
+                            <li>Confira cada vista: o nome do quadro (<code>FRENTE (Num 1)</code>, <code>LADO DIREITO (Num 3)</code>, <code>TOPO (Num 7)</code>) aparece legível no canto de baixo. Se aparecer só o contorno do quadro, você está vendo por trás: deslize mais duas vezes.</li>
+                        </ol>
+                        <div class="telas"><figure class="tela-app"><img src="app-telas/referencia-3d.webp?v=1" alt="A vista de frente do pote como um quadro em pé na cena, atrás do cubo" loading="lazy"><figcaption>A imagem na cena.</figcaption></figure><figure class="tela-app"><img src="app-telas/referencia-frente.webp?v=1" alt="Câmera ortogonal de frente: o desenho da frente do pote reto na tela, com o cubo por cima" loading="lazy"><figcaption>Na <span class="ui">Câmera ortogonal</span>, de frente.</figcaption></figure></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="divisor" data-para="#modelar" data-n="4" data-nome="Modelar" aria-hidden="true"></div>
+
+        <!-- ============ 4 · MODELAR ============ -->
+        <section id="modelar" class="secao modulo" data-cena>
+            <div class="moldura">
+                <header class="cabecalho" data-n="4">
+                    <div>
+                        <p class="objeto"><span class="o-n">4</span><span class="o-t">de 5</span></p>
+                        <h2 class="titulo" data-palavras>Modele a geometria</h2>
+                    </div>
+                </header>
+                <div class="app-passos">
+                    <div class="app-passo">
+                        <ol class="passos passos-curtos">
+                            <li>Toque em <span class="ui">Biblioteca</span> › <span class="ui">Formas básicas</span> e escolha a peça: cubo, plano, esfera, cilindro, cone, pirâmide, tubo ou toro. No exemplo do pote: um cilindro para o corpo, outro para a tampa, outro para o pegador e dois cubos para as alças.</li>
+                            <li>Toque numa peça para selecionar: ela fica com o contorno verde. Arraste com um dedo sobre ela para mover.</li>
+                            <li>Para mudar o tamanho, faça a pinça com <b>pelo menos um dedo sobre a peça</b>. Com dois dedos andando juntos na mesma direção, o tamanho muda só naquele eixo.</li>
+                        </ol>
+                        <div class="telas"><figure class="tela-app"><img src="app-telas/biblioteca.webp?v=1" alt="Biblioteca de modelos: Formas básicas, Personagens, Interiores e outras categorias" loading="lazy"><figcaption><span class="ui">Biblioteca</span>: use só <span class="ui">Formas básicas</span>.</figcaption></figure><figure class="tela-app"><img src="app-telas/formas-basicas.webp?v=1" alt="Formas básicas: cubo, plano, esfera, cilindro, cone, pirâmide, tubo e toro" loading="lazy"><figcaption>As formas básicas.</figcaption></figure></div>
+                    </div>
+                    <div class="app-passo">
+                        <ol class="passos passos-curtos" start="4">
+                            <li>Para uma medida exata, toque no número do painel do alto (<span class="ui">Pos. (cm)</span> depois de mover; muda de nome depois de girar ou mudar o tamanho). Digite o valor na barra que aparece embaixo e toque em <span class="ui">OK</span>.</li>
+                            <li>Para editar pontos, bordas ou faces, troque o modo na barra de baixo: <b>ponto</b> = vértice, <b>linha</b> = borda, <b>losango</b> = face, <b>cubo</b> = objeto inteiro.</li>
+                            <li>Confira sempre na <span class="ui">Câmera ortogonal</span>, nas três vistas: a peça tem que cobrir o desenho. Ligue <span class="ui">Ferramentas</span> › <span class="ui">Transparente</span> para enxergar o desenho através do modelo.</li>
+                        </ol>
+                        <div class="telas"><figure class="tela-app larga"><img src="app-telas/valores.webp?v=1" alt="Painel Pos. (cm) com X 0, Y 0.5 e Z 0, e embaixo a barra para digitar o valor com o botão OK" loading="lazy"><figcaption>Toque no número, digite e <span class="ui">OK</span>.</figcaption></figure><figure class="tela-app larga"><img src="app-telas/barra-modos.webp?v=1" alt="Barra de baixo: Ferramentas, ponto, linha, losango e cubo; o cubo verde é o modo ativo" loading="lazy"><figcaption>Os modos: vértice, borda, face e objeto.</figcaption></figure></div>
+                    </div>
+                    <div class="app-passo">
+                        <ol class="passos passos-curtos" start="7">
+                            <li>Travou num gesto? Toque em ☰ › <span class="ui">Tutorial</span> › <span class="ui">Tutorial básico</span>: são 11 vídeos curtos (câmera, mover, escala, girar, selecionar, extrudar, valores exatos). A seta circular do canto direito desfaz.</li>
+                        </ol>
+                        <p class="lembrete lembrete-fora"><b>Não entram:</b> pintura de textura, material e iluminação. Só a geometria.</p>
+                        <div class="telas"><figure class="tela-app"><img src="app-telas/menu-tutorial.webp?v=1" alt="Menu Tutorial aberto com Estudos de caso, Tutorial básico e Tutoriais de recursos" loading="lazy"><figcaption>O menu <span class="ui">Tutorial</span>.</figcaption></figure></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="divisor" data-para="#enviar" data-n="5" data-nome="Enviar" aria-hidden="true"></div>
+
+        <!-- ============ 5 · ENVIAR ============ -->
+        <section id="enviar" class="secao modulo" data-cena>
+            <div class="moldura">
+                <header class="cabecalho" data-n="5">
+                    <div>
+                        <p class="objeto"><span class="o-n">5</span><span class="o-t">de 5</span></p>
+                        <h2 class="titulo" data-palavras>Confira e envie</h2>
+                    </div>
+                </header>
+                <div class="app-passos">
+                    <div class="app-passo">
+                        <ol class="passos passos-curtos">
+                            <li>Na <span class="ui">Câmera ortogonal</span>, tire uma captura de tela de cada vista com o modelo sobre o desenho: <code>captura_frente</code>, <code>captura_lado</code> e <code>captura_topo</code>.</li>
+                            <li>Toque em ☰ › <span class="ui">Arquivo</span> › <span class="ui">Compartilhar</span> › <span class="ui">.OBJ</span>.</li>
+                            <li>Apague <code>Modelo sem título</code>, digite <code>seunome_objeto</code> e toque em <span class="ui">Salvar</span>. Escolha onde guardar o arquivo (Arquivos ou Drive).</li>
+                        </ol>
+                        <div class="telas"><figure class="tela-app"><img src="app-telas/menu-arquivo.webp?v=1" alt="Menu Arquivo aberto: Salvar, Abrir, Novo, Importar e Compartilhar" loading="lazy"><figcaption>☰ › <span class="ui">Arquivo</span>.</figcaption></figure><figure class="tela-app"><img src="app-telas/formatos.webp?v=1" alt="Janela Escolha o formato do arquivo: .FBX, .OBJ, .3MA e Imagem 2D" loading="lazy"><figcaption>Escolha <span class="ui">.OBJ</span>.</figcaption></figure><figure class="tela-app"><img src="app-telas/salvar-nome.webp?v=1" alt="Janela Salvar projeto com o campo Modelo sem título e o botão Salvar" loading="lazy"><figcaption>Troque o nome e salve.</figcaption></figure></div>
+                    </div>
+                </div>
+                <div class="entrega">
+                    <div>
+                        <div class="entrega-pasta" aria-label="Os arquivos a enviar: folha.jpg, frente.png, lado.png, topo.png, seunome_objeto.obj e as três capturas">
+                            <span class="ep-zip">tarefa da sala virtual</span>
+                            <span>├─ folha.jpg</span>
+                            <span>├─ frente.png</span>
+                            <span>├─ lado.png</span>
+                            <span>├─ topo.png</span>
+                            <span>├─ seunome_objeto.obj</span>
+                            <span>├─ captura_frente</span>
+                            <span>├─ captura_lado</span>
+                            <span>└─ captura_topo</span>
+                        </div>
+                        <p class="bp-dica">Anexe os arquivos na tarefa da sala virtual, pelo próprio celular.</p>
+                    </div>
+                    <div class="bp-check" id="bp-check" data-chave="cg:04-laboratorio-vistas-ao-modelo-3d:checklist-app">
+                        <div class="bp-check-topo"><b id="bp-check-cont">0 de 0</b><span class="bp-check-barra"><span id="bp-check-barra"></span></span><button type="button" id="bp-check-zerar" class="concluir">Recomeçar</button></div>
+                        <label><input type="checkbox" value="vistas"> Três vistas desenhadas por mim, com o meio no cruzamento</label>
+                        <label><input type="checkbox" value="escala"> Nome e objeto no carimbo</label>
+                        <label><input type="checkbox" value="recorte"> As três vistas recortadas</label>
+                        <label><input type="checkbox" value="refs"> As três vistas como imagem de referência no app</label>
+                        <label><input type="checkbox" value="encaixe"> Modelo conferido nas três vistas da <span class="ui">Câmera ortogonal</span></label>
+                        <label><input type="checkbox" value="capturas"> Três capturas de tela tiradas</label>
+                        <label><input type="checkbox" value="obj"> <code>seunome_objeto.obj</code> exportado</label>
+                        <label><input type="checkbox" value="envio"> Arquivos anexados e enviados</label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="divisor" data-para="#criterios" data-n="6" data-nome="Critérios" aria-hidden="true"></div>
+
+        <!-- ============ CRITÉRIOS ============ -->
+        <section id="criterios" class="secao modulo" data-cena>
+            <div class="moldura">
+                <header class="cabecalho" data-n="6">
+                    <div>
+                        <p class="objeto"><span class="o-n">nota</span><span class="o-t">10 pontos</span></p>
+                        <h2 class="titulo" data-palavras>Como será avaliado</h2>
+                    </div>
+                </header>
+
+                <!-- COMO EDITAR: troque os pesos em <b class="rb-peso"> e os textos de cada critério -->
+                <div class="rubrica">
+                    <article>
+                        <header><h3>Vistas desenhadas</h3><b class="rb-peso">3,0</b></header>
+                        <p class="rb-arq"><code>folha.jpg</code> · <code>frente.png</code>…</p>
+                        <p>Meio no cruzamento, mesma escala e medidas que batem de um quadro ao outro. Objeto com a complexidade pedida.</p>
+                    </article>
+                    <article>
+                        <header><h3>Fidelidade às vistas</h3><b class="rb-peso">4,0</b></header>
+                        <p class="rb-arq"><code>.obj</code> · capturas</p>
+                        <p>Nas três capturas da <span class="ui">Câmera ortogonal</span>, a geometria encaixa no desenho.</p>
+                    </article>
+                    <article>
+                        <header><h3>Construção da geometria</h3><b class="rb-peso">3,0</b></header>
+                        <p class="rb-arq"><code>.obj</code></p>
+                        <p>Peças das formas básicas ajustadas às vistas, sem faces soltas ou sobrepostas.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <!-- trilho de etapas: fixo à esquerda (no celular, embaixo) e marca a etapa da tela -->
+    <nav class="etapas-nav" id="etapas-nav" aria-label="Ir para a etapa">
+        <a href="#desenhar"><b>1</b><span>Desenhar</span></a>
+        <a href="#recortar"><b>2</b><span>Recortar</span></a>
+        <a href="#app"><b>3</b><span>App</span></a>
+        <a href="#modelar"><b>4</b><span>Modelar</span></a>
+        <a href="#enviar"><b>5</b><span>Enviar</span></a>
+        <a href="#criterios"><b>✓</b><span>Critérios</span></a>
+    </nav>
+
+    <!-- RODAPÉ: igual em todas as páginas; nas subpáginas os links começam com ../ -->
+    <footer class="rodape">
+        <div class="moldura">
+            <div class="rodape-grade">
+                <div>
+                    <h4>Computação Gráfica · IFPA</h4>
+                    <p>Portal da disciplina de Computação Gráfica, com o Prof.&nbsp;Me.&nbsp;Ábner&nbsp;Lucas, no IFPA Campus Breves.</p>
+                </div>
+                <div>
+                    <h4>Portal</h4>
+                    <ul>
+                        <li><a href="../">Início</a></li>
+                        <li><a href="../#avisos">Avisos</a></li>
+                        <li><a href="../#projetos">Projetos</a></li>
+                        <li><a href="../#laboratorio">Laboratório</a></li>
+                        <li><a href="../disciplina/">Plano da disciplina</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Projetos</h4>
+                    <ul>
+                        <li><a href="../01-pagina-com-3d/">Página com 3D</a></li>
+                        <li><a href="../02-atividade-site-com-modelos-3d/">Mundo 3D (atividade avaliativa)</a></li>
+                        <li><a href="../laboratorio-blueprints/">Laboratório de blueprints</a></li>
+                        <li><a href="../blender/">Tutorial completo de Blender 5.2</a></li>
+                        <li><a href="https://geo3d-lab-interativo.vercel.app/" target="_blank" rel="noopener noreferrer">Geo3D Lab ↗<span class="sr-only"> (nova aba)</span></a></li>
+                        <li><a href="https://github.com/abner-lucas/computacao-grafica" target="_blank" rel="noopener noreferrer">Repositório no GitHub ↗<span class="sr-only"> (nova aba)</span></a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="rodape-base">
+                <span>Computação Gráfica · IFPA Campus Breves</span>
+                <a href="#conteudo">↑ voltar ao topo</a>
+            </div>
+        </div>
+    </footer>
+    <script src="../logica.js?v=2026.12.04h"></script>
+    <script src="recortar.js?v=2026.12.04j"></script>
+    <script src="etapas.js?v=2026.12.04e"></script>
+    <script src="../script.js?v=2026.11.27v"></script>
+    <script src="../laboratorio-blueprints/lab.js?v=2026.12.03a"></script>
+    </body>
+</html>

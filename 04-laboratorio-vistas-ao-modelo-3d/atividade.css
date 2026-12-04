@@ -113,3 +113,23 @@
 .pote-dialogo .cena-vista { height: min(72vh, 680px); }
 .pote-dica { margin: 10px 0 0; font-size: .85rem; color: var(--bl-texto-2); }
 @media (max-width: 760px) { .pote-dialogo .cena-vista { height: 62vh; } .pote-dialogo #cena-pote .bl-vistas { flex-wrap: wrap; justify-content: flex-end; } }
+
+/* ---------- versão no celular (app.html): passos ao lado das capturas do app ---------- */
+.app-passos { display: grid; gap: 34px; }
+.app-passo { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 32px; align-items: start; }
+.app-passo > .passos, .app-passo > .lembrete { grid-column: 1; margin: 0; }
+.app-passo > .telas { grid-column: 2; grid-row: 1 / span 2; }
+.telas { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
+.tela-app { margin: 0; width: 190px; }
+.tela-app.larga { width: 270px; }
+.tela-app img { display: block; width: 100%; height: auto; border-radius: 14px; border: 5px solid #15161c; background: #353535; box-shadow: 0 18px 40px -26px rgba(16, 20, 42, .6); }
+.tela-app figcaption { margin-top: 6px; font-size: .88rem; color: var(--tinta-2); }
+.telas:has(.larga) { flex-direction: column; }
+@media (max-width: 1000px) {
+    .app-passo { grid-template-columns: 1fr; }
+    .app-passo > .telas { grid-column: 1; grid-row: auto; }
+}
+@media (max-width: 760px) {
+    .tela-app { width: calc(50% - 7px); }
+    .tela-app.larga { width: 100%; max-width: 340px; }
+}
