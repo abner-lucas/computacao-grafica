@@ -23,7 +23,7 @@ export const activityConfig = {
   institution: "IFPA Campus Breves",
   discipline: "Computação Gráfica",
   activityTitle: "Criação de Site com Modelos 3D",
-  activityEvaluation: "Atividade avaliativa prática",
+  activityEvaluation: "Laboratório avaliativo prático",
   projectName: "Mundo 3D",
 
   // Links Externos Configuráveis

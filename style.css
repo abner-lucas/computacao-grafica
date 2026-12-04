@@ -334,7 +334,7 @@ h1, h2, h3, h4 { font-family: var(--f-titulo); line-height: 1.05; margin: 0; let
 .vp-passos li { counter-increment: passo; padding: 8px 10px; border: 1px solid var(--palco-linha); border-radius: 9px; color: var(--palco-tinta-2); }
 .vp-passos li::before { content: counter(passo, decimal-leading-zero) ' '; color: var(--sel); }
 
-/* cards compactos: 4 por linha; a atividade avaliativa em destaque ocupa 2 */
+/* cards compactos: 4 por linha; a laboratório avaliativo em destaque ocupa 2 */
 .projetos { gap: 14px; }
 .vp { grid-column: span 3; border-radius: 14px; }
 .vp-destaque { grid-column: span 6; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; }
