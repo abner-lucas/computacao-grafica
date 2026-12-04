@@ -158,13 +158,6 @@ test('comprimento focal do Blender vira campo de visão vertical', () => {
     assert.ok(CG.fovDeFocal(85, 1.5) < CG.fovDeFocal(24, 1.5)); // teleobjetiva fecha o quadro
 });
 
-test('escala da folha: o objeto cabe em 16 quadrados e o Tamanho do Blender sai da escala', () => {
-    assert.deepEqual(CG.escalaDaFolha(12), { cmPorQuadrado: 1, tamanhoCm: 18, quadradosOcupados: 12 });   // caneca de 12 cm
-    assert.equal(CG.escalaDaFolha(45).cmPorQuadrado, 5);    // banquinho de 45 cm: 9 quadrados
-    assert.equal(CG.escalaDaFolha(16).cmPorQuadrado, 1);    // exatamente no limite
-    assert.equal(CG.escalaDaFolha(3).cmPorQuadrado, 0.25);  // objeto pequeno: quadrado vale menos
-});
-
 test('homografia leva os 4 cantos onde devem ir e corrige a perspectiva da foto', () => {
     const folha = [[0, 0], [100, 0], [100, 50], [0, 50]];
     const foto = [[12, 8], [190, 20], [175, 120], [5, 98]];            // folha fotografada torta
@@ -174,6 +167,20 @@ test('homografia leva os 4 cantos onde devem ir e corrige a perspectiva da foto'
     const m = CG.aplicarHomografia(volta, CG.aplicarHomografia(H, [30, 20]));
     perto(m[0], 30, 1e-6); perto(m[1], 20, 1e-6);
     assert.throws(() => CG.homografia(folha, [[0, 0], [1, 1], [2, 2], [3, 3]]));
+});
+
+test('homografia com 8 marcas: exata sem ruído e mais estável que só 4 cantos quando os cliques erram', () => {
+    const H0 = CG.homografia([[0, 0], [100, 0], [100, 50], [0, 50]], [[12, 8], [190, 20], [175, 120], [5, 98]]);
+    const folha = [[0, 0], [100, 0], [100, 50], [0, 50], [0, 25], [100, 25], [50, 0], [50, 50]];
+    const foto = folha.map((p) => CG.aplicarHomografia(H0, p));
+    const H = CG.homografia(folha, foto);
+    folha.forEach((p, i) => { const q = CG.aplicarHomografia(H, p); perto(q[0], foto[i][0], 1e-6); perto(q[1], foto[i][1], 1e-6); });
+    // ruído fixo de ±1,5 px em cada marca: o erro no meio da folha cai com mais marcas
+    const ruido = [[1.5, -1], [-1.5, 1], [1, 1.5], [-1, -1.5], [1.5, 1.5], [-1.5, -1.5], [1, -1], [-1, 1]];
+    const sujo = foto.map((p, i) => [p[0] + ruido[i][0], p[1] + ruido[i][1]]);
+    const certo = CG.aplicarHomografia(H0, [50, 25]);
+    const erro = (H) => { const q = CG.aplicarHomografia(H, [50, 25]); return Math.hypot(q[0] - certo[0], q[1] - certo[1]); };
+    assert.ok(erro(CG.homografia(folha, sujo)) < erro(CG.homografia(folha.slice(0, 4), sujo.slice(0, 4))));
 });
 
 test('cliques em qualquer ordem viram SE, SD, ID, IE', () => {

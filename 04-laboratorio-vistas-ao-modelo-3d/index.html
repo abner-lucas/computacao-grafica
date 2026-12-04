@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- EM AGUARDE: tire a linha robots quando o card for liberado no portal -->
+<meta name="robots" content="noindex">
+<title>Das vistas ao modelo 3D · Computação Gráfica</title>
+<meta name="description" content="Atividade avaliativa: desenhar as três vistas de um objeto e construir a geometria no Blender usando os próprios desenhos como imagens de referência.">
+<meta name="theme-color" content="#eef0f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080b1a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0f24'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='none' stroke='%23ff3d5e' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%233ee6f0'/%3E%3C/svg%3E">
+<script>
+(function () {
+var d = document.documentElement;
+try {
+var salvo = localStorage.getItem('cg:tema');
+var escuro = salvo ? salvo === 'escuro' : matchMedia('(prefers-color-scheme: dark)').matches;
+d.dataset.tema = escuro ? 'escuro' : 'claro';
+} catch (e) { d.dataset.tema = 'claro'; }
+d.dataset.visitado = '';
+d.classList.add('js');
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500..900&family=Geologica:wght@300..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=2026.12.04d">
+<link rel="stylesheet" href="../blender/tutorial.css?v=2026.12.04b">
+<link rel="stylesheet" href="../laboratorio-blueprints/lab.css?v=2026.12.04a">
+<link rel="stylesheet" href="atividade.css?v=2026.12.04h">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <div class="progresso" aria-hidden="true"><span id="progresso-barra"></span></div>
+
+    <header class="topo" id="topo">
+        <div class="topo-inner">
+            <a href="../" class="marca" aria-label="Computação Gráfica, voltar ao portal">
+                <svg class="gizmo" viewBox="0 0 30 30" aria-hidden="true"><path class="gizmo-x" d="M13 17h13" /><path class="gizmo-y" d="M13 17V3" /><path class="gizmo-z" d="M13 17l-9 9" /><circle cx="13" cy="17" r="3" /></svg>
+                <span>Computação <em>Gráfica</em></span>
+            </a>
+            <nav class="menu" id="menu" aria-label="Seções da atividade">
+                <a href="#desenhar">Desenhar</a>
+                <a href="#recortar">Recortar</a>
+                <a href="#blender">Blender</a>
+                <a href="#modelar">Modelar</a>
+                <a href="#enviar">Enviar</a>
+                <a href="#criterios">Critérios</a>
+                <a href="../">Portal</a>
+            </nav>
+            <div class="topo-acoes">
+                <button class="botao-tema" id="botao-tema" type="button" aria-label="Alternar modo escuro" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="esfera-contorno" cx="12" cy="12" r="8.5" /><path class="esfera-luz" d="M12 3.5a8.5 8.5 0 0 1 0 17z" /></svg>
+                </button>
+                <button class="botao-menu" id="botao-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <main id="conteudo">
+        <section class="sub-abertura">
+            <a class="voltar" href="../">← portal da disciplina</a>
+            <h1>Das suas vistas ao <em>modelo 3D</em></h1>
+            <p class="lede">Atividade avaliativa. Siga as etapas na ordem; os números à esquerda levam a cada uma.</p>
+            <p class="legenda-ui"><b class="legenda-titulo">Legenda:</b><span><span class="ui">Assim</span> nomes de botões, menus e opções do Blender</span><span><code>assim</code> o que se digita e nomes de arquivo</span><span><kbd>F12</kbd> teclas</span></p>
+        </section>
+
+        <!-- ============ 1 · DESENHAR ============ -->
+        <section id="desenhar" class="secao" data-cena>
+            <div class="moldura">
+                <header class="cabecalho" data-n="1">
+                    <div>
+                        <p class="objeto"><span class="o-n">1</span><span class="o-t">de 5</span></p>
+                        <h2 class="titulo" data-palavras>Desenhe as três vistas</h2>
+                    </div>
+                </header>
+
+                <p class="bp-dica">Pense num objeto, real ou inventado.</p>
+                <div class="nivel">
+                    <div class="nivel-item nivel-pouco"><b>Evite: simples demais</b><span>pirulito (esfera + cilindro), bola, dado, lápis, copo liso</span></div>
+                    <div class="nivel-item nivel-muito"><b>Evite: complexo demais</b><span>personagens, rostos, animais, carro detalhado, plantas</span></div>
+                    <div class="nivel-item nivel-bom"><b>Bom sinal</b><span>de 3 a 6 peças e um detalhe que só aparece numa das vistas</span></div>
+                </div>
+
+                <div class="dupla">
+                    <ol class="passos passos-curtos">
+                        <li>Baixe a folha e imprima em A4, <b>tamanho real (100%)</b>. No digital, desenhe por cima do <a href="folha_vistas.png" download>.png</a>.</li>
+                        <li>Escreva seu nome e o objeto no carimbo.</li>
+                        <li>Desenhe cada vista com o <b>meio do objeto no cruzamento vermelho</b>, deixando 1 quadrado livre na borda.</li>
+                        <li>Leve as medidas de um quadro ao outro pelas linhas vermelhas e pela linha de 45°. Confira contando quadrados.</li>
+                    </ol>
+                    <a class="prancha" href="folha_vistas.pdf" download>
+                        <img src="folha_vistas.png?v=5" alt="Folha de vistas em branco: três quadros quadrados (Topo, Frente e Lado direito) com cruzamento vermelho no meio, linha de 45°, bolinhas pretas grandes nos cantos, bolinhas menores nas bordas e o carimbo" loading="lazy" width="2339" height="1654">
+                        <span><b>Baixar a folha</b> <code>folha_vistas.pdf</code> · A4 paisagem</span>
+                    </a>
+                </div>
+
+                <details class="exemplo">
+                    <summary>Ver um exemplo: degrau em L</summary>
+                    <div class="exemplo-corpo">
+                        <figure>
+                            <svg viewBox="0 0 191.6 128.2" role="img" aria-label="Degrau em L em perspectiva: parte alta à esquerda, degrau baixo à direita">
+                                <g stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+                                    <polygon class="ex-frente" points="4.0,124.2 148.0,124.2 148.0,88.2 58.0,88.2 58.0,34.2 4.0,34.2"/>
+                                    <polygon class="ex-topo" points="4.0,34.2 58.0,34.2 97.6,4.0 43.6,4.0"/>
+                                    <polygon class="ex-lado" points="58.0,88.2 58.0,34.2 97.6,4.0 97.6,58.0"/>
+                                    <polygon class="ex-topo" points="58.0,88.2 148.0,88.2 187.6,58.0 97.6,58.0"/>
+                                    <polygon class="ex-lado" points="148.0,124.2 148.0,88.2 187.6,58.0 187.6,94.0"/>
+                                </g>
+                            </svg>
+                            <figcaption>O objeto: um degrau em L.</figcaption>
+                        </figure>
+                        <figure>
+                            <img src="folha_vistas_exemplo.png?v=3" alt="Folha preenchida: na Frente, o L; no Topo, um retângulo com a linha do degrau; no Lado, um retângulo com a linha do degrau; carimbo com nome e objeto" loading="lazy" width="2339" height="1654">
+                            <figcaption>As vistas na folha. A aresta do degrau vira uma linha no Topo e no Lado.</figcaption>
+                        </figure>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <div class="divisor" data-para="#recortar" data-n="2" data-nome="Recortar" aria-hidden="true"></div>
+
+        <!-- ============ 2 · RECORTAR ============ -->
+        <section id="recortar" class="secao modulo" data-cena>
+            <div class="moldura">
+                <header class="cabecalho" data-n="2">
+                    <div>
+                        <p class="objeto"><span class="o-n">2</span><span class="o-t">de 5</span></p>
+                        <h2 class="titulo" data-palavras>Fotografe e recorte as vistas</h2>
+                    </div>
+                </header>
+
+                <ol class="passos passos-curtos">
+                    <li>Fotografe a folha inteira, com <b>todas as bolinhas pretas</b> aparecendo. Pode ser um pouco torta. Desenhou no digital? Use o arquivo.</li>
+                    <li>Carregue abaixo e clique nas <b>4 bolinhas pretas grandes dos cantos da folha</b>, por fora dos quadros. As bolinhas menores das bordas a página acha sozinha. A imagem não sai do seu computador.</li>
+                    <li>Baixe <code>topo.png</code>, <code>frente.png</code> e <code>lado.png</code>.</li>
+                </ol>
+                <div class="recortador" id="recortador">
+                    <div class="rc-barra">
+                        <label class="rc-arq">Escolher a foto ou o arquivo da folha <input type="file" accept="image/*"></label>
+                        <button type="button" class="concluir" data-acao="refazer">Refazer cliques</button>
+                        <button type="button" class="concluir" data-acao="exemplo">Testar com o exemplo</button>
+                    </div>
+                    <div class="rc-foto"><canvas aria-label="A foto da folha; clique nas 4 bolinhas pretas grandes dos cantos"></canvas></div>
+                    <p class="console rc-msg" aria-live="polite">Nenhuma foto carregada.</p>
+                    <div class="rc-resultado" hidden>
+                        <div class="rc-grade">
+                            <figure data-pos="topo"><canvas data-vista="topo" role="img" aria-label="Vista de topo recortada"></canvas><a class="botao botao-linha" data-baixar="topo" download="topo.png">topo.png ↓</a></figure>
+                            <figure data-pos="frente"><canvas data-vista="frente" role="img" aria-label="Vista de frente recortada"></canvas><a class="botao botao-linha" data-baixar="frente" download="frente.png">frente.png ↓</a></figure>
+                            <figure data-pos="lado"><canvas data-vista="lado" role="img" aria-label="Vista do lado direito recortada"></canvas><a class="botao botao-linha" data-baixar="lado" download="lado.png">lado.png ↓</a></figure>
+                        </div>
+                    </div>
+                </div>
+                <p class="aviso aviso-acao"><b>Agora crie a pasta</b> <code>seunome_objeto</code> e guarde nela a foto da folha (<code>folha.jpg</code>) e as três vistas.</p>
+            </div>
+        </section>
+
+        <div class="divisor" data-para="#blender" data-n="3" data-nome="Blender" aria-hidden="true"></div>
+
+        <!-- ============ 3 · BLENDER ============ -->
+        <section id="blender" class="secao modulo" data-cena>
+            <div class="moldura">
+                <header class="cabecalho" data-n="3">
+                    <div>
+                        <p class="objeto"><span class="o-n">3</span><span class="o-t">de 5</span></p>
+                        <h2 class="titulo" data-palavras>Coloque as vistas no Blender</h2>
+                    </div>
+                </header>
+                <div class="dupla">
+                    <div class="bp-real">
+                        <ol class="passos passos-curtos">
+                            <li>Abra o Blender (em português, como no <a href="../laboratorio-blueprints/#passo0">Passo 0</a>) e salve <b>logo na pasta</b>: <kbd>Ctrl</kbd>+<kbd>S</kbd> → <code>seunome_objeto.blend</code>.</li>
+                            <li><kbd>Num 1</kbd> → <kbd>Shift</kbd>+<kbd>A</kbd> → <span class="ui">Imagem</span> → <span class="ui">Reference...</span> → <code>frente.png</code>.</li>
+                            <li>Repita com <kbd>Num 3</kbd> e <code>lado.png</code>, e com <kbd>Num 7</kbd> e <code>topo.png</code>.</li>
+                            <li>Nas três, em <span class="ui">Tamanho</span>, digite <code>190 cm</code> (1 quadrado da folha = 10 cm). Não mexa em <span class="ui">Deslocamento</span>.</li>
+                        </ol>
+                        <p class="bp-link">Travar a seleção e deixar transparente: <a href="../laboratorio-blueprints/#inserir">laboratório de blueprints</a>.</p>
+                    </div>
+                    <figure class="ferr-fig estreita"><img src="../blender/renders/painel-vazio.webp?v=1" alt="Painel Vazio da imagem: Tamanho 5 m, Deslocamento -0.50" loading="lazy"><figcaption>Painel <span class="ui">Vazio</span> da imagem: troque só o <span class="ui">Tamanho</span>.</figcaption></figure>
+                </div>
+            </div>
+        </section>
+
+        <div class="divisor" data-para="#modelar" data-n="4" data-nome="Modelar" aria-hidden="true"></div>
+
+        <!-- ============ 4 · MODELAR ============ -->
+        <section id="modelar" class="secao modulo" data-cena>
+            <div class="moldura">
+                <header class="cabecalho" data-n="4">
+                    <div>
+                        <p class="objeto"><span class="o-n">4</span><span class="o-t">de 5</span></p>
+                        <h2 class="titulo" data-palavras>Modele a geometria</h2>
+                    </div>
+                </header>
+                <div class="dupla">
+                    <div class="bp-real">
+                        <ol class="passos passos-curtos">
+                            <li>Comece por um bloco: largura em <kbd>Num 1</kbd>, profundidade em <kbd>Num 3</kbd>, confira em <kbd>Num 7</kbd>.</li>
+                            <li>Use modificadores quando ajudarem: <a href="../blender/#mod-espelhar">Espelhar</a>, <a href="../blender/#mod-subdivisao">Subdivisão</a>, <a href="../blender/#mod-solidificar">Solidificar</a>.</li>
+                            <li>No fim, aplique a escala (<kbd>Ctrl</kbd>+<kbd>A</kbd> → <span class="ui">Escala</span>) e salve (<kbd>Ctrl</kbd>+<kbd>S</kbd>).</li>
+                        </ol>
+                        <p class="aviso aviso-fora"><b>Não entram:</b> material, luz e render. Só a geometria.</p>
+                        <p class="bp-link">Passo a passo: <a href="../laboratorio-blueprints/#modelar">a casinha no laboratório</a> · <a href="../blender/#m5">Modo de edição</a>.</p>
+                    </div>
+                    <figure class="ferr-fig estreita"><img src="../blender/renders/blueprint-frente.webp?v=1" alt="Vista Front Orthographic com o blueprint frontal da casinha atrás da malha" loading="lazy"><figcaption>Em <kbd>Num 1</kbd>: o desenho atrás e o modelo por cima.</figcaption></figure>
+                </div>
+            </div>
+        </section>
+
+        <div class="divisor" data-para="#enviar" data-n="5" data-nome="Enviar" aria-hidden="true"></div>
+
+        <!-- ============ 5 · ENVIAR ============ -->
+        <section id="enviar" class="secao modulo" data-cena>
+            <div class="moldura">
+                <header class="cabecalho" data-n="5">
+                    <div>
+                        <p class="objeto"><span class="o-n">5</span><span class="o-t">de 5</span></p>
+                        <h2 class="titulo" data-palavras>Confira e envie</h2>
+                    </div>
+                </header>
+                <div class="entrega">
+                    <div>
+                        <div class="entrega-pasta" aria-label="A pasta pronta: seunome_objeto com folha.jpg, frente.png, lado.png, topo.png e seunome_objeto.blend, compactada em seunome_objeto.zip">
+                            <span class="ep-zip">seunome_objeto.zip</span>
+                            <span>└─ seunome_objeto/</span>
+                            <span>&nbsp;&nbsp;&nbsp;├─ folha.jpg</span>
+                            <span>&nbsp;&nbsp;&nbsp;├─ frente.png</span>
+                            <span>&nbsp;&nbsp;&nbsp;├─ lado.png</span>
+                            <span>&nbsp;&nbsp;&nbsp;├─ topo.png</span>
+                            <span>&nbsp;&nbsp;&nbsp;└─ seunome_objeto.blend</span>
+                        </div>
+                        <p class="bp-dica">Compacte a pasta em <code>.zip</code> e envie na tarefa da sala virtual.</p>
+                    </div>
+                    <div class="bp-check" id="bp-check" data-chave="cg:04-laboratorio-vistas-ao-modelo-3d:checklist">
+                        <div class="bp-check-topo"><b id="bp-check-cont">0 de 0</b><span class="bp-check-barra"><span id="bp-check-barra"></span></span><button type="button" id="bp-check-zerar" class="concluir">Recomeçar</button></div>
+                        <label><input type="checkbox" value="vistas"> Três vistas desenhadas por mim, com o meio no cruzamento</label>
+                        <label><input type="checkbox" value="escala"> Nome e objeto no carimbo</label>
+                        <label><input type="checkbox" value="recorte"> As três vistas recortadas, na pasta</label>
+                        <label><input type="checkbox" value="pasta"> <code>.blend</code> salvo na mesma pasta</label>
+                        <label><input type="checkbox" value="tamanho"> As três vistas com <span class="ui">Tamanho</span> <code>190 cm</code></label>
+                        <label><input type="checkbox" value="encaixe"> Modelo conferido em <kbd>Num 1</kbd>, <kbd>Num 3</kbd> e <kbd>Num 7</kbd></label>
+                        <label><input type="checkbox" value="escala-ap"> Escala aplicada e arquivo salvo</label>
+                        <label><input type="checkbox" value="zip"> Pasta compactada e enviada</label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="divisor" data-para="#criterios" data-n="6" data-nome="Critérios" aria-hidden="true"></div>
+
+        <!-- ============ CRITÉRIOS ============ -->
+        <section id="criterios" class="secao modulo" data-cena>
+            <div class="moldura">
+                <header class="cabecalho" data-n="6">
+                    <div>
+                        <p class="objeto"><span class="o-n">nota</span><span class="o-t">10 pontos</span></p>
+                        <h2 class="titulo" data-palavras>Como será avaliado</h2>
+                    </div>
+                </header>
+
+                <!-- COMO EDITAR: troque os pesos em <b class="rb-peso"> e os textos de cada critério -->
+                <div class="rubrica">
+                    <article>
+                        <header><h3>Vistas desenhadas</h3><b class="rb-peso">3,0</b></header>
+                        <p class="rb-arq"><code>folha.jpg</code> · <code>frente.png</code>…</p>
+                        <p>Meio no cruzamento, mesma escala e medidas que batem de um quadro ao outro. Objeto com a complexidade pedida.</p>
+                    </article>
+                    <article>
+                        <header><h3>Fidelidade às vistas</h3><b class="rb-peso">4,0</b></header>
+                        <p class="rb-arq"><code>.blend</code></p>
+                        <p>Abre com as vistas no lugar, e a geometria encaixa nelas em <kbd>Num 1</kbd>, <kbd>Num 3</kbd> e <kbd>Num 7</kbd>.</p>
+                    </article>
+                    <article>
+                        <header><h3>Construção da geometria</h3><b class="rb-peso">3,0</b></header>
+                        <p class="rb-arq"><code>.blend</code></p>
+                        <p>Modelada em etapas, com modificador onde ajuda, escala aplicada e sem faces soltas ou sobrepostas.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- trilho de etapas: fixo à esquerda (no celular, embaixo) e marca a etapa da tela -->
+    <nav class="etapas-nav" id="etapas-nav" aria-label="Ir para a etapa">
+        <a href="#desenhar"><b>1</b><span>Desenhar</span></a>
+        <a href="#recortar"><b>2</b><span>Recortar</span></a>
+        <a href="#blender"><b>3</b><span>Blender</span></a>
+        <a href="#modelar"><b>4</b><span>Modelar</span></a>
+        <a href="#enviar"><b>5</b><span>Enviar</span></a>
+        <a href="#criterios"><b>✓</b><span>Critérios</span></a>
+    </nav>
+
+    <!-- RODAPÉ: igual em todas as páginas; nas subpáginas os links começam com ../ -->
+    <footer class="rodape">
+        <div class="moldura">
+            <div class="rodape-grade">
+                <div>
+                    <h4>Computação Gráfica · IFPA</h4>
+                    <p>Portal da disciplina de Computação Gráfica, com o Prof.&nbsp;Me.&nbsp;Ábner&nbsp;Lucas, no IFPA Campus Breves.</p>
+                </div>
+                <div>
+                    <h4>Portal</h4>
+                    <ul>
+                        <li><a href="../">Início</a></li>
+                        <li><a href="../#avisos">Avisos</a></li>
+                        <li><a href="../#projetos">Projetos</a></li>
+                        <li><a href="../#laboratorio">Laboratório</a></li>
+                        <li><a href="../disciplina/">Plano da disciplina</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Projetos</h4>
+                    <ul>
+                        <li><a href="../01-pagina-com-3d/">Página com 3D</a></li>
+                        <li><a href="../02-atividade-site-com-modelos-3d/">Mundo 3D (atividade avaliativa)</a></li>
+                        <li><a href="../laboratorio-blueprints/">Laboratório de blueprints</a></li>
+                        <li><a href="../blender/">Tutorial completo de Blender 5.2</a></li>
+                        <li><a href="https://geo3d-lab-interativo.vercel.app/" target="_blank" rel="noopener noreferrer">Geo3D Lab ↗<span class="sr-only"> (nova aba)</span></a></li>
+                        <li><a href="https://github.com/abner-lucas/computacao-grafica" target="_blank" rel="noopener noreferrer">Repositório no GitHub ↗<span class="sr-only"> (nova aba)</span></a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="rodape-base">
+                <span>Computação Gráfica · IFPA Campus Breves</span>
+                <a href="#conteudo">↑ voltar ao topo</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../logica.js?v=2026.12.04h"></script>
+    <script src="recortar.js?v=2026.12.04i"></script>
+    <script src="etapas.js?v=2026.12.04e"></script>
+    <script src="../script.js?v=2026.11.27v"></script>
+    <script src="../laboratorio-blueprints/lab.js?v=2026.12.03a"></script>
+    </body>
+</html>
