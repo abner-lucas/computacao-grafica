@@ -1,4 +1,4 @@
-# Gera a folha de vistas da atividade "Do blueprint ao render" (A4 paisagem, 200 dpi), em .png e .pdf.
+# Gera a folha de vistas da atividade "Das vistas ao modelo 3D" (A4 paisagem, 200 dpi), em .png e .pdf.
 # Medidas em mm. Se mudar o desenho, mude também FOLHA em atividade-blueprint-render/recortar.js.
 #   - três quadros iguais de 90 mm (18 quadrados de 5 mm): Topo em cima da Frente, Lado à direita
 #   - cruzamento vermelho no meio de cada quadro = origem do Blender; as linhas atravessam os quadros
@@ -66,7 +66,7 @@ for (x, y) in MARCAS:
 # carimbo
 X = 212
 d.text((px(X), px(16)), 'FOLHA DE VISTAS', font=F(5.2, True), fill=TINTA)
-d.text((px(X), px(23)), 'Do blueprint ao render', font=F(3.4), fill=TINTA)
+d.text((px(X), px(23)), 'Das vistas ao modelo 3D', font=F(3.4), fill=TINTA)
 campos = ['Nome', 'Objeto', 'Maior medida do objeto:            cm', '1 quadrado =            cm', 'Tamanho no Blender = 18 ×          =            cm']
 y = 36
 for c in campos:

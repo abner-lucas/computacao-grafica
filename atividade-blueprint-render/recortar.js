@@ -70,10 +70,26 @@
         im.src = url;
     }
 
+    // o toque raramente cai no meio exato da bolinha (no celular ela tem poucos pixels):
+    // puxa o ponto para o centro da mancha escura em volta, duas vezes para centralizar
+    function grudar([x, y]) {
+        const { width: W, height: H, data } = fonte, R = Math.round(0.02 * Math.max(W, H));
+        for (let passo = 0; passo < 2; passo++) {
+            let sx = 0, sy = 0, n = 0;
+            for (let j = Math.max(0, (y | 0) - R); j < Math.min(H, (y | 0) + R); j++) for (let i = Math.max(0, (x | 0) - R); i < Math.min(W, (x | 0) + R); i++) {
+                const k = (j * W + i) * 4;
+                if (data[k] + data[k + 1] + data[k + 2] < 150 && (i - x) ** 2 + (j - y) ** 2 < R * R) { sx += i; sy += j; n++; }
+            }
+            if (n < 20) break; // sem bolinha por perto: fica onde clicou
+            x = sx / n; y = sy / n;
+        }
+        return [x, y];
+    }
+
     tela.addEventListener('click', (e) => {
         if (!img || cliques.length >= 4) return;
         const r = tela.getBoundingClientRect();
-        cliques.push([(e.clientX - r.left) * tela.width / r.width, (e.clientY - r.top) * tela.height / r.height]);
+        cliques.push(grudar([(e.clientX - r.left) * tela.width / r.width, (e.clientY - r.top) * tela.height / r.height]));
         desenharFoto();
         if (cliques.length < 4) msg.innerHTML = `Bolinha ${cliques.length} de 4 marcada.`;
         else recortar();
@@ -105,6 +121,6 @@
     $('input[type="file"]', raiz).addEventListener('change', (e) => { if (e.target.files[0]) abrir(e.target.files[0]); });
     $('[data-acao="refazer"]', raiz).addEventListener('click', () => { cliques = []; res.hidden = true; desenharFoto(); if (img) msg.innerHTML = 'Clique no meio das <b>4 bolinhas pretas</b>, em qualquer ordem.'; });
     $('[data-acao="exemplo"]', raiz).addEventListener('click', () => {
-        fetch('folha_vistas.png?v=1').then((r) => r.blob()).then((b) => abrir(new File([b], 'folha_vistas.png')));
+        fetch('folha_vistas.png?v=2').then((r) => r.blob()).then((b) => abrir(new File([b], 'folha_vistas.png')));
     });
 })();

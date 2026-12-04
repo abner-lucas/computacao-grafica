@@ -25,8 +25,8 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Instrument+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=2026.12.03c">
+    <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500..900&family=Geologica:wght@300..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2026.12.04b">
 
     <!-- Three.js para a cena da abertura (carregado só por abertura3d.js) -->
     <script type="importmap">
@@ -164,7 +164,7 @@
             <div class="moldura">
                 <header class="cabecalho" data-n="01">
                     <div>
-                        <p class="objeto"><span>Cena › <b>obj.01</b> · mural</span></p>
+                        <p class="objeto"><span class="o-n">01</span><span class="o-t">mural</span></p>
                         <h2 class="titulo" data-palavras>Avisos</h2>
                     </div>
                     <p class="cabecalho-desc">Destaques, orientações e recursos ativos da disciplina, organizados por categoria para consulta a qualquer momento.</p>
@@ -220,7 +220,7 @@
             <div class="moldura">
                 <header class="cabecalho" data-n="02">
                     <div>
-                        <p class="objeto"><span>Cena › <b>obj.02</b> · projetos</span></p>
+                        <p class="objeto"><span class="o-n">02</span><span class="o-t">projetos</span></p>
                         <h2 class="titulo" data-palavras>Projetos e atividades</h2>
                     </div>
                     <p class="cabecalho-desc">Da modelagem com formas básicas ao site da dupla publicado na internet, passando pela primeira cena 3D no navegador.</p>
@@ -234,12 +234,12 @@
                 <div class="projetos" data-cascata>
                     <!-- EM AGUARDE: o card aparece, mas sem link. Para liberar: tire a classe vp-aguardando,
                          troque o <p class="vp-aguarde"> pelos botões (href="atividade-blueprint-render/") e tire o noindex da página. -->
-                    <article class="vp vp-destaque vp-aguardando" aria-label="Atividade avaliativa Do seu blueprint ao render, ainda não liberada">
-                        <div class="vp-barra"><b>atividade avaliativa</b><span>Do blueprint ao render</span><span>Blender</span></div>
-                        <div class="vp-tela"><img class="vp-img" src="atividade-blueprint-render/folha_vistas.png?v=1" alt="" loading="lazy"></div>
+                    <article class="vp vp-destaque vp-aguardando" aria-label="Atividade avaliativa Das suas vistas ao modelo 3D, ainda não liberada">
+                        <div class="vp-barra"><b>atividade avaliativa</b><span>Das vistas ao modelo 3D</span><span>Blender</span></div>
+                        <div class="vp-tela"><canvas data-malha="vistas" aria-hidden="true"></canvas></div>
                         <div class="vp-corpo">
-                            <h3>Do seu blueprint ao render</h3>
-                            <p>Desenhe as três vistas de um objeto, modele no Blender a partir delas e entregue o render e o <code>.glb</code>.</p>
+                            <h3>Das suas vistas ao modelo 3D</h3>
+                            <p>Desenhe as três vistas de um objeto e construa a geometria dele no Blender usando os seus desenhos como referência.</p>
                             <p class="vp-aguarde"><b>Aguarde</b> a atividade será liberada em breve</p>
                         </div>
                     </article>
@@ -301,7 +301,7 @@
 
                     <article class="vp">
                         <div class="vp-barra"><b>laboratório</b><span>blueprints no Blender</span><span>vistas ortográficas</span></div>
-                        <div class="vp-tela"><img class="vp-img" src="laboratorio-blueprints/kit/vista_frontal.png?v=1" alt="" loading="lazy"></div>
+                        <div class="vp-tela"><canvas data-malha="casinha" aria-hidden="true"></canvas></div>
                         <div class="vp-corpo">
                             <h3>Laboratório de blueprints</h3>
                             <p>Vistas Frente, Lado e Topo como mapa da modelagem: kit real para baixar, a casinha de passarinho modelada passo a passo e um conferidor para as vistas que você mesmo desenhar.</p>
@@ -333,7 +333,7 @@
             <div class="palco">
                 <header class="cabecalho" data-n="03">
                     <div>
-                        <p class="objeto"><span>Cena › <b>obj.03</b> · laboratório</span></p>
+                        <p class="objeto"><span class="o-n">03</span><span class="o-t">laboratório</span></p>
                         <h2 class="titulo" data-palavras>Laboratório de renderização</h2>
                     </div>
                     <p class="cabecalho-desc">Seis experiências da disciplina, do pixel à luz, calculadas aqui mesmo no navegador. Mexa, observe e leia o console.</p>
@@ -491,7 +491,7 @@
             <div class="moldura">
                 <header class="cabecalho" data-n="04">
                     <div>
-                        <p class="objeto"><span>Cena › <b>obj.04</b> · ferramentas</span></p>
+                        <p class="objeto"><span class="o-n">04</span><span class="o-t">ferramentas</span></p>
                         <h2 class="titulo" data-palavras>Ferramentas das aulas</h2>
                     </div>
                     <p class="cabecalho-desc">Tudo gratuito. É o que usamos para tratar imagens, modelar, programar, testar e publicar.</p>
@@ -522,7 +522,7 @@
             <div class="moldura">
                 <header class="cabecalho" data-n="05">
                     <div>
-                        <p class="objeto"><span>Cena › <b>obj.05</b> · mapa</span></p>
+                        <p class="objeto"><span class="o-n">05</span><span class="o-t">mapa</span></p>
                         <h2 class="titulo" data-palavras>Do pixel à cena</h2>
                     </div>
                     <p class="cabecalho-desc">O que a disciplina estuda, do menor pedaço de uma imagem até uma cena 3D na web. Cada etapa leva a uma bancada ou a um projeto. A ementa e a bibliografia ficam no <a href="disciplina/">plano da disciplina</a>.</p>
@@ -628,7 +628,7 @@
 
     <script src="logica.js?v=2026.11.27x"></script>
     <script src="script.js?v=2026.11.27x"></script>
-    <script src="lab.js?v=2026.11.27y"></script>
+    <script src="lab.js?v=2026.12.04a"></script>
     <script type="module" src="abertura3d.js?v=2026.11.27x"></script>
 </body>
 </html>
