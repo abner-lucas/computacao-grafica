@@ -4,25 +4,34 @@
  * descobre qual canto é o de cima pelo pontinho de orientação, acha sozinha as 4 bolinhas menores das
  * bordas e endireita a foto com as 8 marcas. Cada quadro vira uma imagem quadrada de 1000 px com o
  * cruzamento vermelho no centro, que é a origem quando a imagem entra no Blender. As imagens não saem do navegador.
+ * Reconhece a folha nova (quadros de 100 mm) e a antiga (95 mm) pela moldura dos quadros, e trata o recorte:
+ * tira a sombra e a cor da luz (o papel vira branco) e escurece um pouco os traços.
  */
 (function () {
     'use strict';
     const CG = window.CG, $ = (s, el = document) => el.querySelector(s);
-    // mesmas medidas (mm) de ferramentas/folha-vistas-atividade.py
-    const FOLHA = {
-        dpi: 200, lado: 100,
+    // mesmas medidas (mm) de ferramentas/folha-vistas-atividade.py; a antiga continua aceita para quem já imprimiu
+    const FOLHAS = [{
+        tamanho: '200 cm', lado: 100,
         cantos: [[8, 8], [289, 8], [289, 202], [8, 202]],                    // bolinhas grandes, na ordem SE, SD, ID, IE
         bordas: [[8, 105], [289, 105], [140, 8], [247, 202]],                // bolinhas pequenas
         orienta: [8, 18.5],                                                  // pontinho abaixo do canto superior esquerdo
         quadros: { topo: [14, 4.5], frente: [14, 105.5], lado: [115, 105.5] },
-    };
+    }, {
+        antiga: true, tamanho: '190 cm', lado: 95,
+        cantos: [[8.5, 8.5], [288.5, 8.5], [288.5, 201.5], [8.5, 201.5]],
+        bordas: [[8.5, 105], [288.5, 105], [136, 8.5], [247, 201.5]],
+        orienta: [8.5, 19],
+        quadros: { topo: [14.5, 8.5], frente: [14.5, 106.5], lado: [112.5, 106.5] },
+    }];
+    const DPI = 200;
     const SAIDA = 1000;
 
     const raiz = $('#recortador');
     if (!raiz) return;
     const tela = $('.rc-foto canvas', raiz), ctx = tela.getContext('2d');
     const msg = $('.rc-msg', raiz), res = $('.rc-resultado', raiz);
-    let img = null, fonte = null, lum = null, cliques = [];
+    let img = null, fonte = null, lum = null, cliques = [], digital = 0;
     const PEDIDO = 'Clique nas <b>4 bolinhas pretas grandes dos cantos da folha</b> (por fora dos quadros), em qualquer ordem.';
 
     function desenharFoto() {
@@ -50,12 +59,10 @@
             lum = new Float32Array(c.width * c.height);
             for (let i = 0, d = fonte.data; i < lum.length; i++) lum[i] = 0.3 * d[i * 4] + 0.59 * d[i * 4 + 1] + 0.11 * d[i * 4 + 2];
             URL.revokeObjectURL(url);
-            raiz.classList.add('com-foto'); res.hidden = true; cliques = [];
+            raiz.classList.add('com-foto'); res.hidden = true; cliques = []; digital = 0;
             // arquivo digital feito na própria folha (mesmo tamanho em px): as bolinhas já estão no lugar
-            const px = FOLHA.dpi / 25.4 * k;
             if (Math.abs(im.width - 2339) <= 2 && Math.abs(im.height - 1654) <= 2) {
-                cliques = FOLHA.cantos.map(([x, y]) => [x * px, y * px]);
-                desenharFoto(); recortar(); return;
+                digital = DPI / 25.4 * k; recortar(); return;
             }
             desenharFoto();
             msg.innerHTML = PEDIDO;
@@ -103,24 +110,29 @@
         else recortar();
     });
 
-    // Ajuste das 4 bolinhas grandes: tenta as 4 rotações e fica com a que põe o pontinho de orientação no
-    // escuro; depois acha as bolinhas das bordas e refaz o ajuste com todas as marcas encontradas.
-    function ajustar() {
-        const ordem = CG.ordenarCantos(cliques);
+    // Ajuste das 4 bolinhas grandes: tenta as 4 rotações, normais e espelhadas (foto de câmera frontal ou
+    // imagem invertida). O pontinho de orientação diz qual canto é o de cima; as bolinhas das bordas de cima e
+    // de baixo não ficam no meio, então só aparecem no lugar certo quando o espelhamento também está certo.
+    // Depois refaz o ajuste com todas as marcas encontradas.
+    const pxmmDe = (H) => Math.hypot(...[0, 1].map((k) => CG.aplicarHomografia(H, [20, 105])[k] - CG.aplicarHomografia(H, [10, 105])[k])) / 10;
+    function ajustar(FOLHA, cl) {
+        const ordem = CG.ordenarCantos(cl);
         let melhor = null;
-        for (let r = 0; r < 4; r++) {
-            const foto = ordem.map((_, i) => ordem[(i + r) % 4]);
+        for (const base of [ordem, [ordem[0], ordem[3], ordem[2], ordem[1]]]) for (let r = 0; r < 4; r++) {
+            const foto = base.map((_, i) => base[(i + r) % 4]);
             let H; try { H = CG.homografia(FOLHA.cantos, foto); } catch (e) { continue; }
             // o pontinho e os lugares equivalentes nos outros 3 cantos: só o certo é escuro
             const [ox, oy] = FOLHA.orienta, eq = [[ox, oy], [297 - ox, oy], [297 - ox, 210 - oy], [ox, 210 - oy]];
-            const nota = Math.min(...eq.slice(1).map((p) => escuro(CG.aplicarHomografia(H, p)))) - escuro(CG.aplicarHomografia(H, eq[0]));
+            let nota = Math.min(...eq.slice(1).map((p) => escuro(CG.aplicarHomografia(H, p)))) - escuro(CG.aplicarHomografia(H, eq[0]));
+            const pxmm = pxmmDe(H);
+            nota += 80 * FOLHA.bordas.filter((m) => grudar(CG.aplicarHomografia(H, m), 4 * pxmm)).length;
             if (!melhor || nota > melhor.nota) melhor = { nota, H, foto };
         }
         if (!melhor) return null;
         let { H } = melhor, achadas = 0;
         for (let volta = 0; volta < 2; volta++) {
             const de = [...FOLHA.cantos], para = [...melhor.foto];
-            const pxmm = Math.hypot(...[0, 1].map((k) => CG.aplicarHomografia(H, [20, 105])[k] - CG.aplicarHomografia(H, [10, 105])[k])) / 10;
+            const pxmm = pxmmDe(H);
             achadas = 0;
             for (const m of FOLHA.bordas) {
                 const p = grudar(CG.aplicarHomografia(H, m), 4 * pxmm);
@@ -131,32 +143,88 @@
         return { H, achadas };
     }
 
+    // Quanto a moldura escura dos quadros aparece onde esta folha diz que ela está (maior = encaixe melhor).
+    function notaMolduras(FOLHA, H) {
+        let soma = 0, n = 0;
+        const em = (x, y) => escuro(CG.aplicarHomografia(H, [x, y]));
+        for (const [qx, qy] of Object.values(FOLHA.quadros)) {
+            const L = FOLHA.lado;
+            for (let t = 0.1; t < 0.95; t += 0.05) {
+                const a = qx + t * L, b = qy + t * L;
+                for (const [x, y, dx, dy] of [[a, qy, 0, 1], [a, qy + L, 0, 1], [qx, b, 1, 0], [qx + L, b, 1, 0]]) {
+                    soma += (em(x - 1.5 * dx, y - 1.5 * dy) + em(x + 1.5 * dx, y + 1.5 * dy)) / 2 - em(x, y); n++;
+                }
+            }
+        }
+        return soma / n;
+    }
+
+    // Tira sombra e cor da luz: cada canal é dividido pelo "papel" da vizinhança (o tom claro de blocos de
+    // 40 px, interpolado), então o papel vira branco e o traço mantém a cor. Depois escurece os meios-tons.
+    function tratar(o) {
+        const B = 40, nb = SAIDA / B, papel = [0, 1, 2].map(() => new Float32Array(nb * nb));
+        const amostra = new Uint8Array(B * B);
+        for (let by = 0; by < nb; by++) for (let bx = 0; bx < nb; bx++) for (let ch = 0; ch < 3; ch++) {
+            let k = 0;
+            for (let j = 0; j < B; j++) for (let i = 0; i < B; i++) amostra[k++] = o[((by * B + j) * SAIDA + bx * B + i) * 4 + ch];
+            amostra.sort();
+            papel[ch][by * nb + bx] = Math.max(40, amostra[Math.floor(amostra.length * 0.9)]);
+        }
+        for (let j = 0; j < SAIDA; j++) {
+            const fy = Math.min(nb - 1, Math.max(0, (j + 0.5) / B - 0.5)), y0 = Math.floor(fy), y1 = Math.min(nb - 1, y0 + 1), ty = fy - y0;
+            for (let i = 0; i < SAIDA; i++) {
+                const fx = Math.min(nb - 1, Math.max(0, (i + 0.5) / B - 0.5)), x0 = Math.floor(fx), x1 = Math.min(nb - 1, x0 + 1), tx = fx - x0;
+                const t = (j * SAIDA + i) * 4;
+                for (let ch = 0; ch < 3; ch++) {
+                    const P = papel[ch];
+                    const bg = (P[y0 * nb + x0] * (1 - tx) + P[y0 * nb + x1] * tx) * (1 - ty) + (P[y1 * nb + x0] * (1 - tx) + P[y1 * nb + x1] * tx) * ty;
+                    const v = Math.min(1, o[t + ch] / bg);
+                    o[t + ch] = v > 0.97 ? 255 : Math.round(255 * v ** 1.6);   // papel limpo, traço mais firme
+                }
+            }
+        }
+    }
+
     function recortar() {
-        const aj = ajustar();
+        let aj = null;
+        for (const F of FOLHAS) {
+            const cl = digital ? F.cantos.map(([x, y]) => [x * digital, y * digital]) : cliques;
+            const a = ajustar(F, cl);
+            if (!a) continue;
+            a.nota = notaMolduras(F, a.H); a.F = F; a.cl = cl;
+            if (!aj || a.nota > aj.nota) aj = a;
+        }
         if (!aj) { msg.textContent = 'Os cliques ficaram alinhados. Clique em Refazer e marque as 4 bolinhas grandes dos cantos.'; return; }
-        const H = aj.H;
+        if (digital) { cliques = aj.cl; desenharFoto(); }
+        const H = aj.H, FOLHA = aj.F;
         const { width: W, height: Hh, data } = fonte;
         for (const [nome, [qx, qy]] of Object.entries(FOLHA.quadros)) {
             const c = $(`canvas[data-vista="${nome}"]`, res);
             c.width = c.height = SAIDA;
             const out = c.getContext('2d').createImageData(SAIDA, SAIDA), o = out.data, passo = FOLHA.lado / SAIDA;
             for (let j = 0; j < SAIDA; j++) for (let i = 0; i < SAIDA; i++) {
+                // bilinear: o recorte fica liso mesmo quando a foto é menor que 1000 px no quadro
                 const [x, y] = CG.aplicarHomografia(H, [qx + (i + 0.5) * passo, qy + (j + 0.5) * passo]);
-                const sx = Math.min(W - 1, Math.max(0, x | 0)), sy = Math.min(Hh - 1, Math.max(0, y | 0));
-                const s = (sy * W + sx) * 4, t = (j * SAIDA + i) * 4;
-                o[t] = data[s]; o[t + 1] = data[s + 1]; o[t + 2] = data[s + 2]; o[t + 3] = 255;
+                const cx = Math.min(W - 1.001, Math.max(0, x - 0.5)), cy = Math.min(Hh - 1.001, Math.max(0, y - 0.5));
+                const x0 = cx | 0, y0 = cy | 0, tx = cx - x0, ty = cy - y0, t = (j * SAIDA + i) * 4;
+                const a = (y0 * W + x0) * 4, b = a + 4, c2 = a + W * 4, d = c2 + 4;
+                for (let ch = 0; ch < 3; ch++)
+                    o[t + ch] = (data[a + ch] * (1 - tx) + data[b + ch] * tx) * (1 - ty) + (data[c2 + ch] * (1 - tx) + data[d + ch] * tx) * ty;
+                o[t + 3] = 255;
             }
+            if (!digital) tratar(o);
             c.getContext('2d').putImageData(out, 0, 0);
             const a = $(`a[data-baixar="${nome}"]`, res);
             c.toBlob((b) => { if (a.href) URL.revokeObjectURL(a.href); a.href = URL.createObjectURL(b); }, 'image/png');
         }
         res.hidden = false;
-        msg.innerHTML = `Pronto (${4 + aj.achadas} de 8 marcas usadas). Confira se o <b>cruzamento vermelho</b> ficou no meio de cada vista e baixe as três.`;
+        msg.innerHTML = `Pronto (${4 + aj.achadas} de 8 marcas usadas). Confira se o <b>cruzamento vermelho</b> ficou no meio de cada vista e baixe as três.`
+            + (FOLHA.antiga ? ` Esta é a folha antiga: no Blender, use <b>Tamanho ${FOLHA.tamanho}</b> nas três vistas.` : '');
     }
 
     $('input[type="file"]', raiz).addEventListener('change', (e) => { if (e.target.files[0]) abrir(e.target.files[0]); });
-    $('[data-acao="refazer"]', raiz).addEventListener('click', () => { cliques = []; res.hidden = true; desenharFoto(); if (img) msg.innerHTML = PEDIDO; });
+    $('[data-acao="refazer"]', raiz).addEventListener('click', () => { cliques = []; digital = 0; res.hidden = true; desenharFoto(); if (img) msg.innerHTML = PEDIDO; });
     $('[data-acao="exemplo"]', raiz).addEventListener('click', () => {
-        fetch('folha_vistas_exemplo.png?v=4').then((r) => r.blob()).then((b) => abrir(new File([b], 'folha_vistas_exemplo.png')));
+        fetch('folha_vistas_exemplo.png?v=5').then((r) => r.blob()).then((b) => abrir(new File([b], 'folha_vistas_exemplo.png')));
     });
 })();
