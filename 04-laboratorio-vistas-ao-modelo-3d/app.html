@@ -28,7 +28,7 @@ d.classList.add('js');
 <link rel="stylesheet" href="../style.css?v=2026.12.04e">
 <link rel="stylesheet" href="../blender/tutorial.css?v=2026.12.04b">
 <link rel="stylesheet" href="../laboratorio-blueprints/lab.css?v=2026.12.04a">
-<link rel="stylesheet" href="atividade.css?v=2026.12.04m">
+<link rel="stylesheet" href="atividade.css?v=2026.12.04n">
 </head>
 <body>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -193,11 +193,12 @@ d.classList.add('js');
                     </div>
                     <div class="app-passo">
                         <ol class="passos passos-curtos" start="5">
-                            <li>A imagem entra como um quadro na cena, com o <b>cruzamento vermelho na origem</b>. Para ver de frente, <b>deslize o dedo de lado</b> na tela: a câmera ortogonal gira de 90° em 90°.</li>
+                            <li>A imagem entra como um quadro na cena, com o <b>cruzamento vermelho na origem</b>. Para ver de frente, <b>deslize o dedo de lado</b> na tela: a câmera ortogonal gira de 90° em 90°. Para olhar em volta livremente, troque em <span class="ui">Ferramentas</span> › <span class="ui">Câmera perspectiva</span> e arraste o dedo; a pinça (ou a roda do mouse, num emulador) aproxima e afasta.</li>
                             <li>Gire até a vista do lado e adicione <code>lado.png</code>; gire até ver de cima e adicione <code>topo.png</code>. <b>Não mexa no zoom entre uma imagem e outra</b>, só deslize: o app ajusta o tamanho da imagem ao zoom da tela, e as três precisam entrar do mesmo tamanho. Mexeu no zoom? Desfaça (seta circular) e adicione de novo.</li>
                             <li>Confira cada vista: as bordas dos três quadros têm que coincidir, e o nome do quadro (<code>FRENTE (Num 1)</code>, <code>LADO DIREITO (Num 3)</code>, <code>TOPO (Num 7)</code>) aparece legível no canto de baixo. Se aparecer só o contorno do quadro, você está vendo por trás: deslize mais duas vezes.</li>
+                            <li><b>Afaste as três imagens do centro.</b> O app coloca todas na origem, cruzando bem onde o modelo vai ficar. Toque na borda de uma imagem (o contorno fica verde) e arraste para longe: a <code>frente.png</code> para trás do modelo, a <code>lado.png</code> para o lado oposto ao que você olha, e a <code>topo.png</code> para baixo. O painel do alto mostra o eixo que está mudando (em verde) e quanto andou. Afaste até a imagem sair de dentro do contorno do objeto, <b>o mesmo valor nas três</b>; para acertar o número, toque nele e digite.</li>
                         </ol>
-                        <div class="telas"><figure class="tela-app"><img src="app-telas/referencia-3d.webp?v=1" alt="A vista de frente do pote como um quadro em pé na cena, atrás do cubo" loading="lazy"><figcaption>A imagem na cena.</figcaption></figure><figure class="tela-app"><img src="app-telas/referencia-frente.webp?v=1" alt="Câmera ortogonal de frente: o desenho da frente do pote reto na tela, com o cubo por cima" loading="lazy"><figcaption>Na <span class="ui">Câmera ortogonal</span>, de frente.</figcaption></figure></div>
+                        <div class="telas"><figure class="tela-app"><img src="app-telas/referencia-3d.webp?v=1" alt="A vista de frente do pote como um quadro em pé na cena, atrás do cubo" loading="lazy"><figcaption>A imagem na cena.</figcaption></figure><figure class="tela-app"><img src="app-telas/referencia-frente.webp?v=1" alt="Câmera ortogonal de frente: o desenho da frente do pote reto na tela, com o cubo por cima" loading="lazy"><figcaption>Na <span class="ui">Câmera ortogonal</span>, de frente.</figcaption></figure><figure class="tela-app"><img src="app-telas/perspectiva.webp?v=1" alt="Câmera perspectiva: as imagens da frente e do lado cruzadas no centro da cena" loading="lazy"><figcaption>Em perspectiva: as imagens entram cruzadas no centro.</figcaption></figure><figure class="tela-app"><img src="app-telas/afastar.webp?v=1" alt="Imagem do lado selecionada sendo arrastada para a direita; o painel mostra X 1.11 em verde" loading="lazy"><figcaption>Arrastando a imagem: o eixo em verde mostra quanto andou.</figcaption></figure></div>
                     </div>
                 </div>
             </div>
@@ -218,7 +219,7 @@ d.classList.add('js');
                     <div class="app-passo">
                         <ol class="passos passos-curtos">
                             <li>Toque em <span class="ui">Biblioteca</span> › <span class="ui">Formas básicas</span> e escolha a peça: cubo, plano, esfera, cilindro, cone, pirâmide, tubo ou toro. No exemplo do pote: um cilindro para o corpo, outro para a tampa, outro para o pegador e dois cubos para as alças.</li>
-                            <li>Toque numa peça para selecionar: ela fica com o contorno verde. Arraste com um dedo sobre ela para mover.</li>
+                            <li>Toque numa peça para selecionar (toque no vazio ou em <span class="ui">Ferramentas</span> › <span class="ui">Desmarcar</span> para soltar): ela fica com o contorno verde. Arraste com um dedo sobre ela para mover.</li>
                             <li>Para mudar o tamanho, faça a pinça com <b>pelo menos um dedo sobre a peça</b>. Com dois dedos andando juntos na mesma direção, o tamanho muda só naquele eixo.</li>
                         </ol>
                         <div class="telas"><figure class="tela-app"><img src="app-telas/biblioteca.webp?v=1" alt="Biblioteca de modelos: Formas básicas, Personagens, Interiores e outras categorias" loading="lazy"><figcaption><span class="ui">Biblioteca</span>: use só <span class="ui">Formas básicas</span>.</figcaption></figure><figure class="tela-app"><img src="app-telas/formas-basicas.webp?v=1" alt="Formas básicas: cubo, plano, esfera, cilindro, cone, pirâmide, tubo e toro" loading="lazy"><figcaption>As formas básicas.</figcaption></figure></div>

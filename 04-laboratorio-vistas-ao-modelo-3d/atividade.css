@@ -118,7 +118,7 @@
 .app-passos { display: grid; gap: 34px; }
 .app-passo { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 32px; align-items: start; }
 .app-passo > .passos, .app-passo > .lembrete { grid-column: 1; margin: 0; }
-.app-passo > .telas { grid-column: 2; grid-row: 1 / span 2; }
+.app-passo > .telas { grid-column: 2; grid-row: 1 / span 2; max-width: 394px; }
 .telas { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
 .tela-app { margin: 0; width: 190px; }
 .tela-app.larga { width: 270px; }
