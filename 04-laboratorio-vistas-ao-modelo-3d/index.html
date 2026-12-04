@@ -25,10 +25,10 @@ d.classList.add('js');
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500..900&family=Geologica:wght@300..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=2026.12.04e">
+<link rel="stylesheet" href="../style.css?v=2026.12.04f">
 <link rel="stylesheet" href="../blender/tutorial.css?v=2026.12.04b">
 <link rel="stylesheet" href="../laboratorio-blueprints/lab.css?v=2026.12.04a">
-<link rel="stylesheet" href="atividade.css?v=2026.12.04n">
+<link rel="stylesheet" href="atividade.css?v=2026.12.04o">
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
 </script>
@@ -89,7 +89,7 @@ d.classList.add('js');
 
                 <div class="dupla">
                     <ol class="passos passos-curtos">
-                        <li>Baixe a folha e imprima em A4, <b>tamanho real (100%)</b>. No digital, desenhe por cima do <a href="folha_vistas.png" download>.png</a>.</li>
+                        <li>Baixe a folha e imprima em A4, <span class="junto"><b>tamanho real (100%)</b>.</span> No digital, desenhe por cima do <span class="junto"><a href="folha_vistas.png" download>.png</a>.</span></li>
                         <li>Escreva seu nome e o objeto no carimbo.</li>
                         <li>Desenhe cada vista com o <b>meio do objeto no cruzamento vermelho</b>, deixando 1 quadrado livre na borda.</li>
                         <li>Leve as medidas de um quadro ao outro pelas linhas vermelhas e pela linha de 45°. Confira contando quadrados.</li>
@@ -146,7 +146,7 @@ d.classList.add('js');
                 <ol class="passos passos-curtos">
                     <li>Fotografe a folha inteira, com <b>todas as bolinhas pretas</b> aparecendo. Pode ser um pouco torta. Desenhou no digital? Use o arquivo.</li>
                     <li>Carregue abaixo e clique nas <b>4 bolinhas pretas grandes dos cantos da folha</b>, por fora dos quadros. As bolinhas menores das bordas a página acha sozinha. A imagem não sai do seu computador.</li>
-                    <li>Baixe <code>topo.png</code>, <code>frente.png</code> e <code>lado.png</code>.</li>
+                    <li>Baixe <span class="junto"><code>topo.png</code>,</span> <code>frente.png</code> e <span class="junto"><code>lado.png</code>.</span></li>
                 </ol>
                 <div class="recortador" id="recortador">
                     <div class="rc-barra">
@@ -164,7 +164,7 @@ d.classList.add('js');
                         </div>
                     </div>
                 </div>
-                <p class="lembrete lembrete-acao"><b>Agora crie a pasta</b> <code>seunome_objeto</code> e guarde nela a foto da folha (<code>folha.jpg</code>) e as três vistas.</p>
+                <p class="lembrete lembrete-acao"><b>Agora crie a pasta</b> <code>seunome_objeto</code> e guarde nela a foto da folha <span class="junto">(<code>folha.jpg</code>)</span> e as três vistas.</p>
             </div>
         </section>
 
@@ -182,14 +182,14 @@ d.classList.add('js');
                 <div class="dupla">
                     <div class="bp-real">
                         <ol class="passos passos-curtos">
-                            <li>Abra o Blender (em português, como no <a href="../laboratorio-blueprints/#passo0">Passo 0</a>) e salve <b>logo na pasta</b>: <kbd>Ctrl</kbd>+<kbd>S</kbd> → <code>seunome_objeto.blend</code>.</li>
-                            <li><kbd>Num 1</kbd> → <kbd>Shift</kbd>+<kbd>A</kbd> → <span class="ui">Imagem</span> → <span class="ui">Reference...</span> → <code>frente.png</code>.</li>
-                            <li>Repita com <kbd>Num 3</kbd> e <code>lado.png</code>, e com <kbd>Num 7</kbd> e <code>topo.png</code>.</li>
-                            <li>Nas três, em <span class="ui">Tamanho</span>, digite <code>190 cm</code> (1 quadrado da folha = 10 cm). Não mexa em <span class="ui">Deslocamento</span>.</li>
+                            <li>Abra o Blender (em português, como no <span class="junto"><a href="../laboratorio-blueprints/#passo0">Passo 0</a>)</span> e salve <b>logo na pasta</b>: <span class="junto"><kbd>Ctrl</kbd>+<kbd>S</kbd></span> → <span class="junto"><code>seunome_objeto.blend</code>.</span></li>
+                            <li><span class="junto"><kbd>Num 1</kbd> → <kbd>Shift</kbd>+<kbd>A</kbd></span> → <span class="junto"><span class="ui">Imagem</span> → <span class="ui">Reference...</span></span> → <span class="junto"><code>frente.png</code>.</span></li>
+                            <li>Repita com <kbd>Num 3</kbd> e <span class="junto"><code>lado.png</code>,</span> e com <kbd>Num 7</kbd> e <span class="junto"><code>topo.png</code>.</span></li>
+                            <li>Nas três, em <span class="junto"><span class="ui">Tamanho</span>,</span> digite <code>190 cm</code> (1 quadrado da folha = 10 cm). Não mexa em <span class="junto"><span class="ui">Deslocamento</span>.</span></li>
                         </ol>
-                        <p class="bp-link">Travar a seleção e deixar transparente: <a href="../laboratorio-blueprints/#inserir">laboratório de blueprints</a>.</p>
+                        <p class="bp-link">Travar a seleção e deixar transparente: <span class="junto"><a href="../laboratorio-blueprints/#inserir">laboratório de blueprints</a>.</span></p>
                     </div>
-                    <figure class="ferr-fig estreita"><img src="../blender/renders/painel-vazio.webp?v=1" alt="Painel Vazio da imagem: Tamanho 5 m, Deslocamento -0.50" loading="lazy"><figcaption>Painel <span class="ui">Vazio</span> da imagem: troque só o <span class="ui">Tamanho</span>.</figcaption></figure>
+                    <figure class="ferr-fig estreita"><img src="../blender/renders/painel-vazio.webp?v=1" alt="Painel Vazio da imagem: Tamanho 5 m, Deslocamento -0.50" loading="lazy"><figcaption>Painel <span class="ui">Vazio</span> da imagem: troque só o <span class="junto"><span class="ui">Tamanho</span>.</span></figcaption></figure>
                 </div>
             </div>
         </section>
@@ -208,9 +208,9 @@ d.classList.add('js');
                 <div class="dupla">
                     <div class="bp-real">
                         <ol class="passos passos-curtos">
-                            <li>Comece por um bloco: largura em <kbd>Num 1</kbd>, profundidade em <kbd>Num 3</kbd>, confira em <kbd>Num 7</kbd>.</li>
-                            <li>Use modificadores quando ajudarem: <a href="../blender/#mod-espelhar">Espelhar</a>, <a href="../blender/#mod-subdivisao">Subdivisão</a>, <a href="../blender/#mod-solidificar">Solidificar</a>.</li>
-                            <li>No fim, aplique a escala (<kbd>Ctrl</kbd>+<kbd>A</kbd> → <span class="ui">Escala</span>) e salve (<kbd>Ctrl</kbd>+<kbd>S</kbd>).</li>
+                            <li>Comece por um bloco: largura em <span class="junto"><kbd>Num 1</kbd>,</span> profundidade em <span class="junto"><kbd>Num 3</kbd>,</span> confira em <span class="junto"><kbd>Num 7</kbd>.</span></li>
+                            <li>Use modificadores quando ajudarem: <span class="junto"><a href="../blender/#mod-espelhar">Espelhar</a>,</span> <span class="junto"><a href="../blender/#mod-subdivisao">Subdivisão</a>,</span> <span class="junto"><a href="../blender/#mod-solidificar">Solidificar</a>.</span></li>
+                            <li>No fim, aplique a escala <span class="junto">(<kbd>Ctrl</kbd>+<kbd>A</kbd> → <span class="ui">Escala</span>)</span> e salve <span class="junto">(<kbd>Ctrl</kbd>+<kbd>S</kbd>).</span></li>
                         </ol>
                         <p class="lembrete lembrete-fora"><b>Não entram:</b> material, luz e render. Só a geometria.</p>
                         <p class="bp-link">Passo a passo: <a href="../laboratorio-blueprints/#modelar">a casinha no laboratório</a> · <a href="../blender/#m5">Modo de edição</a>.</p>
@@ -277,7 +277,7 @@ d.classList.add('js');
                         <label><input type="checkbox" value="recorte"> As três vistas recortadas, na pasta</label>
                         <label><input type="checkbox" value="pasta"> <code>.blend</code> salvo na mesma pasta</label>
                         <label><input type="checkbox" value="tamanho"> As três vistas com <span class="ui">Tamanho</span> <code>190 cm</code></label>
-                        <label><input type="checkbox" value="encaixe"> Modelo conferido em <kbd>Num 1</kbd>, <kbd>Num 3</kbd> e <kbd>Num 7</kbd></label>
+                        <label><input type="checkbox" value="encaixe"> Modelo conferido em <span class="junto"><kbd>Num 1</kbd>,</span> <kbd>Num 3</kbd> e <kbd>Num 7</kbd></label>
                         <label><input type="checkbox" value="escala-ap"> Escala aplicada e arquivo salvo</label>
                         <label><input type="checkbox" value="zip"> Pasta compactada e enviada</label>
                     </div>
@@ -307,7 +307,7 @@ d.classList.add('js');
                     <article>
                         <header><h3>Fidelidade às vistas</h3><b class="rb-peso">4,0</b></header>
                         <p class="rb-arq"><code>.blend</code></p>
-                        <p>Abre com as vistas no lugar, e a geometria encaixa nelas em <kbd>Num 1</kbd>, <kbd>Num 3</kbd> e <kbd>Num 7</kbd>.</p>
+                        <p>Abre com as vistas no lugar, e a geometria encaixa nelas em <span class="junto"><kbd>Num 1</kbd>,</span> <kbd>Num 3</kbd> e <span class="junto"><kbd>Num 7</kbd>.</span></p>
                     </article>
                     <article>
                         <header><h3>Construção da geometria</h3><b class="rb-peso">3,0</b></header>
@@ -321,7 +321,7 @@ d.classList.add('js');
     <dialog class="pote-dialogo" id="pote-dialogo" aria-label="Pote do exemplo no Blender">
         <div class="pote-dialogo-barra"><b>Exemplo: pote com tampa</b><button type="button" class="concluir" onclick="this.closest('dialog').close()">Fechar</button></div>
         <div class="pote-dialogo-corpo">
-            <p class="pote-dica">Arraste para girar · roda do mouse para aproximar · <kbd>1</kbd> Frente · <kbd>3</kbd> Direita · <kbd>7</kbd> Topo · <kbd>5</kbd> persp/orto · <kbd>Alt</kbd>+<kbd>Z</kbd> Raio-X</p>
+            <p class="pote-dica">Arraste para girar · roda do mouse para aproximar · <span class="junto"><kbd>1</kbd> Frente</span> · <span class="junto"><kbd>3</kbd> Direita</span> · <span class="junto"><kbd>7</kbd> Topo</span> · <span class="junto"><kbd>5</kbd> persp/orto</span> · <span class="junto"><kbd>Alt</kbd>+<kbd>Z</kbd> Raio-X</span></p>
         </div>
     </dialog>
 

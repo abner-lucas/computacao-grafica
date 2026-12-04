@@ -18,6 +18,9 @@
 .lembrete b { color: color-mix(in srgb, var(--c) 70%, var(--tinta)); }
 .lembrete-acao { --c: #2f7fe0; }
 .lembrete-fora { --c: var(--tinta-3); }
+.bp-real > .lembrete, .bp-real > .bp-link { margin: 0; }
+.bp-real > .bp-link:only-of-type { grid-column: 1 / -1; }
+.dupla { align-items: start; }
 
 /* critérios: cada um aponta o arquivo que será olhado */
 .rubrica { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-bottom: 10px; border-top: 2px solid var(--tinta); }
