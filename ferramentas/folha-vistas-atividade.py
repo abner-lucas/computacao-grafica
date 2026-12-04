@@ -1,8 +1,9 @@
 # Gera a folha de vistas do laboratório "Das vistas ao modelo 3D": A4 paisagem (297 × 210 mm), 200 dpi, em .png e .pdf,
 # e a mesma folha preenchida com o exemplo do pote com tampa (folha_vistas_exemplo.png).
 # Medidas em mm. Se mudar o desenho, mude também FOLHA em 04-laboratorio-vistas-ao-modelo-3d/recortar.js
-# Escala fixa: 1 quadrado = 10 cm no Blender, então cada quadro (19 quadrados) entra com Tamanho 190 cm.
-#   - três quadros quadrados iguais, do maior tamanho que a altura do A4 permite (95 mm = 19 quadrados de 5 mm)
+# Escala fixa: 1 quadrado = 10 cm no Blender, então cada quadro (20 quadrados) entra com Tamanho 200 cm.
+#   - três quadros quadrados iguais de 100 mm (20 quadrados de 5 mm), o máximo que a altura do A4 permite
+#     deixando ~4,5 mm de margem para a impressora
 #   - quadrados contados a partir do cruzamento vermelho, que é o meio do quadro e a origem no Blender
 #   - linha de 45° no canto livre: leva a profundidade do Topo para o Lado
 #   - marcas de registro: 4 bolinhas grandes nos cantos (o aluno clica nelas), 4 pequenas nas bordas
@@ -15,12 +16,12 @@ from PIL import Image, ImageDraw, ImageFont
 DPI = 200
 MM = DPI / 25.4
 W, H = 297, 210
-CANTOS = [(8.5, 8.5), (288.5, 8.5), (288.5, 201.5), (8.5, 201.5)]   # bolinhas grandes, r = 3.2
-BORDAS = [(8.5, 105), (288.5, 105), (136, 8.5), (247, 201.5)]        # bolinhas pequenas, r = 2
-ORIENTA = (8.5, 19)                                                  # pontinho de orientação, r = 1.5
-Q = 95
-QUADROS = {'TOPO': (14.5, 8.5), 'FRENTE': (14.5, 106.5), 'LADO DIREITO': (112.5, 106.5)}
-CARIMBO = (211.5, 8.5, 71, 186)
+CANTOS = [(8, 8), (289, 8), (289, 202), (8, 202)]   # bolinhas grandes, r = 3.2
+BORDAS = [(8, 105), (289, 105), (140, 8), (247, 202)]        # bolinhas pequenas, r = 2
+ORIENTA = (8, 18.5)                                                  # pontinho de orientação, r = 1.5
+Q = 100
+QUADROS = {'TOPO': (14, 4.5), 'FRENTE': (14, 105.5), 'LADO DIREITO': (115, 105.5)}
+CARIMBO = (219, 8, 66, 182)
 TECLA = {'TOPO': 'Num 7', 'FRENTE': 'Num 1', 'LADO DIREITO': 'Num 3'}
 PASSO = 5
 TINTA, GRADE, GRADE_F, VERM, CINZA = (24, 32, 64), (210, 218, 234), (165, 178, 207), (214, 36, 63), (110, 118, 140)
@@ -51,7 +52,7 @@ def folha(exemplo=False):
         cx, cy = x + Q / 2, y + Q / 2
         centros[nome] = (cx, cy)
         # grade contada a partir do meio: linha forte a cada 5 quadrados
-        for k in range(-10, 11):
+        for k in range(-10, 11):  # 20 quadrados: o meio cai numa linha
             t = k * PASSO
             if abs(t) > Q / 2: continue
             cor, esp = (GRADE_F, 0.25) if k % 5 == 0 else (GRADE, 0.15)
@@ -60,16 +61,16 @@ def folha(exemplo=False):
 
     (fx, fy), (tx, ty), (lx, ly) = centros['FRENTE'], centros['TOPO'], centros['LADO DIREITO']
     # linhas vermelhas: levam as medidas de um quadro ao outro
-    linha(14.5, fy, 207.5, fy, VERM, 0.35)            # altura: Frente ↔ Lado
-    linha(fx, 8.5, fx, 201.5, VERM, 0.35)             # largura: Topo ↔ Frente
-    linha(14.5, ty, 109.5, ty, VERM, 0.35)            # meio do Topo
-    linha(109.5, ty, lx, ty, VERM, 0.35, 1.6)         # → linha de 45°
-    linha(lx, ty, lx, 106.5, VERM, 0.35, 1.6)         # 45° → Lado
-    linha(lx, 106.5, lx, 201.5, VERM, 0.35)           # meio do Lado
-    linha(112.5, 103.5, 207.5, 8.5, VERM, 0.3, 1.2)   # linha de 45°
-    d.text((px(168), px(70)), 'linha de 45°', font=F(3), fill=VERM)
-    d.text((px(168), px(74.5)), 'leva a profundidade', font=F(2.6), fill=VERM)
-    d.text((px(168), px(78.5)), 'do Topo para o Lado', font=F(2.6), fill=VERM)
+    linha(14, fy, 215, fy, VERM, 0.35)                # altura: Frente ↔ Lado
+    linha(fx, 4.5, fx, 205.5, VERM, 0.35)             # largura: Topo ↔ Frente
+    linha(14, ty, 114, ty, VERM, 0.35)                # meio do Topo
+    linha(114, ty, lx, ty, VERM, 0.35, 1.6)           # → linha de 45°
+    linha(lx, ty, lx, 105.5, VERM, 0.35, 1.6)         # 45° → Lado
+    linha(lx, 105.5, lx, 205.5, VERM, 0.35)           # meio do Lado
+    linha(115, 104.5, 215, 4.5, VERM, 0.3, 1.2)       # linha de 45°: passa por (lx, ty)
+    d.text((px(172), px(70)), 'linha de 45°', font=F(3), fill=VERM)
+    d.text((px(172), px(74.5)), 'leva a profundidade', font=F(2.6), fill=VERM)
+    d.text((px(172), px(78.5)), 'do Topo para o Lado', font=F(2.6), fill=VERM)
 
     for nome, (x, y) in QUADROS.items():
         d.rectangle([px(x), px(y), px(x + Q), px(y + Q)], outline=TINTA, width=px(0.7))
@@ -105,7 +106,7 @@ def folha(exemplo=False):
         campo(y, *partes); y += 9
     y += 2
     d.text((px(X), px(y)), 'No Blender', font=F(3.2, NEGRITO), fill=TINTA); y += 5.5
-    for t in ['1 quadrado = 10 cm', 'Tamanho de cada vista: 190 cm']:
+    for t in ['1 quadrado = 10 cm', 'Tamanho de cada vista: 200 cm']:
         d.text((px(X), px(y)), t, font=F(3.2), fill=TINTA); y += 5
     y += 4
     linha(X, y, DIR, y, TINTA, 0.3); y += 4
@@ -119,8 +120,7 @@ def folha(exemplo=False):
         for i, s in enumerate(t):
             d.text((px(X + 7), px(y + 0.5 + i * 4)), s, font=F(2.9), fill=TINTA)
         y += 3.5 + len(t) * 4
-    d.text((px(X), px(cy0 + ch - 10)), '1 quadrado = 5 mm', font=F(2.5), fill=CINZA)
-    d.text((px(X), px(cy0 + ch - 6)), 'imprima em A4, tamanho real (100%)', font=F(2.5), fill=CINZA)
+    d.text((px(X), px(cy0 + ch - 6)), '1 quadrado = 5 mm', font=F(2.5), fill=CINZA)
 
     if exemplo:
         # pote com tampa e duas alças, em quadrados (1 quadrado = 5 mm na folha):
@@ -158,5 +158,11 @@ base = folha()
 base.save(os.path.join(saida, 'folha_vistas.png'), dpi=(DPI, DPI))
 # resolução calculada para a página do PDF ter exatamente 297 mm de largura (A4)
 base.save(os.path.join(saida, 'folha_vistas.pdf'), resolution=base.width * 25.4 / W)
-folha(exemplo=True).save(os.path.join(saida, 'folha_vistas_exemplo.png'), dpi=(DPI, DPI))
+ex = folha(exemplo=True)
+ex.save(os.path.join(saida, 'folha_vistas_exemplo.png'), dpi=(DPI, DPI))
+# cada quadro do exemplo recortado em 1000 px, para o pote em 3D da página (exemplo/*.png)
+os.makedirs(os.path.join(saida, 'exemplo'), exist_ok=True)
+for nome, arq in [('TOPO', 'topo'), ('FRENTE', 'frente'), ('LADO DIREITO', 'lado')]:
+    x, y = QUADROS[nome]
+    ex.crop((px(x), px(y), px(x + Q), px(y + Q))).resize((1000, 1000), Image.LANCZOS).save(os.path.join(saida, 'exemplo', arq + '.png'))
 print('ok', base.size)

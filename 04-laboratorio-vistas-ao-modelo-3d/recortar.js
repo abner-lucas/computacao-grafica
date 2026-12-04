@@ -10,11 +10,11 @@
     const CG = window.CG, $ = (s, el = document) => el.querySelector(s);
     // mesmas medidas (mm) de ferramentas/folha-vistas-atividade.py
     const FOLHA = {
-        dpi: 200, lado: 95,
-        cantos: [[8.5, 8.5], [288.5, 8.5], [288.5, 201.5], [8.5, 201.5]],   // bolinhas grandes, na ordem SE, SD, ID, IE
-        bordas: [[8.5, 105], [288.5, 105], [136, 8.5], [247, 201.5]],       // bolinhas pequenas
-        orienta: [8.5, 19],                                                  // pontinho abaixo do canto superior esquerdo
-        quadros: { topo: [14.5, 8.5], frente: [14.5, 106.5], lado: [112.5, 106.5] },
+        dpi: 200, lado: 100,
+        cantos: [[8, 8], [289, 8], [289, 202], [8, 202]],                    // bolinhas grandes, na ordem SE, SD, ID, IE
+        bordas: [[8, 105], [289, 105], [140, 8], [247, 202]],                // bolinhas pequenas
+        orienta: [8, 18.5],                                                  // pontinho abaixo do canto superior esquerdo
+        quadros: { topo: [14, 4.5], frente: [14, 105.5], lado: [115, 105.5] },
     };
     const SAIDA = 1000;
 

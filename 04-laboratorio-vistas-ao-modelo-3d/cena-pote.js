@@ -3,7 +3,7 @@
  * cercado pelas três vistas recortadas da folha de exemplo (exemplo/*.png).
  * Na página fica pequeno e parado; ao clicar, abre num <dialog> para navegar.
  *
- * Escala da folha: 1 quadrado = 10 cm, cada vista tem 1,9 m e o cruzamento vermelho é a origem.
+ * Escala da folha: 1 quadrado = 10 cm, cada vista tem 2 m e o cruzamento vermelho é a origem.
  * Coordenadas: three usa Y para cima. Blender (x, y, z) = three (x, z, -y).
  * Mesmo padrão de laboratorio-blueprints/cena.js.
  */
@@ -32,15 +32,15 @@ function iniciar(raiz) {
     cena.add(new THREE.HemisphereLight(0xffffff, 0x555555, 1.6));
     const sol = new THREE.DirectionalLight(0xffffff, 1.4); sol.position.set(3, 5, 4); cena.add(sol);
 
-    // ---------- as três vistas da folha de exemplo, 1,9 m cada ----------
-    const LADO = 1.9, tex = new THREE.TextureLoader(), planos = {};
+    // ---------- as três vistas da folha de exemplo, 2 m cada ----------
+    const LADO = 2.0, tex = new THREE.TextureLoader(), planos = {};
     const CONF = {
         frente: { pos: [0, 0, -1.2], rot: [0, 0, 0] },                 // Blender y = +1,2: atrás do pote visto de Num 1
         lado: { pos: [-1.2, 0, 0], rot: [0, Math.PI / 2, 0] },        // Blender x = -1,2: atrás do pote visto de Num 3
         topo: { pos: [0, -0.8, 0], rot: [-Math.PI / 2, 0, 0] },       // Blender z = -0,8: embaixo do pote visto de Num 7
     };
     for (const [k, c] of Object.entries(CONF)) {
-        const t = tex.load(`exemplo/${k}.png?v=1`, () => desenhar());
+        const t = tex.load(`exemplo/${k}.png?v=2`, () => desenhar());
         t.colorSpace = THREE.SRGBColorSpace;
         const m = new THREE.Mesh(new THREE.PlaneGeometry(LADO, LADO), new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: 0.6, side: THREE.DoubleSide, depthWrite: false }));
         m.position.set(...c.pos); m.rotation.set(...c.rot); m.renderOrder = -1;
@@ -77,7 +77,7 @@ function iniciar(raiz) {
     controles.addEventListener('change', () => { if (cam !== persp) voltarPersp(); desenhar(); });
     function voltarPersp() { cam = persp; vistaNome = 'User Perspective'; eixoZ.visible = false; atualizarHud(); }
     function vista(qual) {
-        // ortográfica centrada na origem com a altura de uma vista (1,9 m) no quadro, como a imagem de referência no Blender
+        // ortográfica centrada na origem com a altura de uma vista (2 m) no quadro, como a imagem de referência no Blender
         const d = 10;
         orto.position.set(...{ frente: [0, 0, d], direita: [d, 0, 0], topo: [0, d, 0] }[qual]);
         orto.up.set(...(qual === 'topo' ? [0, 0, -1] : [0, 1, 0])); orto.lookAt(0, 0, 0);
