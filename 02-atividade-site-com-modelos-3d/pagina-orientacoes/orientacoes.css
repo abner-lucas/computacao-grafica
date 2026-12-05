@@ -14,13 +14,15 @@
 .codigo-info li { margin-bottom: 6px; }
 
 /* área escura que imita o editor: igual nos dois temas */
-.codigo-barra { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 16px; padding: 8px 12px; background: #161b36; color: #c9cee6; font: 500 .8rem var(--f-mono); border-radius: 10px 10px 0 0; }
+.codigo-barra { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 16px; padding: 8px 12px; background: #252526; color: #cccccc; font: 500 .8rem var(--f-mono); border-radius: 10px 10px 0 0; }
 .codigo-barra div { display: flex; gap: 8px; }
-.codigo-barra button, .codigo-barra a { font: 600 .78rem var(--f-mono); padding: 6px 10px; border-radius: 7px; border: 1px solid #3a4170; background: transparent; color: #eef0fa; cursor: pointer; text-decoration: none; }
-.codigo-barra button:hover, .codigo-barra a:hover { background: #262c55; }
-.codigo pre, pre.trecho { margin: 0 16px 16px; padding: 14px 16px; background: #0b0f24; color: #e6e9f5; border-radius: 0 0 10px 10px; overflow: auto; max-height: 460px; font: 400 .84rem/1.6 var(--f-mono); tab-size: 4; }
-pre.trecho { margin: 12px 0 0; border-radius: 10px; max-height: none; }
+.codigo-barra button, .codigo-barra a { font: 600 .78rem var(--f-mono); padding: 6px 10px; border-radius: 7px; border: 1px solid #3c3c3c; background: transparent; color: #e7e7e7; cursor: pointer; text-decoration: none; }
+.codigo-barra button:hover, .codigo-barra a:hover { background: #37373d; }
+/* tema Dark+ do VS Code (Prism): estas regras só ajustam a caixa, as cores vêm do tema */
+.codigo pre, .codigo pre[class*=language-], pre.trecho, pre.trecho[class*=language-] { margin: 0 16px 16px; padding: 14px 16px; background: #1e1e1e; color: #d4d4d4; text-shadow: none; border-radius: 0 0 10px 10px; overflow: auto; max-height: 460px; font: 400 .84rem/1.6 var(--f-mono); tab-size: 4; }
+pre.trecho, pre.trecho[class*=language-] { margin: 12px 0 0; border-radius: 10px; max-height: none; }
 .codigo pre code, pre.trecho code, .botao code { background: none; border: 0; padding: 0; border-radius: 0; font-size: inherit; color: inherit; }
+.codigo pre code[class*=language-], pre.trecho code[class*=language-] { font-family: var(--f-mono); line-height: inherit; text-shadow: none; }
 
 /* navegador da prévia, com o modelo real dentro */
 .navegador { margin-top: 20px; border: 1px solid var(--linha); border-radius: 14px; overflow: hidden; background: var(--superficie); }
@@ -38,5 +40,5 @@ pre.trecho { margin: 12px 0 0; border-radius: 10px; max-height: none; }
 
 @media (max-width: 700px) {
     .navegador iframe { height: 560px; }
-    .codigo pre { font-size: .78rem; }
+    .codigo pre, .codigo pre[class*=language-] { font-size: .78rem; }
 }

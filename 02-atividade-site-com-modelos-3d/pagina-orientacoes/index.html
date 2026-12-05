@@ -27,7 +27,8 @@ d.classList.add('js');
 <link rel="stylesheet" href="../../blender/tutorial.css?v=2026.12.04b">
 <link rel="stylesheet" href="../../laboratorio-blueprints/lab.css?v=2026.12.04a">
 <link rel="stylesheet" href="../../04-laboratorio-vistas-ao-modelo-3d/atividade.css?v=2026.12.05a">
-<link rel="stylesheet" href="orientacoes.css?v=2026.12.05a">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prism-themes@1.9.0/themes/prism-vsc-dark-plus.min.css">
+<link rel="stylesheet" href="orientacoes.css?v=2026.12.05b">
 </head>
 <body>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -208,7 +209,7 @@ d.classList.add('js');
                             <li>Em <code>arquivoGLB_Aluno1</code> ponha <code>"./modelo1.glb"</code> e em <code>arquivoGLB_Aluno2</code>, <span class="junto"><code>"./modelo2.glb"</code>.</span></li>
                             <li>Modelo grande ou pequeno demais na tela? Mude o <code>0.5</code> em <code>modelo.scale.set(0.5, 0.5, 0.5)</code> (ex.: <code>1</code> dobra, <code>0.25</code> reduz à metade).</li>
                         </ul>
-                        <pre class="trecho"><code>const nomeAluno1 = "Ana Souza";
+                        <pre class="trecho"><code class="language-javascript">const nomeAluno1 = "Ana Souza";
 const arquivoGLB_Aluno1 = "./modelo1.glb";
 const descricao_Aluno1 = "Foguete com três aletas.";
 
@@ -218,7 +219,7 @@ const descricao_Aluno2 = "Casa com telhado e chaminé.";</code></pre>
                         <p style="margin-top:8px"><small>Exemplo de como fica o começo do arquivo. Mantenha as aspas e o ponto e vírgula.</small></p>
                     </div>
                     <div class="codigo-barra"><span>codigo.js</span><div><button type="button" data-copiar="c-js">Copiar</button><a href="projeto-base/codigo.js" download>Baixar</a></div></div>
-                    <pre><code id="c-js">// =======================================================
+                    <pre><code id="c-js" class="language-javascript">// =======================================================
 // ALUNO: Edite apenas as variáveis abaixo
 // =======================================================
 const nomeAluno1 = "Insira o nome do Aluno 1 aqui";
@@ -324,7 +325,7 @@ window.onload = function() {
                         <p><b>O que pode mudar:</b> o título dentro de <code>&lt;h1&gt;</code> e o de <span class="junto"><code>&lt;title&gt;</code>.</span> Não mude os <code>id</code>: o <code>codigo.js</code> procura por eles.</p>
                     </div>
                     <div class="codigo-barra"><span>index.html</span><div><button type="button" data-copiar="c-html">Copiar</button><a href="projeto-base/index.html" download>Baixar</a></div></div>
-                    <pre><code id="c-html">&lt;!DOCTYPE html&gt;
+                    <pre><code id="c-html" class="language-markup">&lt;!DOCTYPE html&gt;
 &lt;html lang="pt-BR"&gt; &lt;!-- Define o tipo de documento e o idioma (Português do Brasil) --&gt;
 &lt;head&gt;
     &lt;meta charset="UTF-8"&gt; &lt;!-- Configura a codificação de caracteres para aceitar acentos e cedilha --&gt;
@@ -391,7 +392,7 @@ window.onload = function() {
                         <p><b>O que pode mudar:</b> as cores (como <code>#87CEEB</code> no fundo das telas e <code>#2c3e50</code> no título) para dar a cara da dupla. Mantenha a classe <code>.canvas-container</code>.</p>
                     </div>
                     <div class="codigo-barra"><span>estilo.css</span><div><button type="button" data-copiar="c-css">Copiar</button><a href="projeto-base/estilo.css" download>Baixar</a></div></div>
-                    <pre><code id="c-css">/* ========================================================================= */
+                    <pre><code id="c-css" class="language-css">/* ========================================================================= */
 /* ARQUIVO DE ESTILOS (CSS) - Define as cores, tamanhos e posições dos elementos */
 /* ========================================================================= */
 
@@ -644,5 +645,7 @@ h1 {
         });
     });
     </script>
+    <!-- cores do código como no VS Code (tema Dark+); sem a biblioteca, o código aparece sem cor -->
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js" defer></script>
 </body>
 </html>
