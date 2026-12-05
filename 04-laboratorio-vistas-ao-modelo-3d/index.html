@@ -27,7 +27,7 @@ d.classList.add('js');
 <link rel="stylesheet" href="../style.css?v=2026.12.04f">
 <link rel="stylesheet" href="../blender/tutorial.css?v=2026.12.04b">
 <link rel="stylesheet" href="../laboratorio-blueprints/lab.css?v=2026.12.04a">
-<link rel="stylesheet" href="atividade.css?v=2026.12.04o">
+<link rel="stylesheet" href="atividade.css?v=2026.12.05a">
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
 </script>
@@ -147,6 +147,53 @@ d.classList.add('js');
                     <li>Carregue abaixo e clique nas <b>4 bolinhas pretas grandes dos cantos da folha</b>, por fora dos quadros. As bolinhas menores das bordas a página acha sozinha. A imagem não sai do seu computador.</li>
                     <li>Baixe <span class="junto"><code>topo.png</code>,</span> <code>frente.png</code> e <span class="junto"><code>lado.png</code>.</span></li>
                 </ol>
+                <!-- COMO ADICIONAR: ponha a folha escaneada em vistas_alunos/ (Nome.jpg) e acrescente uma <option> com o mesmo nome -->
+                <div class="folhas-turma" id="folhas-turma">
+                    <p><b>Sua folha já foi escaneada.</b> Escolha seu nome para ver, baixar ou usar direto no recortador.</p>
+                    <div class="ft-barra">
+                        <select id="ft-nome" aria-label="Seu nome">
+                            <option value="">Escolha seu nome</option>
+                            <option value="Adai Damião.jpg">Adai Damião</option>
+                            <option value="Alice Gomes.jpg">Alice Gomes</option>
+                            <option value="Alicia Gama.jpg">Alicia Gama</option>
+                            <option value="Ana Carolina.jpg">Ana Carolina</option>
+                            <option value="Ana Lívia.jpg">Ana Lívia</option>
+                            <option value="Ana Sofia P.jpg">Ana Sofia P</option>
+                            <option value="Arthur Ygor.jpg">Arthur Ygor</option>
+                            <option value="Brenda Gouveia.jpg">Brenda Gouveia</option>
+                            <option value="Carlos Edu. Silva.jpg">Carlos Edu. Silva</option>
+                            <option value="Felipe Rice.jpg">Felipe Rice</option>
+                            <option value="Gabriel de Jesus.jpg">Gabriel de Jesus</option>
+                            <option value="Heloisa Lima.jpg">Heloisa Lima</option>
+                            <option value="Isabele Miranda.jpg">Isabele Miranda</option>
+                            <option value="Isis Gabriele.jpg">Isis Gabriele</option>
+                            <option value="João Pedro.jpg">João Pedro</option>
+                            <option value="Joyce Lobato.jpg">Joyce Lobato</option>
+                            <option value="Júlia Ferreira.jpg">Júlia Ferreira</option>
+                            <option value="Kamilly Gama.jpg">Kamilly Gama</option>
+                            <option value="Kauã Otoni.jpg">Kauã Otoni</option>
+                            <option value="Lila Rosa.jpg">Lila Rosa</option>
+                            <option value="Luiza Carvalho.jpg">Luiza Carvalho</option>
+                            <option value="Márcia G.jpg">Márcia G</option>
+                            <option value="Marciele Pureza.jpg">Marciele Pureza</option>
+                            <option value="Maria Eduarda.jpg">Maria Eduarda</option>
+                            <option value="Mirlane Ferreira.jpg">Mirlane Ferreira</option>
+                            <option value="Murilo Castro.jpg">Murilo Castro</option>
+                            <option value="Murilo Silva.jpg">Murilo Silva</option>
+                            <option value="Polyane de O.jpg">Polyane de O</option>
+                            <option value="Rebeca Soares.jpg">Rebeca Soares</option>
+                            <option value="Sâmea Raquel.jpg">Sâmea Raquel</option>
+                            <option value="Savio Rodrigo.jpg">Savio Rodrigo</option>
+                            <option value="Thiago Coelho.jpg">Thiago Coelho</option>
+                            <option value="Thomas Eduardo.jpg">Thomas Eduardo</option>
+                            <option value="Vitória Carneiro.jpg">Vitória Carneiro</option>
+                            <option value="Wanessa ferreira.jpg">Wanessa ferreira</option>
+                        </select>
+                        <a class="botao botao-linha" id="ft-ver" target="_blank" rel="noopener" aria-disabled="true">Ver a folha</a>
+                        <a class="botao botao-linha" id="ft-baixar" download="folha.jpg" aria-disabled="true">Baixar <code>folha.jpg</code></a>
+                        <button type="button" class="concluir" id="ft-usar" data-usar-folha="" disabled>Usar no recortador</button>
+                    </div>
+                </div>
                 <div class="recortador" id="recortador">
                     <div class="rc-barra">
                         <label class="rc-arq">Escolher a foto ou o arquivo da folha <input type="file" accept="image/*"></label>
@@ -374,7 +421,7 @@ d.classList.add('js');
 
     <script type="module" src="cena-pote.js?v=2026.12.04b"></script>
     <script src="../logica.js?v=2026.12.04h"></script>
-    <script src="recortar.js?v=2026.12.04l"></script>
+    <script src="recortar.js?v=2026.12.05a"></script>
     <script src="etapas.js?v=2026.12.04e"></script>
     <script src="../script.js?v=2026.11.27v"></script>
     <script src="../laboratorio-blueprints/lab.js?v=2026.12.03a"></script>

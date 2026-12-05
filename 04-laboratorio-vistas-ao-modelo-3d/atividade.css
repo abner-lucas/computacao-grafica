@@ -136,3 +136,11 @@
     .tela-app { width: calc(50% - 7px); }
     .tela-app.larga { width: 100%; max-width: 340px; }
 }
+
+/* folhas da turma: escolher o nome e ver, baixar ou mandar para o recortador */
+.folhas-turma { margin: 0 0 22px; }
+.folhas-turma > p { margin: 0 0 10px; }
+.ft-barra > * { margin: 0; }
+.ft-barra { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.ft-barra select { min-height: 44px; min-width: 0; max-width: 100%; padding: 0 12px; border: 1px solid var(--linha); border-radius: 10px; background: var(--superficie); color: var(--tinta); font: 500 1rem var(--f-texto); }
+.ft-barra [aria-disabled="true"] { opacity: .45; pointer-events: none; }

@@ -64,6 +64,13 @@
             if (Math.abs(im.width - 2339) <= 2 && Math.abs(im.height - 1654) <= 2) {
                 digital = DPI / 25.4 * k; recortar(); return;
             }
+            // folha escaneada (A4 inteiro, em pé ou deitado): as bolinhas grandes ficam a 8 mm das bordas;
+            // procura cada uma perto desse lugar e, se achar as 4, recorta sem pedir cliques
+            const W = c.width, Hh = c.height, mm = Math.max(W, Hh) / 297;
+            if (Math.abs(Math.max(W, Hh) / Math.min(W, Hh) - 297 / 210) < 0.02) {
+                const d = 8 * mm, achou = [[d, d], [W - d, d], [W - d, Hh - d], [d, Hh - d]].map((p) => grudar(p, 6 * mm));
+                if (achou.every(Boolean)) { cliques = achou; desenharFoto(); recortar(); return; }
+            }
             desenharFoto();
             msg.innerHTML = PEDIDO;
         };
@@ -226,5 +233,25 @@
     $('[data-acao="refazer"]', raiz).addEventListener('click', () => { cliques = []; digital = 0; res.hidden = true; desenharFoto(); if (img) msg.innerHTML = PEDIDO; });
     $('[data-acao="exemplo"]', raiz).addEventListener('click', () => {
         fetch('folha_vistas_exemplo.png?v=5').then((r) => r.blob()).then((b) => abrir(new File([b], 'folha_vistas_exemplo.png')));
+    });
+    // lista de folhas da turma: o nome escolhido liga os botões ver, baixar e usar
+    const ftNome = document.getElementById('ft-nome');
+    if (ftNome) ftNome.addEventListener('change', () => {
+        const url = ftNome.value ? 'vistas_alunos/' + encodeURIComponent(ftNome.value) : '';
+        for (const id of ['ft-ver', 'ft-baixar']) {
+            const a = document.getElementById(id);
+            if (url) a.href = url; else a.removeAttribute('href');
+            a.setAttribute('aria-disabled', String(!url));
+        }
+        const u = document.getElementById('ft-usar'); u.dataset.usarFolha = url; u.disabled = !url;
+    });
+    // "Usar no recortador" da lista de folhas da turma: carrega a folha escolhida e rola até o recortador
+    document.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-usar-folha]'); if (!b) return;
+        const url = b.getAttribute('data-usar-folha'); if (!url) return;
+        msg.textContent = 'Carregando a folha…';
+        raiz.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        fetch(url).then((r) => { if (!r.ok) throw 0; return r.blob(); }).then((bl) => abrir(new File([bl], 'folha.jpg')))
+            .catch(() => { msg.textContent = 'Não consegui abrir essa folha. Baixe o arquivo e escolha no botão acima.'; });
     });
 })();
