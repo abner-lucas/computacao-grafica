@@ -1,22 +1,314 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Roteiro · Mundo 3D · Computação Gráfica</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0f24'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='none' stroke='%23ff3d5e' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23ff3d5e'/%3E%3C/svg%3E">
-    <meta name="description" content="Roteiro e guia didático para estudantes desenvolverem e publicarem o site Mundo 3D com modelos criados no Tinkercad." />
-    <meta property="og:title" content="Atividade: Criação de Site com Modelos 3D" />
-    <meta property="og:description" content="Roteiro e guia didático para estudantes desenvolverem e publicarem o site Mundo 3D com modelos criados no Tinkercad." />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Instrument+Sans:ital,wght@0,400..700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  </head>
-  <body class="text-slate-800 antialiased">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mundo 3D: roteiro · Computação Gráfica</title>
+<meta name="description" content="Laboratório avaliativo em duplas: modelar um objeto no Tinkercad, montar o site Mundo 3D com os dois modelos, publicar no Tiiny.host e entregar o link.">
+<meta name="theme-color" content="#eef0f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080b1a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0f24'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='none' stroke='%23ff3d5e' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%233ee6f0'/%3E%3C/svg%3E">
+<script>
+(function () {
+var d = document.documentElement;
+try {
+var salvo = localStorage.getItem('cg:tema');
+var escuro = salvo ? salvo === 'escuro' : matchMedia('(prefers-color-scheme: dark)').matches;
+d.dataset.tema = escuro ? 'escuro' : 'claro';
+} catch (e) { d.dataset.tema = 'claro'; }
+d.dataset.visitado = '';
+d.classList.add('js');
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500..900&family=Geologica:wght@300..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css?v=2026.12.04f">
+<link rel="stylesheet" href="../../blender/tutorial.css?v=2026.12.04b">
+<link rel="stylesheet" href="../../laboratorio-blueprints/lab.css?v=2026.12.04a">
+<link rel="stylesheet" href="../../04-laboratorio-vistas-ao-modelo-3d/atividade.css?v=2026.12.05a">
+</head>
+<body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <div class="progresso" aria-hidden="true"><span id="progresso-barra"></span></div>
 
+    <header class="topo" id="topo">
+        <div class="topo-inner">
+            <a href="../../" class="marca" aria-label="Computação Gráfica, voltar ao portal">
+                <svg class="gizmo" viewBox="0 0 30 30" aria-hidden="true"><path class="gizmo-x" d="M13 17h13" /><path class="gizmo-y" d="M13 17V3" /><path class="gizmo-z" d="M13 17l-9 9" /><circle cx="13" cy="17" r="3" /></svg>
+                <span>Computação <em>Gráfica</em></span>
+            </a>
+            <nav class="menu" id="menu" aria-label="Seções da atividade">
+                <a href="#modelar">Tinkercad</a>
+                <a href="#pasta">Pasta</a>
+                <a href="#personalizar">Código</a>
+                <a href="#testar">Testar</a>
+                <a href="#publicar">Publicar</a>
+                <a href="#entregar">Entregar</a>
+                <a href="#criterios">Critérios</a>
+                <a href="../../">Portal</a>
+            </nav>
+            <div class="topo-acoes">
+                <button class="botao-tema" id="botao-tema" type="button" aria-label="Alternar modo escuro" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="esfera-contorno" cx="12" cy="12" r="8.5" /><path class="esfera-luz" d="M12 3.5a8.5 8.5 0 0 1 0 17z" /></svg>
+                </button>
+                <button class="botao-menu" id="botao-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <main id="conteudo">
+        <section class="sub-abertura">
+            <a class="voltar" href="../">← Mundo 3D</a>
+            <h1>Seu modelo do Tinkercad num <em>site 3D</em></h1>
+            <p class="lede">Laboratório avaliativo em duplas. Cada um modela um objeto; juntos, vocês põem os dois no mesmo site. Siga as etapas na ordem; os números à esquerda levam a cada uma.</p>
+            <p class="legenda-ui"><b class="legenda-titulo">Legenda:</b><span><span class="ui">Assim</span> nomes de botões, menus e opções</span><span><code>assim</code> o que se digita e nomes de arquivo</span><span><kbd>Ctrl</kbd> teclas</span></p>
+        </section>
+
+        <!-- ============ 1 · TINKERCAD ============ -->
+        <section id="modelar" class="secao" data-cena>
+            <div class="moldura">
+                <header class="cabecalho" data-n="1">
+                    <div>
+                        <p class="objeto"><span class="o-n">1</span><span class="o-t">de 6</span></p>
+                        <h2 class="titulo" data-palavras>Modele seu objeto no Tinkercad</h2>
+                    </div>
+                </header>
+                <div class="nivel">
+                    <div class="nivel-item nivel-pouco"><b>Evite: simples demais</b><span>uma forma só, sem detalhe</span></div>
+                    <div class="nivel-item nivel-muito"><b>Evite: complexo demais</b><span>personagens, rostos, centenas de peças</span></div>
+                    <div class="nivel-item nivel-bom"><b>Bom sinal</b><span>várias formas básicas encaixadas, com cor</span></div>
+                </div>
+                <ol class="passos passos-curtos">
+                    <li>Acesse a <a href="https://www.tinkercad.com/joinclass" target="_blank" rel="noopener">turma do Tinkercad</a> com o código da turma e entre com o seu apelido. O projeto precisa ficar <b>dentro da turma</b>: é lá que ele é avaliado.</li>
+                    <li>Clique em <span class="ui">Criar</span> › <span class="ui">Design 3D</span> e monte o objeto com as formas básicas. Cada integrante faz o seu.</li>
+                    <li>Selecione tudo <span class="junto">(<kbd>Ctrl</kbd>+<kbd>A</kbd>)</span> e agrupe <span class="junto">(<kbd>Ctrl</kbd>+<kbd>G</kbd>)</span>.</li>
+                    <li>Clique em <span class="ui">Exportar</span> (canto superior direito) e escolha <span class="junto"><span class="ui">.GLTF (.glb)</span>.</span></li>
+                    <li>Renomeie o arquivo baixado: <code>modelo1.glb</code> para um integrante e <code>modelo2.glb</code> para o outro.</li>
+                </ol>
+                <p class="lembrete lembrete-fora"><b>Não use</b> <code>.stl</code> nem <code>.obj</code>: o site só lê <code>.glb</code>, que guarda as cores do modelo.</p>
+            </div>
+        </section>
+
+        <div class="divisor" data-para="#pasta" data-n="2" data-nome="Pasta" aria-hidden="true"></div>
+
+        <!-- ============ 2 · PASTA ============ -->
+        <section id="pasta" class="secao modulo" data-cena>
+            <div class="moldura">
+                <header class="cabecalho" data-n="2">
+                    <div>
+                        <p class="objeto"><span class="o-n">2</span><span class="o-t">de 6</span></p>
+                        <h2 class="titulo" data-palavras>Monte a pasta do site</h2>
+                    </div>
+                </header>
+                <div class="dupla">
+                    <ol class="passos passos-curtos">
+                        <li>Baixe o projeto base e extraia numa pasta chamada <code>mundo-3d</code>.</li>
+                        <li>Coloque nela os dois modelos, <code>modelo1.glb</code> e <span class="junto"><code>modelo2.glb</code>.</span></li>
+                        <li>Apague o <code>aviaozinho.glb</code>: ele é só o exemplo e ocupa espaço no Tiiny.host.</li>
+                        <li>Abra a pasta no VS Code: <span class="ui">Arquivo</span> › <span class="junto"><span class="ui">Abrir Pasta</span>.</span></li>
+                    </ol>
+                    <div>
+                        <a class="botao botao-sel" href="mundo-3d.zip?v=1" download>Baixar <code>mundo-3d.zip</code> · 1 MB</a>
+                        <div class="entrega-pasta" aria-label="A pasta mundo-3d com index.html, estilo.css, codigo.js, modelo1.glb e modelo2.glb" style="margin-top:16px">
+                            <span class="ep-zip">mundo-3d/</span>
+                            <span>├─ index.html</span>
+                            <span>├─ estilo.css</span>
+                            <span>├─ codigo.js</span>
+                            <span>├─ modelo1.glb</span>
+                            <span>└─ modelo2.glb</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="lembrete lembrete-acao"><b>No Windows,</b> ligue <span class="ui">Exibir</span> › <span class="ui">Extensões de nomes de arquivos</span> no Explorador e confira que nenhum arquivo virou <code>index.html.txt</code> ou <code>modelo1.glb.glb</code>.</p>
+            </div>
+        </section>
+
+        <div class="divisor" data-para="#personalizar" data-n="3" data-nome="Código" aria-hidden="true"></div>
+
+        <!-- ============ 3 · CÓDIGO ============ -->
+        <section id="personalizar" class="secao modulo" data-cena>
+            <div class="moldura">
+                <header class="cabecalho" data-n="3">
+                    <div>
+                        <p class="objeto"><span class="o-n">3</span><span class="o-t">de 6</span></p>
+                        <h2 class="titulo" data-palavras>Ponha os nomes e os modelos no código</h2>
+                    </div>
+                </header>
+                <ol class="passos passos-curtos">
+                    <li>Abra <code>codigo.js</code>. Só as 6 primeiras linhas de valores mudam.</li>
+                    <li>Em <code>nomeAluno1</code> e <span class="junto"><code>nomeAluno2</code>,</span> troque o texto entre aspas pelo nome de cada integrante.</li>
+                    <li>Em <code>arquivoGLB_Aluno1</code> digite <code>"./modelo1.glb"</code>; em <code>arquivoGLB_Aluno2</code>, <span class="junto"><code>"./modelo2.glb"</code>.</span></li>
+                    <li>Em <code>descricao_Aluno1</code> e <span class="junto"><code>descricao_Aluno2</code>,</span> escreva uma frase sobre cada objeto.</li>
+                    <li>Salve <span class="junto">(<kbd>Ctrl</kbd>+<kbd>S</kbd>).</span></li>
+                </ol>
+                <details class="exemplo">
+                    <summary>Como fica o começo do <code>codigo.js</code></summary>
+                    <pre class="exemplo-corpo"><code>const nomeAluno1 = "Ana Souza";
+const arquivoGLB_Aluno1 = "./modelo1.glb";
+const descricao_Aluno1 = "Foguete com três aletas.";
+
+const nomeAluno2 = "João Lima";
+const arquivoGLB_Aluno2 = "./modelo2.glb";
+const descricao_Aluno2 = "Casa com telhado e chaminé.";</code></pre>
+                </details>
+                <p class="lembrete lembrete-fora"><b>Mantenha</b> as aspas e o ponto e vírgula do fim de cada linha. O resto do arquivo fica como está.</p>
+            </div>
+        </section>
+
+        <div class="divisor" data-para="#testar" data-n="4" data-nome="Testar" aria-hidden="true"></div>
+
+        <!-- ============ 4 · TESTAR ============ -->
+        <section id="testar" class="secao modulo" data-cena>
+            <div class="moldura">
+                <header class="cabecalho" data-n="4">
+                    <div>
+                        <p class="objeto"><span class="o-n">4</span><span class="o-t">de 6</span></p>
+                        <h2 class="titulo" data-palavras>Teste no computador</h2>
+                    </div>
+                </header>
+                <ol class="passos passos-curtos">
+                    <li>No VS Code, instale a extensão <span class="ui">Live Server</span> (ícone de blocos na barra da esquerda).</li>
+                    <li>Clique com o botão direito em <code>index.html</code> › <span class="junto"><span class="ui">Open with Live Server</span>.</span> O site abre no navegador.</li>
+                    <li>Confira: os dois modelos aparecem, giram, e o mouse arrasta para girar e a roda aproxima.</li>
+                    <li>Abriu e os modelos não aparecem? Confira o nome do arquivo no <code>codigo.js</code> e na pasta: precisam ser iguais, letra por letra.</li>
+                </ol>
+                <p class="lembrete lembrete-fora"><b>Não funciona</b> com dois cliques no <code>index.html</code>: o navegador bloqueia os modelos aberto assim. Use o Live Server.</p>
+            </div>
+        </section>
+
+        <div class="divisor" data-para="#publicar" data-n="5" data-nome="Publicar" aria-hidden="true"></div>
+
+        <!-- ============ 5 · PUBLICAR ============ -->
+        <section id="publicar" class="secao modulo" data-cena>
+            <div class="moldura">
+                <header class="cabecalho" data-n="5">
+                    <div>
+                        <p class="objeto"><span class="o-n">5</span><span class="o-t">de 6</span></p>
+                        <h2 class="titulo" data-palavras>Publique no Tiiny.host</h2>
+                    </div>
+                </header>
+                <ol class="passos passos-curtos">
+                    <li>Dentro da pasta <span class="junto"><code>mundo-3d</code>,</span> selecione os 5 arquivos <span class="junto">(<kbd>Ctrl</kbd>+<kbd>A</kbd>),</span> clique com o botão direito › <span class="ui">Compactar para arquivo ZIP</span> (ou <span class="ui">Enviar para</span> › <span class="junto"><span class="ui">Pasta compactada</span>).</span></li>
+                    <li>Abra o <code>.zip</code> e confira que o <code>index.html</code> está logo na entrada, sem outra pasta em volta.</li>
+                    <li>Acesse o <a href="https://tiiny.host/" target="_blank" rel="noopener">Tiiny.host</a>, digite um nome sem espaço nem acento em <span class="ui">Subdomain</span> (ex.: <code>mundo3d-ana-joao</code>) e envie o <code>.zip</code> em <span class="junto"><span class="ui">Upload file</span>.</span></li>
+                    <li>Clique em <span class="ui">Publish</span> (ou <span class="ui">Launch</span>). Se pedir conta, crie com o e-mail de um dos dois.</li>
+                    <li>Copie o link que aparece (<code>https://….tiiny.site</code>) e abra numa janela anônima <span class="junto">(<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>)</span> para conferir.</li>
+                </ol>
+                <p class="lembrete lembrete-acao"><b>No plano grátis:</b> 1 site por conta e até 3 MB. Para corrigir depois, use <span class="ui">Update</span> no mesmo projeto: o link não muda.</p>
+            </div>
+        </section>
+
+        <div class="divisor" data-para="#entregar" data-n="6" data-nome="Entregar" aria-hidden="true"></div>
+
+        <!-- ============ 6 · ENTREGAR ============ -->
+        <section id="entregar" class="secao modulo" data-cena>
+            <div class="moldura">
+                <header class="cabecalho" data-n="6">
+                    <div>
+                        <p class="objeto"><span class="o-n">6</span><span class="o-t">de 6</span></p>
+                        <h2 class="titulo" data-palavras>Confira e entregue o link</h2>
+                    </div>
+                </header>
+                <div class="entrega">
+                    <ol class="passos passos-curtos">
+                        <li>Abra a tarefa na sala virtual.</li>
+                        <li>Clique em <span class="ui">Adicionar ou criar</span> › <span class="ui">Link</span>, cole o endereço do Tiiny.host e clique em <span class="junto"><span class="ui">Entregar</span>.</span></li>
+                        <li>Os dois integrantes entregam o mesmo link.</li>
+                    </ol>
+                    <div class="bp-check" id="bp-check" data-chave="cg:02-mundo-3d:checklist">
+                        <div class="bp-check-topo"><b id="bp-check-cont">0 de 0</b><span class="bp-check-barra"><span id="bp-check-barra"></span></span><button type="button" id="bp-check-zerar" class="concluir">Recomeçar</button></div>
+                        <label><input type="checkbox" value="turma"> Meu modelo está salvo na turma do Tinkercad</label>
+                        <label><input type="checkbox" value="glb"> <code>modelo1.glb</code> e <code>modelo2.glb</code> na pasta</label>
+                        <label><input type="checkbox" value="nomes"> Nomes e descrições no <code>codigo.js</code></label>
+                        <label><input type="checkbox" value="live"> Os dois modelos giram no Live Server</label>
+                        <label><input type="checkbox" value="anonima"> O link abre numa janela anônima</label>
+                        <label><input type="checkbox" value="entregue"> Link entregue na sala virtual</label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="divisor" data-para="#criterios" data-n="7" data-nome="Critérios" aria-hidden="true"></div>
+
+        <!-- ============ CRITÉRIOS ============ -->
+        <section id="criterios" class="secao modulo" data-cena>
+            <div class="moldura">
+                <header class="cabecalho" data-n="7">
+                    <div>
+                        <p class="objeto"><span class="o-n">nota</span><span class="o-t">10 pontos</span></p>
+                        <h2 class="titulo" data-palavras>Como será avaliado</h2>
+                    </div>
+                </header>
+
+                <!-- COMO EDITAR: troque os pesos em <b class="rb-peso"> e os textos de cada critério -->
+                <div class="rubrica" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+                    <article>
+                        <header><h3>Objeto 3D no Tinkercad</h3><b class="rb-peso">5,0</b></header>
+                        <p class="rb-arq">turma do Tinkercad · individual</p>
+                        <p>Modelo feito por você, salvo na turma, com várias formas encaixadas e agrupadas, e exportado em <code>.glb</code>.</p>
+                    </article>
+                    <article>
+                        <header><h3>Site confeccionado e entregue</h3><b class="rb-peso">5,0</b></header>
+                        <p class="rb-arq">link do Tiiny.host · dupla</p>
+                        <p>Os dois modelos aparecem e giram, com os nomes e as descrições da dupla, e o link público foi entregue na sala virtual.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- trilho de etapas: fixo à esquerda (no celular, embaixo) e marca a etapa da tela -->
+    <nav class="etapas-nav" id="etapas-nav" aria-label="Ir para a etapa">
+        <a href="#modelar"><b>1</b><span>Tinkercad</span></a>
+        <a href="#pasta"><b>2</b><span>Pasta</span></a>
+        <a href="#personalizar"><b>3</b><span>Código</span></a>
+        <a href="#testar"><b>4</b><span>Testar</span></a>
+        <a href="#publicar"><b>5</b><span>Publicar</span></a>
+        <a href="#entregar"><b>6</b><span>Entregar</span></a>
+        <a href="#criterios"><b>✓</b><span>Critérios</span></a>
+    </nav>
+
+    <!-- RODAPÉ: igual em todas as páginas; aqui os links começam com ../../ -->
+    <footer class="rodape">
+        <div class="moldura">
+            <div class="rodape-grade">
+                <div>
+                    <h4>Computação Gráfica · IFPA</h4>
+                    <p>Portal da disciplina de Computação Gráfica, com o Prof.&nbsp;Me.&nbsp;Ábner&nbsp;Lucas, no IFPA Campus Breves.</p>
+                </div>
+                <div>
+                    <h4>Portal</h4>
+                    <ul>
+                        <li><a href="../../">Início</a></li>
+                        <li><a href="../../#avisos">Avisos</a></li>
+                        <li><a href="../../#projetos">Projetos</a></li>
+                        <li><a href="../../#laboratorio">Laboratório</a></li>
+                        <li><a href="../../disciplina/">Plano da disciplina</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Projetos</h4>
+                    <ul>
+                        <li><a href="../../01-pagina-com-3d/">Página com 3D</a></li>
+                        <li><a href="../">Mundo 3D (laboratório avaliativo)</a></li>
+                        <li><a href="../../laboratorio-blueprints/">Laboratório de blueprints</a></li>
+                        <li><a href="../../blender/">Tutorial completo de Blender 5.2</a></li>
+                        <li><a href="https://geo3d-lab-interativo.vercel.app/" target="_blank" rel="noopener noreferrer">Geo3D Lab ↗<span class="sr-only"> (nova aba)</span></a></li>
+                        <li><a href="https://github.com/abner-lucas/computacao-grafica" target="_blank" rel="noopener noreferrer">Repositório no GitHub ↗<span class="sr-only"> (nova aba)</span></a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="rodape-base">
+                <span>Computação Gráfica · IFPA Campus Breves</span>
+                <a href="#conteudo">↑ voltar ao topo</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../logica.js?v=2026.12.04h"></script>
+    <script src="../../04-laboratorio-vistas-ao-modelo-3d/etapas.js?v=2026.12.04e"></script>
+    <script src="../../script.js?v=2026.11.27v"></script>
+    <script src="../../laboratorio-blueprints/lab.js?v=2026.12.03a"></script>
+</body>
+</html>
