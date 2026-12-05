@@ -1,0 +1,42 @@
+/* Peças próprias do roteiro Mundo 3D: blocos de código, navegador da prévia e tabelas */
+
+/* bloco de código recolhido, com copiar e baixar */
+.codigo { margin-top: 14px; border: 1px solid var(--linha); border-radius: 12px; background: var(--superficie); }
+.codigo summary { cursor: pointer; padding: 14px 44px 14px 16px; list-style: none; position: relative; display: grid; gap: 2px; }
+.codigo summary::-webkit-details-marker { display: none; }
+.codigo summary::after { content: '+'; position: absolute; right: 16px; top: 12px; font: 400 1.5rem var(--f-texto); color: var(--sel-txt); transition: transform .3s var(--ease); }
+.codigo[open] summary::after { transform: rotate(45deg); }
+.codigo summary b { font: 700 1.05rem var(--f-titulo); }
+.codigo summary span { color: var(--tinta-2); font-size: .95rem; }
+.codigo-info { padding: 0 16px 4px; }
+.codigo-info p { margin: 0 0 10px; }
+.codigo-info ul { margin: 0 0 14px; padding-left: 20px; }
+.codigo-info li { margin-bottom: 6px; }
+
+/* área escura que imita o editor: igual nos dois temas */
+.codigo-barra { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 16px; padding: 8px 12px; background: #161b36; color: #c9cee6; font: 500 .8rem var(--f-mono); border-radius: 10px 10px 0 0; }
+.codigo-barra div { display: flex; gap: 8px; }
+.codigo-barra button, .codigo-barra a { font: 600 .78rem var(--f-mono); padding: 6px 10px; border-radius: 7px; border: 1px solid #3a4170; background: transparent; color: #eef0fa; cursor: pointer; text-decoration: none; }
+.codigo-barra button:hover, .codigo-barra a:hover { background: #262c55; }
+.codigo pre, pre.trecho { margin: 0 16px 16px; padding: 14px 16px; background: #0b0f24; color: #e6e9f5; border-radius: 0 0 10px 10px; overflow: auto; max-height: 460px; font: 400 .84rem/1.6 var(--f-mono); tab-size: 4; }
+pre.trecho { margin: 12px 0 0; border-radius: 10px; max-height: none; }
+.codigo pre code, pre.trecho code, .botao code { background: none; border: 0; padding: 0; border-radius: 0; font-size: inherit; color: inherit; }
+
+/* navegador da prévia, com o modelo real dentro */
+.navegador { margin-top: 20px; border: 1px solid var(--linha); border-radius: 14px; overflow: hidden; background: var(--superficie); }
+.navegador-barra { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--linha); font: 500 .82rem var(--f-mono); color: var(--tinta-2); }
+.navegador-barra i { display: inline-flex; gap: 6px; }
+.navegador-barra i::before, .navegador-barra i::after, .navegador-barra i b { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--linha); display: block; }
+.navegador iframe { display: block; width: 100%; height: 600px; border: 0; background: #f0f2f5; }
+.acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+
+/* nome do arquivo na tabela */
+.tabela-limpa code { font-size: .95em; }
+.tabela-limpa small { display: block; margin-top: 2px; font: 500 .82rem var(--f-mono); color: var(--tinta-2); }
+
+.fecho { margin: 34px 0 0; font: 600 1.2rem/1.5 var(--f-titulo); }
+
+@media (max-width: 700px) {
+    .navegador iframe { height: 560px; }
+    .codigo pre { font-size: .78rem; }
+}
