@@ -234,4 +234,48 @@
     $('[data-acao="exemplo"]', raiz).addEventListener('click', () => {
         fetch('folha_vistas_exemplo.png?v=5').then((r) => r.blob()).then((b) => abrir(new File([b], 'folha_vistas_exemplo.png')));
     });
+    // lista de folhas da turma: a página pede a folha ao Google Drive (o value da opção é o ID do arquivo) e mostra aqui mesmo
+    const ftNome = document.getElementById('ft-nome');
+    if (ftNome) {
+        const [ver, baixar, usar, aviso, folha] = ['ver', 'baixar', 'usar', 'aviso', 'folha'].map((n) => document.getElementById('ft-' + n));
+        const guardadas = {};
+        const fechar = () => { folha.hidden = true; ver.textContent = 'Ver a folha'; ver.setAttribute('aria-expanded', 'false'); };
+        const pedir = async (acao) => {
+            const id = ftNome.value; if (!id) return;
+            aviso.textContent = 'Buscando a folha…';
+            try {
+                if (!guardadas[id]) {
+                    // sem referrer: com ele o Google recusa boa parte dos pedidos (erro 429); se recusar, tenta mais duas vezes
+                    let r;
+                    for (const espera of [0, 1500, 4000]) {
+                        if (espera) await new Promise((ok) => setTimeout(ok, espera));
+                        r = await fetch(`https://lh3.googleusercontent.com/d/${id}=s0`, { referrerPolicy: 'no-referrer' });
+                        if (r.status !== 429) break;
+                    }
+                    if (!r.ok) throw 0;
+                    guardadas[id] = await r.blob();
+                }
+                if (ftNome.value !== id) return; // trocou de nome enquanto carregava
+                aviso.textContent = '';
+                acao(guardadas[id]);
+            } catch (e) { if (ftNome.value === id) aviso.textContent = 'Não consegui buscar essa folha. Confira a internet e tente de novo.'; }
+        };
+        ftNome.addEventListener('change', () => { fechar(); aviso.textContent = ''; for (const b of [ver, baixar, usar]) b.disabled = !ftNome.value; });
+        ver.addEventListener('click', () => {
+            if (!folha.hidden) return fechar();
+            pedir((b) => {
+                URL.revokeObjectURL(folha.src); folha.src = URL.createObjectURL(b);
+                folha.alt = 'Folha de vistas de ' + ftNome.selectedOptions[0].text;
+                folha.hidden = false; ver.textContent = 'Fechar a folha'; ver.setAttribute('aria-expanded', 'true');
+            });
+        });
+        baixar.addEventListener('click', () => pedir((b) => {
+            const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'folha.jpg'; a.click();
+            setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+        }));
+        usar.addEventListener('click', () => pedir((b) => {
+            raiz.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            abrir(new File([b], 'folha.jpg'));
+        }));
+    }
 })();
