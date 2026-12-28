@@ -64,6 +64,13 @@
             if (Math.abs(im.width - 2339) <= 2 && Math.abs(im.height - 1654) <= 2) {
                 digital = DPI / 25.4 * k; recortar(); return;
             }
+            // folha escaneada (A4 inteiro, em pé ou deitado): as bolinhas grandes ficam a 8 mm das bordas;
+            // procura cada uma perto desse lugar e, se achar as 4, recorta sem pedir cliques
+            const W = c.width, Hh = c.height, mm = Math.max(W, Hh) / 297;
+            if (Math.abs(Math.max(W, Hh) / Math.min(W, Hh) - 297 / 210) < 0.02) {
+                const d = 8 * mm, achou = [[d, d], [W - d, d], [W - d, Hh - d], [d, Hh - d]].map((p) => grudar(p, 6 * mm));
+                if (achou.every(Boolean)) { cliques = achou; desenharFoto(); recortar(); return; }
+            }
             desenharFoto();
             msg.innerHTML = PEDIDO;
         };
